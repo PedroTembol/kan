@@ -136,6 +136,26 @@
     ],
     "translation": "1 Benutzer"
   },
+  "qrlKwn": {
+    "translation": "",
+    "message": "1:20",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 384],
+      ["src/views/card/components/TembolTimeEntry.tsx", 286]
+    ]
+  },
+  "tAkHh8": {
+    "translation": "",
+    "message": "1:20 = 1 h 20 min. Optional seconds: 0:03:01.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 397],
+      ["src/views/card/components/TembolTimeEntry.tsx", 298]
+    ]
+  },
   "o8adVG": {
     "message": "10mb file uploads",
     "placeholders": {},
@@ -196,7 +216,7 @@
     "message": "accumulated",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 300]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 309]],
     "translation": ""
   },
   "7L01XJ": {
@@ -357,7 +377,7 @@
     "message": "Add time",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 329]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 338]],
     "translation": ""
   },
   "pBsoKL": {
@@ -788,7 +808,7 @@
     "message": "Ask an admin to map your time identity before capturing time.",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 248]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 257]],
     "translation": ""
   },
   "PyYD/v": {
@@ -866,8 +886,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/tembol-timer-button.tsx", 391],
-      ["src/views/card/components/TembolTimeEntry.tsx", 291]
+      ["src/views/card/components/tembol-timer-button.tsx", 405],
+      ["src/views/card/components/TembolTimeEntry.tsx", 306]
     ],
     "translation": ""
   },
@@ -876,8 +896,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/tembol-timer-button.tsx", 346],
-      ["src/views/card/components/TembolTimeEntry.tsx", 248]
+      ["src/views/card/components/tembol-timer-button.tsx", 355],
+      ["src/views/card/components/TembolTimeEntry.tsx", 258]
     ],
     "translation": ""
   },
@@ -1419,8 +1439,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/tembol-timer-button.tsx", 335],
-      ["src/views/card/components/TembolTimeEntry.tsx", 235]
+      ["src/views/card/components/tembol-timer-button.tsx", 344],
+      ["src/views/card/components/TembolTimeEntry.tsx", 245]
     ],
     "translation": ""
   },
@@ -2252,8 +2272,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/tembol-timer-button.tsx", 353],
-      ["src/views/card/components/TembolTimeEntry.tsx", 255]
+      ["src/views/card/components/tembol-timer-button.tsx", 362],
+      ["src/views/card/components/TembolTimeEntry.tsx", 265]
     ],
     "translation": ""
   },
@@ -2262,8 +2282,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/tembol-timer-button.tsx", 345],
-      ["src/views/card/components/TembolTimeEntry.tsx", 247]
+      ["src/views/card/components/tembol-timer-button.tsx", 354],
+      ["src/views/card/components/TembolTimeEntry.tsx", 257]
     ],
     "translation": ""
   },
@@ -2309,7 +2329,7 @@
       ["src/views/card/components/DeleteCardConfirmation.tsx", 92],
       ["src/views/card/components/DeleteChecklistConfirmation.tsx", 67],
       ["src/views/card/components/DeleteCommentConfirmation.tsx", 83],
-      ["src/views/card/components/TembolTimeEntry.tsx", 190],
+      ["src/views/card/components/TembolTimeEntry.tsx", 200],
       ["src/views/settings/components/DeleteWebhookConfirmation.tsx", 82],
       ["src/views/settings/components/WebhookList.tsx", 136]
     ],
@@ -2631,6 +2651,16 @@
     ],
     "translation": "Wird dupliziert…"
   },
+  "lkz6PL": {
+    "translation": "",
+    "message": "Duration",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 379],
+      ["src/views/card/components/TembolTimeEntry.tsx", 281]
+    ]
+  },
   "mRWiYM": {
     "message": "Duration (seconds)",
     "placeholders": {},
@@ -2639,7 +2669,28 @@
       ["src/views/card/components/tembol-timer-button.tsx", 370],
       ["src/views/card/components/TembolTimeEntry.tsx", 271]
     ],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
+  },
+  "v+4Xjn": {
+    "translation": "",
+    "message": "Duration cannot exceed 24 hours.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 19],
+      ["src/views/card/components/TembolTimeEntry.tsx", 20]
+    ]
+  },
+  "xIvBb/": {
+    "translation": "",
+    "message": "Duration must be greater than zero.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 18],
+      ["src/views/card/components/TembolTimeEntry.tsx", 19]
+    ]
   },
   "ePK91l": {
     "message": "Edit",
@@ -2647,7 +2698,7 @@
     "comments": [],
     "origin": [
       ["src/components/YouTubeEmbed/YouTubeDropdown.tsx", 42],
-      ["src/views/card/components/TembolTimeEntry.tsx", 175],
+      ["src/views/card/components/TembolTimeEntry.tsx", 185],
       ["src/views/settings/components/WebhookList.tsx", 128]
     ],
     "translation": "Bearbeiten"
@@ -2759,8 +2810,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/tembol-timer-button.tsx", 408],
-      ["src/views/card/components/TembolTimeEntry.tsx", 307]
+      ["src/views/card/components/tembol-timer-button.tsx", 423],
+      ["src/views/card/components/TembolTimeEntry.tsx", 323]
     ],
     "translation": ""
   },
@@ -2797,6 +2848,16 @@
     "comments": [],
     "origin": [["src/components/YouTubeEmbed/EditYouTubeModal.tsx", 131]],
     "translation": "Benutzerdefinierten Titel eingeben"
+  },
+  "DoZxH9": {
+    "translation": "",
+    "message": "Enter a duration like 1:20.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 17],
+      ["src/views/card/components/TembolTimeEntry.tsx", 18]
+    ]
   },
   "rQRXo8": {
     "message": "Enter new secret to update",
@@ -4098,7 +4159,7 @@
     "message": "Loading timer",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 174]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 183]],
     "translation": ""
   },
   "Z3FXyt": {
@@ -4647,8 +4708,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/tembol-timer-button.tsx", 304],
-      ["src/views/card/components/TembolTimeEntry.tsx", 220]
+      ["src/views/card/components/tembol-timer-button.tsx", 313],
+      ["src/views/card/components/TembolTimeEntry.tsx", 230]
     ],
     "translation": ""
   },
@@ -4737,7 +4798,7 @@
     "message": "Optional notes",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 313]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 322]],
     "translation": ""
   },
   "BzEFor": {
@@ -4860,7 +4921,7 @@
     "message": "Pause timer",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 266]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 275]],
     "translation": ""
   },
   "URAE3q": {
@@ -4868,7 +4929,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/tembol-timer-button.tsx", 300],
+      ["src/views/card/components/tembol-timer-button.tsx", 309],
       ["src/views/members/index.tsx", 230]
     ],
     "translation": "Pausiert"
@@ -5227,7 +5288,7 @@
     "message": "Project",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 188]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 197]],
     "translation": ""
   },
   "7d1a0d": {
@@ -5451,7 +5512,7 @@
     "message": "Resume timer",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 294]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 303]],
     "translation": ""
   },
   "5k0NLb": {
@@ -5508,7 +5569,7 @@
     "message": "Running",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 272]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 281]],
     "translation": ""
   },
   "YEOVrT": {
@@ -5534,7 +5595,7 @@
     "origin": [
       ["src/components/YouTubeEmbed/EditYouTubeModal.tsx", 183],
       ["src/views/card/components/Comment.tsx", 202],
-      ["src/views/card/components/TembolTimeEntry.tsx", 354],
+      ["src/views/card/components/TembolTimeEntry.tsx", 379],
       ["src/views/settings/components/Avatar.tsx", 290]
     ],
     "translation": "Speichern"
@@ -5564,7 +5625,7 @@
     "message": "Save time",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 455]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 479]],
     "translation": ""
   },
   "MdwUGG": {
@@ -5669,7 +5730,7 @@
     "message": "Select a project",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 212]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 221]],
     "translation": ""
   },
   "a0Tfsf": {
@@ -5677,8 +5738,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/tembol-timer-button.tsx", 238],
-      ["src/views/card/components/TembolTimeEntry.tsx", 210]
+      ["src/views/card/components/tembol-timer-button.tsx", 247],
+      ["src/views/card/components/TembolTimeEntry.tsx", 220]
     ],
     "translation": ""
   },
@@ -6076,7 +6137,7 @@
     "message": "Start timer",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 295]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 304]],
     "translation": ""
   },
   "lUlbS2": {
@@ -6164,7 +6225,7 @@
     "message": "Switch timer to this card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/tembol-timer-button.tsx", 292]],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 301]],
     "translation": ""
   },
   "D+NlUC": {
@@ -6497,8 +6558,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/tembol-timer-button.tsx", 427],
-      ["src/views/card/components/TembolTimeEntry.tsx", 325]
+      ["src/views/card/components/tembol-timer-button.tsx", 443],
+      ["src/views/card/components/TembolTimeEntry.tsx", 342]
     ],
     "translation": ""
   },
@@ -7302,6 +7363,16 @@
     ],
     "translation": "URL muss mindestens 3 Zeichen lang sein"
   },
+  "agSPLb": {
+    "translation": "",
+    "message": "Use H:MM or H:MM:SS, for example 1:20 or 0:03:01. Minutes and seconds must be 00–59.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 20],
+      ["src/views/card/components/TembolTimeEntry.tsx", 21]
+    ]
+  },
   "QNtP5M": {
     "message": "Use template",
     "placeholders": {},
@@ -7558,8 +7629,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/tembol-timer-button.tsx", 227],
-      ["src/views/card/components/TembolTimeEntry.tsx", 198]
+      ["src/views/card/components/tembol-timer-button.tsx", 236],
+      ["src/views/card/components/TembolTimeEntry.tsx", 208]
     ],
     "translation": ""
   },

@@ -238,6 +238,38 @@
     ],
     "translation": "1 bruger"
   },
+  "qrlKwn": {
+    "translation": "",
+    "message": "1:20",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        384
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        286
+      ]
+    ]
+  },
+  "tAkHh8": {
+    "translation": "",
+    "message": "1:20 = 1 h 20 min. Optional seconds: 0:03:01.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        397
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        298
+      ]
+    ]
+  },
   "o8adVG": {
     "message": "10mb file uploads",
     "placeholders": {},
@@ -333,7 +365,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        300
+        309
       ]
     ],
     "translation": ""
@@ -601,7 +633,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        329
+        338
       ]
     ],
     "translation": ""
@@ -1316,7 +1348,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        248
+        257
       ]
     ],
     "translation": ""
@@ -1444,11 +1476,11 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        391
+        405
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        291
+        306
       ]
     ],
     "translation": ""
@@ -1460,11 +1492,11 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        346
+        355
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        248
+        258
       ]
     ],
     "translation": ""
@@ -2384,11 +2416,11 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        335
+        344
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        235
+        245
       ]
     ],
     "translation": ""
@@ -3736,11 +3768,11 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        353
+        362
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        255
+        265
       ]
     ],
     "translation": ""
@@ -3752,11 +3784,11 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        345
+        354
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        247
+        257
       ]
     ],
     "translation": ""
@@ -3844,7 +3876,7 @@
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        190
+        200
       ],
       [
         "src/views/settings/components/DeleteWebhookConfirmation.tsx",
@@ -4401,6 +4433,22 @@
     ],
     "translation": "Duplikerer…"
   },
+  "lkz6PL": {
+    "translation": "",
+    "message": "Duration",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        379
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        281
+      ]
+    ]
+  },
   "mRWiYM": {
     "message": "Duration (seconds)",
     "placeholders": {},
@@ -4415,7 +4463,40 @@
         271
       ]
     ],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
+  },
+  "v+4Xjn": {
+    "translation": "",
+    "message": "Duration cannot exceed 24 hours.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        19
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        20
+      ]
+    ]
+  },
+  "xIvBb/": {
+    "translation": "",
+    "message": "Duration must be greater than zero.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        18
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        19
+      ]
+    ]
   },
   "ePK91l": {
     "message": "Edit",
@@ -4428,7 +4509,7 @@
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        175
+        185
       ],
       [
         "src/views/settings/components/WebhookList.tsx",
@@ -4612,11 +4693,11 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        408
+        423
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        307
+        323
       ]
     ],
     "translation": ""
@@ -4676,6 +4757,22 @@
       ]
     ],
     "translation": "Indtast en brugerdefineret titel"
+  },
+  "DoZxH9": {
+    "translation": "",
+    "message": "Enter a duration like 1:20.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        17
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        18
+      ]
+    ]
   },
   "rQRXo8": {
     "message": "Enter new secret to update",
@@ -6803,7 +6900,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        174
+        183
       ]
     ],
     "translation": ""
@@ -7746,11 +7843,11 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        304
+        313
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        220
+        230
       ]
     ],
     "translation": ""
@@ -7894,7 +7991,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        313
+        322
       ]
     ],
     "translation": ""
@@ -8090,7 +8187,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        266
+        275
       ]
     ],
     "translation": ""
@@ -8102,7 +8199,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        300
+        309
       ],
       [
         "src/views/members/index.tsx",
@@ -8827,7 +8924,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        188
+        197
       ]
     ],
     "translation": ""
@@ -9206,7 +9303,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        294
+        303
       ]
     ],
     "translation": ""
@@ -9303,7 +9400,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        272
+        281
       ]
     ],
     "translation": ""
@@ -9347,7 +9444,7 @@
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        354
+        379
       ],
       [
         "src/views/settings/components/Avatar.tsx",
@@ -9399,7 +9496,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        455
+        479
       ]
     ],
     "translation": ""
@@ -9571,7 +9668,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        212
+        221
       ]
     ],
     "translation": ""
@@ -9583,11 +9680,11 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        238
+        247
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        210
+        220
       ]
     ],
     "translation": ""
@@ -10256,7 +10353,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        295
+        304
       ]
     ],
     "translation": ""
@@ -10397,7 +10494,7 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        292
+        301
       ]
     ],
     "translation": ""
@@ -10960,11 +11057,11 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        427
+        443
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        325
+        342
       ]
     ],
     "translation": ""
@@ -12277,6 +12374,22 @@
     ],
     "translation": "URL skal være mindst 3 tegn lang"
   },
+  "agSPLb": {
+    "translation": "",
+    "message": "Use H:MM or H:MM:SS, for example 1:20 or 0:03:01. Minutes and seconds must be 00–59.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        20
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        21
+      ]
+    ]
+  },
   "QNtP5M": {
     "message": "Use template",
     "placeholders": {},
@@ -12692,11 +12805,11 @@
     "origin": [
       [
         "src/views/card/components/tembol-timer-button.tsx",
-        227
+        236
       ],
       [
         "src/views/card/components/TembolTimeEntry.tsx",
-        198
+        208
       ]
     ],
     "translation": ""

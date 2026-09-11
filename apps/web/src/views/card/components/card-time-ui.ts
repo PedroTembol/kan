@@ -54,7 +54,7 @@ export function puertoRicoClock(now = new Date()): string {
 
 export function defaultManualForm(now = new Date()): {
   userDate: string;
-  durationSeconds: string;
+  duration: string;
   beginAt: string;
   endAt: string;
 } {
@@ -62,10 +62,46 @@ export function defaultManualForm(now = new Date()): {
   const begin = new Date(now.getTime() - 60 * 60 * 1000);
   return {
     userDate: puertoRicoToday(now),
-    durationSeconds: "",
+    duration: "",
     beginAt: `${puertoRicoToday(begin)}T${puertoRicoClock(begin)}`,
     endAt: `${puertoRicoToday(end)}T${puertoRicoClock(end)}`,
   };
+}
+
+export const MAX_DURATION_SECONDS = 24 * 60 * 60;
+const DURATION_H_MM = /^(\d+):([0-5]\d)$/;
+const DURATION_H_MM_SS = /^(\d+):([0-5]\d):([0-5]\d)$/;
+
+export type DurationInputError = "empty" | "invalid" | "zero" | "too_long";
+
+export function formatDurationInput(seconds: number): string {
+  const safe = Math.max(0, Math.floor(seconds));
+  const hours = Math.floor(safe / 3600);
+  const minutes = Math.floor((safe % 3600) / 60);
+  const remainder = safe % 60;
+  const clock = `${hours}:${String(minutes).padStart(2, "0")}`;
+  if (remainder === 0) return clock;
+  return `${clock}:${String(remainder).padStart(2, "0")}`;
+}
+
+export function parseDurationInput(
+  raw: string,
+): { ok: true; seconds: number } | { ok: false; error: DurationInputError } {
+  const value = raw.trim();
+  if (!value) return { ok: false, error: "empty" };
+  if (value.startsWith("-") || /[.,]/.test(value)) {
+    return { ok: false, error: "invalid" };
+  }
+  const withSeconds = DURATION_H_MM_SS.exec(value);
+  const hoursMinutes = withSeconds ?? DURATION_H_MM.exec(value);
+  if (!hoursMinutes) return { ok: false, error: "invalid" };
+  const hours = Number(hoursMinutes[1]);
+  const minutes = Number(hoursMinutes[2]);
+  const seconds = withSeconds ? Number(withSeconds[3]) : 0;
+  const total = hours * 3600 + minutes * 60 + seconds;
+  if (total < 1) return { ok: false, error: "zero" };
+  if (total > MAX_DURATION_SECONDS) return { ok: false, error: "too_long" };
+  return { ok: true, seconds: total };
 }
 
 const DATETIME_LOCAL =

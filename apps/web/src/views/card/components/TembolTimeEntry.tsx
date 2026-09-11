@@ -2,14 +2,24 @@ import { t } from "@lingui/core/macro";
 import { format } from "date-fns";
 import { useEffect, useState } from "react";
 
+import type { DurationInputError } from "./card-time-ui";
 import Avatar from "~/components/Avatar";
 import Button from "~/components/Button";
 import { api } from "~/utils/api";
 import {
+  formatDurationInput,
   nextIdempotencyKey,
   offsetDateTime,
+  parseDurationInput,
   toDateTimeLocal,
 } from "./card-time-ui";
+
+function durationInputMessage(error: DurationInputError) {
+  if (error === "empty") return t`Enter a duration like 1:20.`;
+  if (error === "zero") return t`Duration must be greater than zero.`;
+  if (error === "too_long") return t`Duration cannot exceed 24 hours.`;
+  return t`Use H:MM or H:MM:SS, for example 1:20 or 0:03:01. Minutes and seconds must be 00–59.`;
+}
 
 interface TimeEntry {
   publicId: string;
@@ -62,8 +72,8 @@ export function TembolTimeEntry({
     entry.captureMode === "interval" ? "interval" : "duration",
   );
   const [userDate, setUserDate] = useState(entry.userDate);
-  const [durationSeconds, setDurationSeconds] = useState(
-    String(entry.durationSeconds),
+  const [duration, setDuration] = useState(
+    formatDurationInput(entry.durationSeconds),
   );
   const [beginAt, setBeginAt] = useState(toDateTimeLocal(entry.beginAt));
   const [endAt, setEndAt] = useState(toDateTimeLocal(entry.endAt));
@@ -77,7 +87,7 @@ export function TembolTimeEntry({
     setWorkTypePublicId(entry.snapshot.workTypePublicId);
     setCaptureMode(entry.captureMode === "interval" ? "interval" : "duration");
     setUserDate(entry.userDate);
-    setDurationSeconds(String(entry.durationSeconds));
+    setDuration(formatDurationInput(entry.durationSeconds));
     setBeginAt(toDateTimeLocal(entry.beginAt));
     setEndAt(toDateTimeLocal(entry.endAt));
     setConfirmOverlap(false);
@@ -268,20 +278,25 @@ export function TembolTimeEntry({
                 </label>
                 <label className="block">
                   <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
-                    {t`Duration (seconds)`}
+                    {t`Duration`}
                   </span>
                   <input
-                    type="number"
-                    min={1}
+                    type="text"
+                    inputMode="text"
+                    placeholder={t`1:20`}
+                    autoComplete="off"
                     className="w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
-                    value={durationSeconds}
+                    value={duration}
                     onChange={(event) => {
-                      setDurationSeconds(event.target.value);
+                      setDuration(event.target.value);
                       setUpdateKey((current) =>
                         nextIdempotencyKey(current, { materialChange: true }),
                       );
                     }}
                   />
+                  <span className="mt-1 block text-xs text-light-700 dark:text-dark-700">
+                    {t`1:20 = 1 h 20 min. Optional seconds: 0:03:01.`}
+                  </span>
                 </label>
               </>
             ) : (
@@ -331,7 +346,15 @@ export function TembolTimeEntry({
               size="sm"
               isLoading={updateEntry.isPending}
               disabled={updateEntry.isPending || deleteEntry.isPending}
-              onClick={() =>
+              onClick={() => {
+                const parsed =
+                  captureMode === "duration"
+                    ? parseDurationInput(duration)
+                    : null;
+                if (parsed && !parsed.ok) {
+                  setError(durationInputMessage(parsed.error));
+                  return;
+                }
                 updateEntry.mutate({
                   cardPublicId,
                   entryPublicId: entry.publicId,
@@ -341,17 +364,17 @@ export function TembolTimeEntry({
                   captureMode,
                   confirmOverlap: confirmOverlap || undefined,
                   idempotencyKey: updateKey,
-                  ...(captureMode === "duration"
+                  ...(captureMode === "duration" && parsed?.ok
                     ? {
                         userDate,
-                        durationSeconds: Number(durationSeconds),
+                        durationSeconds: parsed.seconds,
                       }
                     : {
                         beginAt: offsetDateTime(beginAt),
                         endAt: offsetDateTime(endAt),
                       }),
-                })
-              }
+                });
+              }}
             >
               {t`Save`}
             </Button>

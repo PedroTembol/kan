@@ -1,6 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { useEffect, useState } from "react";
 
+import type { DurationInputError } from "./card-time-ui";
 import Button from "~/components/Button";
 import { api } from "~/utils/api";
 import {
@@ -8,8 +9,16 @@ import {
   elapsedSecondsForOpenCard,
   nextIdempotencyKey,
   offsetDateTime,
+  parseDurationInput,
   resolveWorkTypeSelection,
 } from "./card-time-ui";
+
+function durationInputMessage(error: DurationInputError) {
+  if (error === "empty") return t`Enter a duration like 1:20.`;
+  if (error === "zero") return t`Duration must be greater than zero.`;
+  if (error === "too_long") return t`Duration cannot exceed 24 hours.`;
+  return t`Use H:MM or H:MM:SS, for example 1:20 or 0:03:01. Minutes and seconds must be 00–59.`;
+}
 
 interface TembolTimerButtonProps {
   cardPublicId: string;
@@ -367,21 +376,26 @@ export function TembolTimerButton({
               </label>
               <label className="block">
                 <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
-                  {t`Duration (seconds)`}
+                  {t`Duration`}
                 </span>
                 <input
-                  type="number"
-                  min={1}
+                  type="text"
+                  inputMode="text"
+                  placeholder={t`1:20`}
+                  autoComplete="off"
                   className="block w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
-                  value={manual.durationSeconds}
+                  value={manual.duration}
                   onChange={(event) => {
                     setManual((current) => ({
                       ...current,
-                      durationSeconds: event.target.value,
+                      duration: event.target.value,
                     }));
                     rotateKey("create", { materialChange: true });
                   }}
                 />
+                <span className="mt-1 block text-xs text-light-700 dark:text-dark-700">
+                  {t`1:20 = 1 h 20 min. Optional seconds: 0:03:01.`}
+                </span>
               </label>
             </>
           ) : (
@@ -434,7 +448,15 @@ export function TembolTimerButton({
             fullWidth
             isLoading={createEntry.isPending}
             disabled={isMutating || !canStart}
-            onClick={() =>
+            onClick={() => {
+              const parsed =
+                captureMode === "duration"
+                  ? parseDurationInput(manual.duration)
+                  : null;
+              if (parsed && !parsed.ok) {
+                setMutationError(durationInputMessage(parsed.error));
+                return;
+              }
               createEntry.mutate({
                 cardPublicId,
                 idempotencyKey: keys.create,
@@ -442,17 +464,17 @@ export function TembolTimerButton({
                 ...(workTypePublicId && { workTypePublicId }),
                 ...(notes.trim() && { notes: notes.trim() }),
                 ...(confirmOverlap && { confirmOverlap: true }),
-                ...(captureMode === "duration"
+                ...(captureMode === "duration" && parsed?.ok
                   ? {
                       userDate: manual.userDate,
-                      durationSeconds: Number(manual.durationSeconds),
+                      durationSeconds: parsed.seconds,
                     }
                   : {
                       beginAt: offsetDateTime(manual.beginAt),
                       endAt: offsetDateTime(manual.endAt),
                     }),
-              })
-            }
+              });
+            }}
           >
             {t`Save time`}
           </Button>

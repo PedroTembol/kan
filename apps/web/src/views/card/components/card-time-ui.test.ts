@@ -3,8 +3,10 @@ import { describe, expect, it } from "vitest";
 import {
   defaultManualForm,
   elapsedSecondsForOpenCard,
+  formatDurationInput,
   nextIdempotencyKey,
   offsetDateTime,
+  parseDurationInput,
   resolveWorkTypeSelection,
   toDateTimeLocal,
 } from "./card-time-ui";
@@ -58,9 +60,50 @@ describe("card time UI helpers", () => {
   it("builds a Puerto Rico form without hardcoded demo values", () => {
     const form = defaultManualForm(new Date("2026-09-10T15:30:07.000-04:00"));
     expect(form.userDate).toBe("2026-09-10");
-    expect(form.durationSeconds).toBe("");
+    expect(form.duration).toBe("");
     expect(form.endAt).toBe("2026-09-10T15:30:07");
     expect(form.beginAt).toBe("2026-09-10T14:30:07");
+  });
+
+  it("parses H:MM and H:MM:SS and formats stored seconds back", () => {
+    expect(parseDurationInput("1:20")).toEqual({ ok: true, seconds: 4800 });
+    expect(parseDurationInput("0:30")).toEqual({ ok: true, seconds: 1800 });
+    expect(parseDurationInput("0:03:01")).toEqual({ ok: true, seconds: 181 });
+    expect(parseDurationInput("24:00")).toEqual({ ok: true, seconds: 86400 });
+    expect(formatDurationInput(4800)).toBe("1:20");
+    expect(formatDurationInput(181)).toBe("0:03:01");
+    expect(formatDurationInput(1800)).toBe("0:30");
+    expect(parseDurationInput(formatDurationInput(181))).toEqual({
+      ok: true,
+      seconds: 181,
+    });
+    expect(parseDurationInput(formatDurationInput(4800))).toEqual({
+      ok: true,
+      seconds: 4800,
+    });
+  });
+
+  it("rejects empty, bare, zero, decimal, and malformed durations", () => {
+    expect(parseDurationInput("")).toEqual({ ok: false, error: "empty" });
+    expect(parseDurationInput("   ")).toEqual({ ok: false, error: "empty" });
+    expect(parseDurationInput("181")).toEqual({ ok: false, error: "invalid" });
+    expect(parseDurationInput("20")).toEqual({ ok: false, error: "invalid" });
+    expect(parseDurationInput("1.20")).toEqual({ ok: false, error: "invalid" });
+    expect(parseDurationInput("-1:20")).toEqual({
+      ok: false,
+      error: "invalid",
+    });
+    expect(parseDurationInput("1:60")).toEqual({ ok: false, error: "invalid" });
+    expect(parseDurationInput("1:20:60")).toEqual({
+      ok: false,
+      error: "invalid",
+    });
+    expect(parseDurationInput("0:00")).toEqual({ ok: false, error: "zero" });
+    expect(parseDurationInput("0:00:00")).toEqual({ ok: false, error: "zero" });
+    expect(parseDurationInput("24:00:01")).toEqual({
+      ok: false,
+      error: "too_long",
+    });
   });
 
   it("round-trips a 181-second 09:00:00–09:03:01 interval through datetime-local", () => {
