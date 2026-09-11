@@ -60,7 +60,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        321
+        335
       ]
     ],
     "translation": "{0} | {1}"
@@ -297,7 +297,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        41
+        42
       ]
     ],
     "translation": "Konto"
@@ -326,6 +326,18 @@
     ],
     "translation": "Kundeansvarlig"
   },
+  "j94AVw": {
+    "message": "accumulated",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        300
+      ]
+    ],
+    "translation": ""
+  },
   "7L01XJ": {
     "message": "Actions",
     "placeholders": {},
@@ -349,6 +361,18 @@
       ]
     ],
     "translation": "Aktivér | kan.bn"
+  },
+  "Vl07Uo": {
+    "message": "Activate identity",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        315
+      ]
+    ],
+    "translation": ""
   },
   "mkehy7": {
     "message": "Activate your account",
@@ -389,7 +413,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        476
+        490
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -570,6 +594,18 @@
     ],
     "translation": "Tilføj medlem"
   },
+  "MdyqML": {
+    "message": "Add time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        329
+      ]
+    ],
+    "translation": ""
+  },
   "pBsoKL": {
     "message": "Add to favorites",
     "placeholders": {},
@@ -608,7 +644,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        102
+        103
       ]
     ],
     "translation": "tilføjede {0} etiketter: <0>{labelList}</0>"
@@ -620,7 +656,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        133
       ]
     ],
     "translation": "tilføjede en tjekliste"
@@ -632,7 +668,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        136
       ]
     ],
     "translation": "tilføjede et punkt på tjeklisten"
@@ -644,7 +680,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        129
       ]
     ],
     "translation": "tilføjede en etiket til kortet"
@@ -656,7 +692,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        131
       ]
     ],
     "translation": "tilføjede et medlem til kortet"
@@ -668,7 +704,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        141
       ]
     ],
     "translation": "tilføjede en vedhæftet fil"
@@ -684,7 +720,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        278
+        279
       ]
     ],
     "translation": "tilføjede en vedhæftet fil <0>{0}</0>"
@@ -700,7 +736,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        208
+        209
       ]
     ],
     "translation": "tilføjede tjeklisten <0>{0}</0>"
@@ -716,7 +752,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        232
+        233
       ]
     ],
     "translation": "tilføjede tjeklistepunktet <0>{0}</0>"
@@ -732,7 +768,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        192
+        193
       ]
     ],
     "translation": "tilføjede etiketten <0>{0}</0>"
@@ -1020,7 +1056,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        65
+        66
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -1273,6 +1309,18 @@
     ],
     "translation": "Er du sikker på, at du vil slette din konto?"
   },
+  "aAZXSW": {
+    "message": "Ask an admin to map your time identity before capturing time.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        248
+      ]
+    ],
+    "translation": ""
+  },
   "PyYD/v": {
     "message": "assigned <0>{0}</0> to the card",
     "placeholders": {
@@ -1284,7 +1332,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        172
+        173
       ]
     ],
     "translation": "tildelte <0>{0}</0> til kortet"
@@ -1388,6 +1436,38 @@
       ]
     ],
     "translation": "Grundlæggende roadmap"
+  },
+  "gpCYVr": {
+    "message": "Begin",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        391
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        291
+      ]
+    ],
+    "translation": ""
+  },
+  "MM8+Zl": {
+    "message": "Begin and end",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        346
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        248
+      ]
+    ],
+    "translation": ""
   },
   "/XCg57": {
     "message": "Best for growing teams that need collaboration",
@@ -1507,7 +1587,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        58
+        59
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -1555,7 +1635,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        321
+        335
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2297,6 +2377,22 @@
     ],
     "translation": "Annuller"
   },
+  "oxYPYl": {
+    "message": "Capture mode",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        335
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        235
+      ]
+    ],
+    "translation": ""
+  },
   "kryGs+": {
     "message": "Card",
     "placeholders": {},
@@ -2304,7 +2400,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        321
+        335
       ]
     ],
     "translation": "Kort"
@@ -2356,11 +2452,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        384
+        398
       ],
       [
         "src/views/card/index.tsx",
-        421
+        435
       ]
     ],
     "translation": "Kortet blev ikke fundet"
@@ -2408,6 +2504,18 @@
       ]
     ],
     "translation": "Kortets URL er kopieret til udklipsholderen"
+  },
+  "27TtBe": {
+    "message": "Cards can only use active projects authorized for this workspace. Multiple projects may share a board.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        97
+      ]
+    ],
+    "translation": ""
   },
   "VhMDMg": {
     "message": "Change Password",
@@ -2468,11 +2576,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        303
+        304
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        317
+        318
       ]
     ],
     "translation": "ændrede forfaldsdatoen til <0>{formattedDate}</0>"
@@ -2648,7 +2756,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        375
+        389
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -2780,7 +2888,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        138
       ]
     ],
     "translation": "fuldførte et punkt på tjeklisten"
@@ -2796,7 +2904,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        249
+        250
       ]
     ],
     "translation": "fuldførte tjeklistepunktet <0>{0}</0>"
@@ -3146,6 +3254,34 @@
     ],
     "translation": "Kernefunktioner"
   },
+  "sOEY3D": {
+    "message": "Could not load older time entries.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        546
+      ],
+      [
+        "src/views/card/components/ActivityList.tsx",
+        555
+      ]
+    ],
+    "translation": ""
+  },
+  "Tg/MZ2": {
+    "message": "Could not save time settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        55
+      ]
+    ],
+    "translation": ""
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -3377,7 +3513,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        124
+        125
       ]
     ],
     "translation": "oprettede kortet"
@@ -3593,6 +3729,50 @@
     ],
     "translation": "Mørk"
   },
+  "Oe4SrY": {
+    "message": "Date (America/Puerto_Rico)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        353
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        255
+      ]
+    ],
+    "translation": ""
+  },
+  "+Die/R": {
+    "message": "Date and duration",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        345
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        247
+      ]
+    ],
+    "translation": ""
+  },
+  "R2MAIW": {
+    "message": "Deactivate identity",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        314
+      ]
+    ],
+    "translation": ""
+  },
   "cp1rsD": {
     "message": "Deactivate invite link",
     "placeholders": {},
@@ -3661,6 +3841,10 @@
       [
         "src/views/card/components/DeleteCommentConfirmation.tsx",
         83
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        190
       ],
       [
         "src/views/settings/components/DeleteWebhookConfirmation.tsx",
@@ -3808,7 +3992,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        135
       ]
     ],
     "translation": "slettede en tjekliste"
@@ -3820,7 +4004,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        140
       ]
     ],
     "translation": "slettede et punkt på tjeklisten"
@@ -3836,7 +4020,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        224
+        225
       ]
     ],
     "translation": "slettede tjeklisten <0>{0}</0>"
@@ -3852,7 +4036,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        267
+        268
       ]
     ],
     "translation": "slettede tjeklistepunktet <0>{0}</0>"
@@ -4120,7 +4304,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        153
+        167
       ]
     ],
     "translation": "Forfaldsdato"
@@ -4217,6 +4401,22 @@
     ],
     "translation": "Duplikerer…"
   },
+  "mRWiYM": {
+    "message": "Duration (seconds)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        370
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        271
+      ]
+    ],
+    "translation": ""
+  },
   "ePK91l": {
     "message": "Edit",
     "placeholders": {},
@@ -4225,6 +4425,10 @@
       [
         "src/components/YouTubeEmbed/YouTubeDropdown.tsx",
         42
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        175
       ],
       [
         "src/views/settings/components/WebhookList.tsx",
@@ -4401,6 +4605,22 @@
     ],
     "translation": "E-mailsynlighed"
   },
+  "xDr/ct": {
+    "message": "End",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        408
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        307
+      ]
+    ],
+    "translation": ""
+  },
   "bFREhu": {
     "message": "End of list",
     "placeholders": {},
@@ -4556,6 +4776,22 @@
       ]
     ],
     "translation": "Enterprise"
+  },
+  "o21Y+P": {
+    "message": "entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        609
+      ],
+      [
+        "src/views/card/components/ActivityList.tsx",
+        620
+      ]
+    ],
+    "translation": ""
   },
   "SlfejT": {
     "message": "Error",
@@ -5778,6 +6014,30 @@
     ],
     "translation": "Idéer til at forbedre denne side..."
   },
+  "pkLwo7": {
+    "message": "Identity active",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        266
+      ]
+    ],
+    "translation": ""
+  },
+  "EfSm0C": {
+    "message": "Identity mappings were updated.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        49
+      ]
+    ],
+    "translation": ""
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
@@ -5953,7 +6213,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        77
+        78
       ],
       [
         "src/views/home/components/Features.tsx",
@@ -6207,6 +6467,18 @@
     ],
     "translation": "Tastaturgenveje"
   },
+  "bVCRTR": {
+    "message": "Kimai identities",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        87
+      ]
+    ],
+    "translation": ""
+  },
   "h8DugX": {
     "message": "Labels",
     "placeholders": {},
@@ -6230,7 +6502,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        133
+        147
       ]
     ],
     "translation": "Etiketter"
@@ -6443,7 +6715,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        124
+        138
       ]
     ],
     "translation": "Liste"
@@ -6495,10 +6767,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        579
+        740
       ]
     ],
     "translation": "Indlæs flere aktiviteter"
+  },
+  "XCrp07": {
+    "message": "Load older",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        729
+      ]
+    ],
+    "translation": ""
   },
   "0qyZ4b": {
     "message": "Loading permissions...",
@@ -6512,6 +6796,18 @@
     ],
     "translation": "Indlæser rettigheder..."
   },
+  "ZhttHO": {
+    "message": "Loading timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        174
+      ]
+    ],
+    "translation": ""
+  },
   "Z3FXyt": {
     "message": "Loading...",
     "placeholders": {},
@@ -6519,7 +6815,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        579
+        729
+      ],
+      [
+        "src/views/card/components/ActivityList.tsx",
+        740
       ]
     ],
     "translation": "Indlæser..."
@@ -6624,6 +6924,18 @@
     ],
     "translation": "Administrer medlemmer"
   },
+  "24afAU": {
+    "message": "Map each workspace member to a non-admin Kimai user and assign a default work type. This never happens automatically.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        90
+      ]
+    ],
+    "translation": ""
+  },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
     "placeholders": {},
@@ -6631,7 +6943,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        139
       ]
     ],
     "translation": "markerede et punkt på tjeklisten som ikke fuldført"
@@ -6647,7 +6959,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        258
+        259
       ]
     ],
     "translation": "markerede tjeklistepunktet <0>{0}</0> som ikke fuldført"
@@ -6707,11 +7019,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        55
+        56
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        88
+        89
       ],
       [
         "src/views/members/index.tsx",
@@ -6767,7 +7079,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        143
+        157
       ],
       [
         "src/views/members/index.tsx",
@@ -6926,7 +7238,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        160
+        161
       ]
     ],
     "translation": "flyttede kortet fra <0>{0}</0> til <1>{1}</1>"
@@ -6938,10 +7250,26 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        128
       ]
     ],
     "translation": "flyttede kortet til en anden liste"
+  },
+  "9frhIK": {
+    "message": "My time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        590
+      ],
+      [
+        "src/views/card/components/ActivityList.tsx",
+        606
+      ]
+    ],
+    "translation": ""
   },
   "uEGGDs": {
     "message": "My webhook",
@@ -7287,6 +7615,18 @@
     ],
     "translation": "Ingen datoer"
   },
+  "DM7JFa": {
+    "message": "No default work type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        243
+      ]
+    ],
+    "translation": ""
+  },
   "sY2lzr": {
     "message": "No download URL available for this attachment.",
     "placeholders": {},
@@ -7399,6 +7739,22 @@
     ],
     "translation": "Ingen webhooks konfigureret. Tilføj en webhook for at modtage notifikationer."
   },
+  "1DBGsz": {
+    "message": "Notes",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        304
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        220
+      ]
+    ],
+    "translation": ""
+  },
   "9h7RDh": {
     "message": "Offer",
     "placeholders": {},
@@ -7471,6 +7827,18 @@
     ],
     "translation": "Når du sletter dit arbejdsområde, kan du ikke gå tilbage. Denne handling kan ikke fortrydes."
   },
+  "Pzq+MA": {
+    "message": "Only workspace admins can manage time identities.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        76
+      ]
+    ],
+    "translation": ""
+  },
   "69b7aE": {
     "message": "Open command menu",
     "placeholders": {},
@@ -7518,6 +7886,18 @@
       ]
     ],
     "translation": "Open source-venner"
+  },
+  "9cnf+Z": {
+    "message": "Optional notes",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        313
+      ]
+    ],
+    "translation": ""
   },
   "BzEFor": {
     "message": "or",
@@ -7703,11 +8083,27 @@
     ],
     "translation": "Adgangskoderne matcher ikke"
   },
+  "4oudPb": {
+    "message": "Pause timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        266
+      ]
+    ],
+    "translation": ""
+  },
   "URAE3q": {
     "message": "Paused",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        300
+      ],
       [
         "src/views/members/index.tsx",
         230
@@ -7810,7 +8206,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        53
+        54
       ]
     ],
     "translation": "Rettigheder"
@@ -8134,11 +8530,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        236
+        250
       ],
       [
         "src/views/card/index.tsx",
-        249
+        263
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -8424,6 +8820,18 @@
     ],
     "translation": "Profilbillede"
   },
+  "e0NrBM": {
+    "message": "Project",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        188
+      ]
+    ],
+    "translation": ""
+  },
   "7d1a0d": {
     "message": "Public",
     "placeholders": {},
@@ -8582,7 +8990,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        116
+        117
       ]
     ],
     "translation": "fjernede {0} etiketter: <0>{labelList}</0>"
@@ -8594,7 +9002,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        130
       ]
     ],
     "translation": "fjernede en etiket fra kortet"
@@ -8606,7 +9014,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        132
       ]
     ],
     "translation": "fjernede et medlem fra kortet"
@@ -8618,7 +9026,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        142
       ]
     ],
     "translation": "fjernede en vedhæftet fil"
@@ -8634,7 +9042,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        288
+        289
       ]
     ],
     "translation": "fjernede en vedhæftet fil <0>{0}</0>"
@@ -8662,7 +9070,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        200
+        201
       ]
     ],
     "translation": "fjernede etiketten <0>{0}</0>"
@@ -8674,11 +9082,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        145
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        324
+        325
       ]
     ],
     "translation": "fjernede forfaldsdatoen"
@@ -8690,7 +9098,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        134
       ]
     ],
     "translation": "omdøbte en tjekliste"
@@ -8706,7 +9114,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        216
+        217
       ]
     ],
     "translation": "omdøbte tjeklisten <0>{0}</0>"
@@ -8722,7 +9130,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        240
+        241
       ]
     ],
     "translation": "omdøbte tjeklistepunktet til <0>{0}</0>"
@@ -8790,6 +9198,18 @@
       ]
     ],
     "translation": "Ressourcer"
+  },
+  "F6mSJG": {
+    "message": "Resume timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        294
+      ]
+    ],
+    "translation": ""
   },
   "5k0NLb": {
     "message": "Review",
@@ -8876,6 +9296,18 @@
     ],
     "translation": "Kør på din egen infrastruktur"
   },
+  "RiQMUh": {
+    "message": "Running",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        272
+      ]
+    ],
+    "translation": ""
+  },
   "YEOVrT": {
     "message": "SAML SSO",
     "placeholders": {},
@@ -8914,6 +9346,10 @@
         202
       ],
       [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        354
+      ],
+      [
         "src/views/settings/components/Avatar.tsx",
         290
       ]
@@ -8932,6 +9368,42 @@
     ],
     "translation": "Gem ændringer"
   },
+  "39Jr+q": {
+    "message": "Save mapping",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        288
+      ]
+    ],
+    "translation": ""
+  },
+  "HmOe7e": {
+    "message": "Save project availability",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        186
+      ]
+    ],
+    "translation": ""
+  },
+  "o0gVhG": {
+    "message": "Save time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        455
+      ]
+    ],
+    "translation": ""
+  },
   "MdwUGG": {
     "message": "Save time with reusable board templates.",
     "placeholders": {},
@@ -8943,6 +9415,18 @@
       ]
     ],
     "translation": "Spar tid med genanvendelige tavleskabeloner."
+  },
+  "icPuRc": {
+    "message": "Save work types",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        166
+      ]
+    ],
+    "translation": ""
   },
   "cOh+MI": {
     "message": "Screening",
@@ -9056,6 +9540,18 @@
     ],
     "translation": "Se, hvad vores brugere siger om Kan"
   },
+  "zWr7J5": {
+    "message": "Select a Kimai user",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        220
+      ]
+    ],
+    "translation": ""
+  },
   "zYRVNp": {
     "message": "Select a list",
     "placeholders": {},
@@ -9067,6 +9563,34 @@
       ]
     ],
     "translation": "Vælg en liste"
+  },
+  "A5QX29": {
+    "message": "Select a project",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        212
+      ]
+    ],
+    "translation": ""
+  },
+  "a0Tfsf": {
+    "message": "Select a work type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        238
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        210
+      ]
+    ],
+    "translation": ""
   },
   "NM2hyD": {
     "message": "Select a workspace",
@@ -9151,7 +9675,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        169
+        170
       ]
     ],
     "translation": "tildelte sig selv til kortet"
@@ -9255,7 +9779,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        143
       ]
     ],
     "translation": "angav forfaldsdatoen"
@@ -9279,7 +9803,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        102
+        109
       ],
       [
         "src/components/SideNavigation.tsx",
@@ -9347,6 +9871,22 @@
       ]
     ],
     "translation": "Indstillinger | Rettigheder"
+  },
+  "TlCOMr": {
+    "message": "Settings | Time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        74
+      ],
+      [
+        "src/views/settings/TimeSettings.tsx",
+        84
+      ]
+    ],
+    "translation": ""
   },
   "+h2faV": {
     "message": "Settings | Webhooks",
@@ -9709,6 +10249,18 @@
     ],
     "translation": "Start gratis. Opgrader, efterhånden som dit team vokser. Ingen skjulte gebyrer, ingen binding."
   },
+  "UBj8RW": {
+    "message": "Start timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        295
+      ]
+    ],
+    "translation": ""
+  },
   "lUlbS2": {
     "message": "Start your 14-day free trial, cancel anytime.",
     "placeholders": {},
@@ -9838,6 +10390,18 @@
     ],
     "translation": "Støt udviklingen af projektet"
   },
+  "cytDUN": {
+    "message": "Switch timer to this card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        292
+      ]
+    ],
+    "translation": ""
+  },
   "D+NlUC": {
     "message": "System",
     "placeholders": {},
@@ -9855,6 +10419,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        601
+      ],
       [
         "src/views/onboarding/select-plan/index.tsx",
         95
@@ -9881,6 +10449,18 @@
       ]
     ],
     "translation": "Team-abonnement"
+  },
+  "RElM0Q": {
+    "message": "Team time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        606
+      ]
+    ],
+    "translation": ""
   },
   "CAL6E9": {
     "message": "Teams",
@@ -10373,6 +10953,22 @@
     ],
     "translation": "Dette medlems rettigheder er nulstillet til standardindstillingerne for rollen."
   },
+  "5v3Faz": {
+    "message": "This overlaps another entry. Submit again to confirm.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        427
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        325
+      ]
+    ],
+    "translation": ""
+  },
   "HQVm6e": {
     "message": "This URL has already been taken",
     "placeholders": {},
@@ -10492,6 +11088,34 @@
       ]
     ],
     "translation": "Sags-ID kopieret til udklipsholderen"
+  },
+  "LhMjLm": {
+    "message": "Time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SettingsLayout.tsx",
+        84
+      ],
+      [
+        "src/views/card/index.tsx",
+        127
+      ]
+    ],
+    "translation": ""
+  },
+  "sRmePU": {
+    "message": "Time settings saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        48
+      ]
+    ],
+    "translation": ""
   },
   "MHrjPM": {
     "message": "Title",
@@ -10664,7 +11288,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        248
+        262
       ]
     ],
     "translation": "Kunne ikke tilføje etiket"
@@ -11032,7 +11656,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        235
+        249
       ]
     ],
     "translation": "Kunne ikke opdatere kort"
@@ -11188,7 +11812,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        183
+        184
       ]
     ],
     "translation": "fjernede tildelingen af <0>{0}</0> fra kortet"
@@ -11200,7 +11824,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        180
+        181
       ]
     ],
     "translation": "fjernede sin egen tildeling fra kortet"
@@ -11438,7 +12062,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        137
       ]
     ],
     "translation": "opdaterede et punkt på tjeklisten"
@@ -11450,7 +12074,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        127
       ]
     ],
     "translation": "opdaterede beskrivelsen"
@@ -11462,7 +12086,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        144
       ]
     ],
     "translation": "opdaterede forfaldsdatoen"
@@ -11474,7 +12098,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        126
       ]
     ],
     "translation": "opdaterede titlen"
@@ -11490,7 +12114,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        152
+        153
       ]
     ],
     "translation": "opdaterede titlen til <0>{0}</0>"
@@ -11980,7 +12604,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        71
+        72
       ],
       [
         "src/views/settings/WebhookSettings.tsx",
@@ -12061,6 +12685,34 @@
     ],
     "translation": "Hvorfor lave et open source-alternativ til Trello?"
   },
+  "iGFgjw": {
+    "message": "Work type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        227
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        198
+      ]
+    ],
+    "translation": ""
+  },
+  "ZUVtwp": {
+    "message": "Work types enabled for this project",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        128
+      ]
+    ],
+    "translation": ""
+  },
   "pmUArF": {
     "message": "Workspace",
     "placeholders": {},
@@ -12068,7 +12720,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        47
+        48
       ],
       [
         "src/views/board/index.tsx",
@@ -12264,6 +12916,18 @@
       ]
     ],
     "translation": "Rettigheder for arbejdsområdet"
+  },
+  "9J18c1": {
+    "message": "Workspace projects",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        94
+      ]
+    ],
+    "translation": ""
   },
   "MN6YzG": {
     "message": "Workspace slug updated",

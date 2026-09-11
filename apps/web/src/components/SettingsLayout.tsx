@@ -17,6 +17,7 @@ import {
   HiOutlineRectangleGroup,
   HiOutlineShieldCheck,
   HiOutlineUser,
+  HiOutlineClock,
 } from "react-icons/hi2";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useWorkspace } from "~/providers/workspace";
@@ -76,6 +77,12 @@ export function SettingsLayout({ children, currentTab }: SettingsLayoutProps) {
       icon: <HiOutlineCodeBracketSquare />,
       label: t`Integrations`,
       condition: canEditWorkspace,
+    },
+    {
+      key: "time",
+      icon: <HiOutlineClock />,
+      label: t`Time`,
+      condition: isAdmin,
     },
   ];
 

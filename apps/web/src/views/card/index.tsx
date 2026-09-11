@@ -39,6 +39,7 @@ import ListSelector from "./components/ListSelector";
 import MemberSelector from "./components/MemberSelector";
 import { NewChecklistForm } from "./components/NewChecklistForm";
 import NewCommentForm from "./components/NewCommentForm";
+import { TembolTimerButton } from "./components/tembol-timer-button";
 
 interface FormValues {
   cardId: string;
@@ -120,7 +121,20 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
 
   return (
     <div className="h-full w-[360px] border-l-[1px] border-light-300 bg-light-50 p-8 text-light-900 dark:border-dark-300 dark:bg-dark-50 dark:text-dark-900">
-      <div className="mb-4 flex w-full flex-row pt-[18px]">
+      {!isTemplate && (
+        <div className="mb-4 flex w-full flex-row pt-[18px]">
+          <p className="my-2 mb-2 w-[100px] shrink-0 text-sm font-medium">
+            {t`Time`}
+          </p>
+          <TembolTimerButton
+            cardPublicId={cardId ?? ""}
+            canEditProject={Boolean(canEditCard)}
+          />
+        </div>
+      )}
+      <div
+        className={`mb-4 flex w-full flex-row ${isTemplate ? "pt-[18px]" : ""}`}
+      >
         <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`List`}</p>
         <ListSelector
           cardPublicId={cardId ?? ""}

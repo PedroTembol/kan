@@ -32,7 +32,7 @@
     "comments": [],
     "origin": [
       ["src/views/boards/index.tsx", 58],
-      ["src/views/card/index.tsx", 321]
+      ["src/views/card/index.tsx", 335]
     ],
     "translation": "{0} | {1}"
   },
@@ -171,7 +171,7 @@
     "message": "Account",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/SettingsLayout.tsx", 41]],
+    "origin": [["src/components/SettingsLayout.tsx", 42]],
     "translation": "Cuenta"
   },
   "TKFUnX": {
@@ -192,6 +192,13 @@
     ],
     "translation": "Gestor de cuenta"
   },
+  "j94AVw": {
+    "message": "accumulated",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 300]],
+    "translation": "acumulados"
+  },
   "7L01XJ": {
     "message": "Actions",
     "placeholders": {},
@@ -205,6 +212,13 @@
     "comments": [],
     "origin": [["src/pages/partner/activate.tsx", 46]],
     "translation": "Activar | kan.bn"
+  },
+  "Vl07Uo": {
+    "message": "Activate identity",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 315]],
+    "translation": "Activar identidad"
   },
   "mkehy7": {
     "message": "Activate your account",
@@ -229,7 +243,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/index.tsx", 476],
+      ["src/views/card/index.tsx", 490],
       ["src/views/public/board/CardModal.tsx", 209]
     ],
     "translation": "Actividad"
@@ -339,6 +353,13 @@
     ],
     "translation": "Añadir miembro"
   },
+  "MdyqML": {
+    "message": "Add time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 329]],
+    "translation": "Añadir tiempo"
+  },
   "pBsoKL": {
     "message": "Add to favorites",
     "placeholders": {},
@@ -360,42 +381,42 @@
       "labelList": ["labelList"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 102]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 103]],
     "translation": "añadió {0} etiquetas: <0>{labelList}</0>"
   },
   "h4VV67": {
     "message": "added a checklist",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 132]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 133]],
     "translation": "añadió una lista de verificación"
   },
   "O83K21": {
     "message": "added a checklist item",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 135]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 136]],
     "translation": "añadió un elemento de lista de verificación"
   },
   "T21jY/": {
     "message": "added a label to the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 128]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 129]],
     "translation": "añadió una etiqueta a la tarjeta"
   },
   "rs7L54": {
     "message": "added a member to the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 130]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 131]],
     "translation": "añadió un miembro a la tarjeta"
   },
   "5y6qY8": {
     "message": "added an attachment",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 140]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 141]],
     "translation": "añadió un archivo adjunto"
   },
   "CujNX4": {
@@ -404,7 +425,7 @@
       "0": ["truncate(filename)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 278]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 279]],
     "translation": "añadió un archivo adjunto <0>{0}</0>"
   },
   "wakO3W": {
@@ -413,7 +434,7 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 208]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 209]],
     "translation": "añadió la lista de verificación <0>{0}</0>"
   },
   "E0t3jO": {
@@ -422,7 +443,7 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 232]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 233]],
     "translation": "añadió el elemento de lista de verificación <0>{0}</0>"
   },
   "b5FKyH": {
@@ -431,7 +452,7 @@
       "0": ["truncate(label)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 192]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 193]],
     "translation": "añadió la etiqueta <0>{0}</0>"
   },
   "pL78ec": {
@@ -607,7 +628,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 65],
+      ["src/components/SettingsLayout.tsx", 66],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 214]
     ],
     "translation": "API"
@@ -763,13 +784,20 @@
     ],
     "translation": "¿Estás seguro de que quieres eliminar tu cuenta?"
   },
+  "aAZXSW": {
+    "message": "Ask an admin to map your time identity before capturing time.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 248]],
+    "translation": "Pide a un administrador que asigne tu identidad de tiempo antes de capturar tiempo."
+  },
   "PyYD/v": {
     "message": "assigned <0>{0}</0> to the card",
     "placeholders": {
       "0": ["truncate(displayName)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 172]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 173]],
     "translation": "asignó <0>{0}</0> a la tarjeta"
   },
   "JUce1S": {
@@ -832,6 +860,26 @@
     "comments": [],
     "origin": [["src/views/boards/components/TemplateBoards.tsx", 28]],
     "translation": "Hoja de ruta básica"
+  },
+  "gpCYVr": {
+    "message": "Begin",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 391],
+      ["src/views/card/components/TembolTimeEntry.tsx", 291]
+    ],
+    "translation": "Inicio"
+  },
+  "MM8+Zl": {
+    "message": "Begin and end",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 346],
+      ["src/views/card/components/TembolTimeEntry.tsx", 248]
+    ],
+    "translation": "Inicio y fin"
   },
   "/XCg57": {
     "message": "Best for growing teams that need collaboration",
@@ -904,7 +952,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 58],
+      ["src/components/SettingsLayout.tsx", 59],
       ["src/views/boards/components/TemplateBoards.tsx", 68],
       ["src/views/settings/BillingSettings.tsx", 88]
     ],
@@ -930,7 +978,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/index.tsx", 543],
-      ["src/views/card/index.tsx", 321],
+      ["src/views/card/index.tsx", 335],
       ["src/views/public/board/index.tsx", 125]
     ],
     "translation": "Tablero"
@@ -1366,11 +1414,21 @@
     ],
     "translation": "Cancelar"
   },
+  "oxYPYl": {
+    "message": "Capture mode",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 335],
+      ["src/views/card/components/TembolTimeEntry.tsx", 235]
+    ],
+    "translation": "Modo de captura"
+  },
   "kryGs+": {
     "message": "Card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/index.tsx", 321]],
+    "origin": [["src/views/card/index.tsx", 335]],
     "translation": "Tarjeta"
   },
   "sU2uWc": {
@@ -1402,8 +1460,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/index.tsx", 384],
-      ["src/views/card/index.tsx", 421]
+      ["src/views/card/index.tsx", 398],
+      ["src/views/card/index.tsx", 435]
     ],
     "translation": "Tarjeta no encontrada"
   },
@@ -1431,6 +1489,13 @@
       ["src/views/public/board/CardModal.tsx", 38]
     ],
     "translation": "URL de la tarjeta copiada al portapapeles"
+  },
+  "27TtBe": {
+    "message": "Cards can only use active projects authorized for this workspace. Multiple projects may share a board.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 97]],
+    "translation": "Las tarjetas solo pueden usar proyectos activos autorizados para este espacio de trabajo. Varios proyectos pueden compartir un tablero."
   },
   "VhMDMg": {
     "message": "Change Password",
@@ -1465,8 +1530,8 @@
     },
     "comments": [],
     "origin": [
-      ["src/views/card/components/ActivityList.tsx", 303],
-      ["src/views/card/components/ActivityList.tsx", 317]
+      ["src/views/card/components/ActivityList.tsx", 304],
+      ["src/views/card/components/ActivityList.tsx", 318]
     ],
     "translation": "cambió la fecha de vencimiento a <0>{formattedDate}</0>"
   },
@@ -1579,7 +1644,7 @@
     "comments": [],
     "origin": [
       ["src/components/Dashboard.tsx", 281],
-      ["src/views/card/index.tsx", 375],
+      ["src/views/card/index.tsx", 389],
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 172],
       ["src/views/settings/components/NewApiKeyModal.tsx", 136]
     ],
@@ -1657,7 +1722,7 @@
     "message": "completed a checklist item",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 137]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 138]],
     "translation": "completó un elemento de la lista de verificación"
   },
   "29sSki": {
@@ -1666,7 +1731,7 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 249]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 250]],
     "translation": "completó el elemento de la lista de verificación <0>{0}</0>"
   },
   "tOZp9v": {
@@ -1889,6 +1954,23 @@
     ],
     "translation": "Funciones principales"
   },
+  "sOEY3D": {
+    "message": "Could not load older time entries.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/ActivityList.tsx", 546],
+      ["src/views/card/components/ActivityList.tsx", 555]
+    ],
+    "translation": "No se pudieron cargar las entradas de tiempo anteriores."
+  },
+  "Tg/MZ2": {
+    "message": "Could not save time settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 55]],
+    "translation": "No se pudieron guardar los ajustes de tiempo"
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -2025,7 +2107,7 @@
     "message": "created the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 124]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 125]],
     "translation": "creó la tarjeta"
   },
   "J5nbej": {
@@ -2165,6 +2247,33 @@
     "origin": [["src/components/UserMenu.tsx", 158]],
     "translation": "Oscuro"
   },
+  "Oe4SrY": {
+    "message": "Date (America/Puerto_Rico)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 353],
+      ["src/views/card/components/TembolTimeEntry.tsx", 255]
+    ],
+    "translation": "Fecha (America/Puerto_Rico)"
+  },
+  "+Die/R": {
+    "message": "Date and duration",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 345],
+      ["src/views/card/components/TembolTimeEntry.tsx", 247]
+    ],
+    "translation": "Fecha y duración"
+  },
+  "R2MAIW": {
+    "message": "Deactivate identity",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 314]],
+    "translation": "Desactivar identidad"
+  },
   "cp1rsD": {
     "message": "Deactivate invite link",
     "placeholders": {},
@@ -2200,6 +2309,7 @@
       ["src/views/card/components/DeleteCardConfirmation.tsx", 92],
       ["src/views/card/components/DeleteChecklistConfirmation.tsx", 67],
       ["src/views/card/components/DeleteCommentConfirmation.tsx", 83],
+      ["src/views/card/components/TembolTimeEntry.tsx", 190],
       ["src/views/settings/components/DeleteWebhookConfirmation.tsx", 82],
       ["src/views/settings/components/WebhookList.tsx", 136]
     ],
@@ -2285,14 +2395,14 @@
     "message": "deleted a checklist",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 134]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 135]],
     "translation": "eliminó una lista de verificación"
   },
   "W5r8Qh": {
     "message": "deleted a checklist item",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 139]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 140]],
     "translation": "eliminó un elemento de la lista de verificación"
   },
   "BMkVQ3": {
@@ -2301,7 +2411,7 @@
       "0": ["truncate(fromTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 224]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 225]],
     "translation": "eliminó la lista de verificación <0>{0}</0>"
   },
   "CHZ1jC": {
@@ -2310,7 +2420,7 @@
       "0": ["truncate(fromTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 267]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 268]],
     "translation": "eliminó el elemento de la lista de verificación <0>{0}</0>"
   },
   "f8fH8W": {
@@ -2460,7 +2570,7 @@
     "origin": [
       ["src/views/board/components/Filters.tsx", 171],
       ["src/views/board/components/NewCardForm.tsx", 575],
-      ["src/views/card/index.tsx", 153]
+      ["src/views/card/index.tsx", 167]
     ],
     "translation": "Fecha de vencimiento"
   },
@@ -2521,12 +2631,23 @@
     ],
     "translation": "Duplicando…"
   },
+  "mRWiYM": {
+    "message": "Duration (seconds)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 370],
+      ["src/views/card/components/TembolTimeEntry.tsx", 271]
+    ],
+    "translation": "Duración (segundos)"
+  },
   "ePK91l": {
     "message": "Edit",
     "placeholders": {},
     "comments": [],
     "origin": [
       ["src/components/YouTubeEmbed/YouTubeDropdown.tsx", 42],
+      ["src/views/card/components/TembolTimeEntry.tsx", 175],
       ["src/views/settings/components/WebhookList.tsx", 128]
     ],
     "translation": "Editar"
@@ -2633,6 +2754,16 @@
     "origin": [["src/views/settings/WorkspaceSettings.tsx", 73]],
     "translation": "Visibilidad del email"
   },
+  "xDr/ct": {
+    "message": "End",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 408],
+      ["src/views/card/components/TembolTimeEntry.tsx", 307]
+    ],
+    "translation": "Fin"
+  },
   "bFREhu": {
     "message": "End of list",
     "placeholders": {},
@@ -2731,6 +2862,16 @@
       ["src/views/pricing/components/PricingTiers.tsx", 71]
     ],
     "translation": "Enterprise"
+  },
+  "o21Y+P": {
+    "message": "entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/ActivityList.tsx", 609],
+      ["src/views/card/components/ActivityList.tsx", 620]
+    ],
+    "translation": "entradas"
   },
   "SlfejT": {
     "message": "Error",
@@ -3474,6 +3615,20 @@
     "origin": [["src/components/FeedbackModal.tsx", 75]],
     "translation": "Ideas para mejorar esta página..."
   },
+  "pkLwo7": {
+    "message": "Identity active",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 266]],
+    "translation": "Identidad activa"
+  },
+  "EfSm0C": {
+    "message": "Identity mappings were updated.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 49]],
+    "translation": "Se actualizaron las asignaciones de identidad."
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
@@ -3577,7 +3732,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 77],
+      ["src/components/SettingsLayout.tsx", 78],
       ["src/views/home/components/Features.tsx", 121]
     ],
     "translation": "Integraciones"
@@ -3738,6 +3893,13 @@
     "origin": [["src/providers/keyboard-shortcuts.tsx", 321]],
     "translation": "Atajos de teclado"
   },
+  "bVCRTR": {
+    "message": "Kimai identities",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 87]],
+    "translation": "Identidades de Kimai"
+  },
   "h8DugX": {
     "message": "Labels",
     "placeholders": {},
@@ -3747,7 +3909,7 @@
       ["src/views/board/components/Filters.tsx", 155],
       ["src/views/board/components/NewCardForm.tsx", 524],
       ["src/views/card/components/LabelSelector.tsx", 102],
-      ["src/views/card/index.tsx", 133]
+      ["src/views/card/index.tsx", 147]
     ],
     "translation": "Etiquetas"
   },
@@ -3881,7 +4043,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/components/CardContextDuplicateModal.tsx", 117],
-      ["src/views/card/index.tsx", 124]
+      ["src/views/card/index.tsx", 138]
     ],
     "translation": "Lista"
   },
@@ -3913,8 +4075,15 @@
     "message": "Load more activities",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 579]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 740]],
     "translation": "Cargar más actividades"
+  },
+  "XCrp07": {
+    "message": "Load older",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 729]],
+    "translation": "Cargar anteriores"
   },
   "0qyZ4b": {
     "message": "Loading permissions...",
@@ -3925,11 +4094,21 @@
     ],
     "translation": "Cargando permisos..."
   },
+  "ZhttHO": {
+    "message": "Loading timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 174]],
+    "translation": "Cargando el temporizador"
+  },
   "Z3FXyt": {
     "message": "Loading...",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 579]],
+    "origin": [
+      ["src/views/card/components/ActivityList.tsx", 729],
+      ["src/views/card/components/ActivityList.tsx", 740]
+    ],
     "translation": "Cargando..."
   },
   "N/bcWA": {
@@ -3991,11 +4170,18 @@
     ],
     "translation": "Gestionar miembros"
   },
+  "24afAU": {
+    "message": "Map each workspace member to a non-admin Kimai user and assign a default work type. This never happens automatically.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 90]],
+    "translation": "Asigna cada miembro del espacio de trabajo a un usuario de Kimai que no sea administrador y elige un tipo de trabajo predeterminado. Esto nunca ocurre de forma automática."
+  },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 138]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 139]],
     "translation": "marcó un elemento de la lista de verificación como incompleto"
   },
   "jl3aEJ": {
@@ -4004,7 +4190,7 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 258]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 259]],
     "translation": "marcó el elemento de la lista de verificación <0>{0}</0> como incompleto"
   },
   "vo2a+a": {
@@ -4040,8 +4226,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/ActivityList.tsx", 55],
-      ["src/views/card/components/ActivityList.tsx", 88],
+      ["src/views/card/components/ActivityList.tsx", 56],
+      ["src/views/card/components/ActivityList.tsx", 89],
       ["src/views/members/index.tsx", 222]
     ],
     "translation": "Miembro"
@@ -4069,7 +4255,7 @@
       ["src/views/board/components/Filters.tsx", 147],
       ["src/views/board/components/NewCardForm.tsx", 482],
       ["src/views/card/components/MemberSelector.tsx", 116],
-      ["src/views/card/index.tsx", 143],
+      ["src/views/card/index.tsx", 157],
       ["src/views/members/index.tsx", 284],
       ["src/views/pricing/components/FeatureComparisonTable.tsx", 90]
     ],
@@ -4162,15 +4348,25 @@
       "1": ["truncate(toList)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 160]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 161]],
     "translation": "movió la tarjeta de <0>{0}</0> a <1>{1}</1>"
   },
   "T7LJic": {
     "message": "moved the card to another list",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 127]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 128]],
     "translation": "movió la tarjeta a otra lista"
+  },
+  "9frhIK": {
+    "message": "My time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/ActivityList.tsx", 590],
+      ["src/views/card/components/ActivityList.tsx", 606]
+    ],
+    "translation": "Mi tiempo"
   },
   "uEGGDs": {
     "message": "My webhook",
@@ -4374,6 +4570,13 @@
     "origin": [["src/views/board/components/Filters.tsx", 137]],
     "translation": "Sin fechas"
   },
+  "DM7JFa": {
+    "message": "No default work type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 243]],
+    "translation": "Sin tipo de trabajo predeterminado"
+  },
   "sY2lzr": {
     "message": "No download URL available for this attachment.",
     "placeholders": {},
@@ -4439,6 +4642,16 @@
     "origin": [["src/views/settings/components/WebhookList.tsx", 196]],
     "translation": "No hay webhooks configurados. Agregue un webhook para recibir notificaciones."
   },
+  "1DBGsz": {
+    "message": "Notes",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 304],
+      ["src/views/card/components/TembolTimeEntry.tsx", 220]
+    ],
+    "translation": "Notas"
+  },
   "9h7RDh": {
     "message": "Offer",
     "placeholders": {},
@@ -4483,6 +4696,13 @@
     "origin": [["src/views/settings/WorkspaceSettings.tsx", 88]],
     "translation": "Una vez que elimines tu espacio de trabajo, no hay vuelta atrás. Esta acción no se puede deshacer."
   },
+  "Pzq+MA": {
+    "message": "Only workspace admins can manage time identities.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 76]],
+    "translation": "Solo los administradores del espacio de trabajo pueden gestionar las identidades de tiempo."
+  },
   "69b7aE": {
     "message": "Open command menu",
     "placeholders": {},
@@ -4512,6 +4732,13 @@
     "comments": [],
     "origin": [["src/views/oss-friends/index.tsx", 58]],
     "translation": "Amigos de código abierto"
+  },
+  "9cnf+Z": {
+    "message": "Optional notes",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 313]],
+    "translation": "Notas opcionales"
   },
   "BzEFor": {
     "message": "or",
@@ -4629,11 +4856,21 @@
     ],
     "translation": "Las contraseñas no coinciden"
   },
+  "4oudPb": {
+    "message": "Pause timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 266]],
+    "translation": "Pausar temporizador"
+  },
   "URAE3q": {
     "message": "Paused",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/members/index.tsx", 230]],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 300],
+      ["src/views/members/index.tsx", 230]
+    ],
     "translation": "Pausado"
   },
   "UbYdrA": {
@@ -4690,7 +4927,7 @@
     "message": "Permissions",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/components/SettingsLayout.tsx", 53]],
+    "origin": [["src/components/SettingsLayout.tsx", 54]],
     "translation": "Permisos"
   },
   "Jgaz7E": {
@@ -4848,8 +5085,8 @@
       ["src/views/card/components/NewChecklistForm.tsx", 82],
       ["src/views/card/components/NewChecklistItemForm.tsx", 106],
       ["src/views/card/components/NewCommentForm.tsx", 38],
-      ["src/views/card/index.tsx", 236],
-      ["src/views/card/index.tsx", 249],
+      ["src/views/card/index.tsx", 250],
+      ["src/views/card/index.tsx", 263],
       ["src/views/members/components/DeleteMemberConfirmation.tsx", 28],
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 42],
       ["src/views/members/components/EditMemberPermissionsModal.tsx", 65],
@@ -4986,6 +5223,13 @@
     "origin": [["src/views/settings/AccountSettings.tsx", 30]],
     "translation": "Foto de perfil"
   },
+  "e0NrBM": {
+    "message": "Project",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 188]],
+    "translation": "Proyecto"
+  },
   "7d1a0d": {
     "message": "Public",
     "placeholders": {},
@@ -5079,28 +5323,28 @@
       "labelList": ["labelList"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 116]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 117]],
     "translation": "eliminó {0} etiquetas: <0>{labelList}</0>"
   },
   "kQwvU8": {
     "message": "removed a label from the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 129]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 130]],
     "translation": "eliminó una etiqueta de la tarjeta"
   },
   "uck1tz": {
     "message": "removed a member from the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 131]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 132]],
     "translation": "eliminó un miembro de la tarjeta"
   },
   "KEim/+": {
     "message": "removed an attachment",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 141]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 142]],
     "translation": "eliminó un adjunto"
   },
   "zwTiVn": {
@@ -5109,7 +5353,7 @@
       "0": ["truncate(filename)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 288]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 289]],
     "translation": "eliminó un adjunto <0>{0}</0>"
   },
   "Qh7QmR": {
@@ -5125,7 +5369,7 @@
       "0": ["truncate(label)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 200]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 201]],
     "translation": "eliminó la etiqueta <0>{0}</0>"
   },
   "aHRWVI": {
@@ -5133,8 +5377,8 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/views/card/components/ActivityList.tsx", 144],
-      ["src/views/card/components/ActivityList.tsx", 324]
+      ["src/views/card/components/ActivityList.tsx", 145],
+      ["src/views/card/components/ActivityList.tsx", 325]
     ],
     "translation": "eliminó la fecha de vencimiento"
   },
@@ -5142,7 +5386,7 @@
     "message": "renamed a checklist",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 133]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 134]],
     "translation": "renombró una lista de verificación"
   },
   "3ZjRJY": {
@@ -5151,7 +5395,7 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 216]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 217]],
     "translation": "renombró la lista de verificación <0>{0}</0>"
   },
   "NH54UR": {
@@ -5160,7 +5404,7 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 240]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 241]],
     "translation": "renombró el elemento de la lista de verificación a <0>{0}</0>"
   },
   "Yx0Ud8": {
@@ -5202,6 +5446,13 @@
     "comments": [],
     "origin": [["src/views/home/components/Footer.tsx", 114]],
     "translation": "Recursos"
+  },
+  "F6mSJG": {
+    "message": "Resume timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 294]],
+    "translation": "Reanudar temporizador"
   },
   "5k0NLb": {
     "message": "Review",
@@ -5253,6 +5504,13 @@
     "origin": [["src/views/pricing/components/Pricing.tsx", 72]],
     "translation": "Ejecutar en tu propia infraestructura"
   },
+  "RiQMUh": {
+    "message": "Running",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 272]],
+    "translation": "En curso"
+  },
   "YEOVrT": {
     "message": "SAML SSO",
     "placeholders": {},
@@ -5276,6 +5534,7 @@
     "origin": [
       ["src/components/YouTubeEmbed/EditYouTubeModal.tsx", 183],
       ["src/views/card/components/Comment.tsx", 202],
+      ["src/views/card/components/TembolTimeEntry.tsx", 354],
       ["src/views/settings/components/Avatar.tsx", 290]
     ],
     "translation": "Guardar"
@@ -5287,12 +5546,40 @@
     "origin": [["src/views/settings/components/NewWebhookModal.tsx", 344]],
     "translation": "Guardar cambios"
   },
+  "39Jr+q": {
+    "message": "Save mapping",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 288]],
+    "translation": "Guardar asignación"
+  },
+  "HmOe7e": {
+    "message": "Save project availability",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 186]],
+    "translation": "Guardar disponibilidad de proyectos"
+  },
+  "o0gVhG": {
+    "message": "Save time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 455]],
+    "translation": "Guardar tiempo"
+  },
   "MdwUGG": {
     "message": "Save time with reusable board templates.",
     "placeholders": {},
     "comments": [],
     "origin": [["src/views/home/components/Features.tsx", 116]],
     "translation": "Ahorra tiempo con plantillas de tableros reutilizables."
+  },
+  "icPuRc": {
+    "message": "Save work types",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 166]],
+    "translation": "Guardar tipos de trabajo"
   },
   "cOh+MI": {
     "message": "Screening",
@@ -5362,6 +5649,13 @@
     "origin": [["src/views/home/components/Testimonials.tsx", 239]],
     "translation": "Mira lo que nuestros usuarios dicen sobre Kan"
   },
+  "zWr7J5": {
+    "message": "Select a Kimai user",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 220]],
+    "translation": "Selecciona un usuario de Kimai"
+  },
   "zYRVNp": {
     "message": "Select a list",
     "placeholders": {},
@@ -5370,6 +5664,23 @@
       ["src/views/board/components/CardContextDuplicateModal.tsx", 131]
     ],
     "translation": "Seleccionar una lista"
+  },
+  "A5QX29": {
+    "message": "Select a project",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 212]],
+    "translation": "Selecciona un proyecto"
+  },
+  "a0Tfsf": {
+    "message": "Select a work type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 238],
+      ["src/views/card/components/TembolTimeEntry.tsx", 210]
+    ],
+    "translation": "Selecciona un tipo de trabajo"
   },
   "NM2hyD": {
     "message": "Select a workspace",
@@ -5420,7 +5731,7 @@
     "message": "self-assigned the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 169]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 170]],
     "translation": "se autoasignó la tarjeta"
   },
   "RoafuO": {
@@ -5478,7 +5789,7 @@
     "message": "set the due date",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 142]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 143]],
     "translation": "estableció la fecha de vencimiento"
   },
   "JjEJSy": {
@@ -5493,7 +5804,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 102],
+      ["src/components/SettingsLayout.tsx", 109],
       ["src/components/SideNavigation.tsx", 134]
     ],
     "translation": "Configuración"
@@ -5532,6 +5843,16 @@
     "comments": [],
     "origin": [["src/views/settings/PermissionsSettings.tsx", 49]],
     "translation": "Configuración | Permisos"
+  },
+  "TlCOMr": {
+    "message": "Settings | Time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/settings/TimeSettings.tsx", 74],
+      ["src/views/settings/TimeSettings.tsx", 84]
+    ],
+    "translation": "Ajustes | Tiempo"
   },
   "+h2faV": {
     "message": "Settings | Webhooks",
@@ -5751,6 +6072,13 @@
     "origin": [["src/views/pricing/index.tsx", 47]],
     "translation": "Comienza gratis. Actualiza a medida que tu equipo crece. Sin tarifas ocultas, sin contratos."
   },
+  "UBj8RW": {
+    "message": "Start timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 295]],
+    "translation": "Iniciar temporizador"
+  },
   "lUlbS2": {
     "message": "Start your 14-day free trial, cancel anytime.",
     "placeholders": {},
@@ -5832,6 +6160,13 @@
     "origin": [["src/views/pricing/components/Pricing.tsx", 57]],
     "translation": "Apoya el desarrollo del proyecto"
   },
+  "cytDUN": {
+    "message": "Switch timer to this card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 292]],
+    "translation": "Cambiar el temporizador a esta tarjeta"
+  },
   "D+NlUC": {
     "message": "System",
     "placeholders": {},
@@ -5843,7 +6178,10 @@
     "message": "Team",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/onboarding/select-plan/index.tsx", 95]],
+    "origin": [
+      ["src/views/card/components/ActivityList.tsx", 601],
+      ["src/views/onboarding/select-plan/index.tsx", 95]
+    ],
     "translation": "Equipo"
   },
   "bff61F": {
@@ -5856,6 +6194,13 @@
       ["src/views/members/index.tsx", 311]
     ],
     "translation": "Plan de equipo"
+  },
+  "RElM0Q": {
+    "message": "Team time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/ActivityList.tsx", 606]],
+    "translation": "Tiempo del equipo"
   },
   "CAL6E9": {
     "message": "Teams",
@@ -6147,6 +6492,16 @@
     ],
     "translation": "Los permisos de este miembro se han restablecido a los valores predeterminados de su rol."
   },
+  "5v3Faz": {
+    "message": "This overlaps another entry. Submit again to confirm.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 427],
+      ["src/views/card/components/TembolTimeEntry.tsx", 325]
+    ],
+    "translation": "Esta entrada se solapa con otra. Envíala de nuevo para confirmar."
+  },
   "HQVm6e": {
     "message": "This URL has already been taken",
     "placeholders": {},
@@ -6227,6 +6582,23 @@
     "comments": [],
     "origin": [["src/views/card/components/Dropdown.tsx", 93]],
     "translation": "ID del ticket copiado al portapapeles"
+  },
+  "LhMjLm": {
+    "message": "Time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/components/SettingsLayout.tsx", 84],
+      ["src/views/card/index.tsx", 127]
+    ],
+    "translation": "Tiempo"
+  },
+  "sRmePU": {
+    "message": "Time settings saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 48]],
+    "translation": "Ajustes de tiempo guardados"
   },
   "MHrjPM": {
     "message": "Title",
@@ -6331,7 +6703,7 @@
     "message": "Unable to add label",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/index.tsx", 248]],
+    "origin": [["src/views/card/index.tsx", 262]],
     "translation": "No se pudo agregar la etiqueta"
   },
   "LeM5RY": {
@@ -6554,7 +6926,7 @@
     "comments": [],
     "origin": [
       ["src/views/board/index.tsx", 279],
-      ["src/views/card/index.tsx", 235]
+      ["src/views/card/index.tsx", 249]
     ],
     "translation": "No se pudo actualizar la tarjeta"
   },
@@ -6647,14 +7019,14 @@
       "0": ["truncate(displayName)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 183]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 184]],
     "translation": "desasignó a <0>{0}</0> de la tarjeta"
   },
   "hAMddS": {
     "message": "unassigned themselves from the card",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 180]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 181]],
     "translation": "se desasignó a sí mismo de la tarjeta"
   },
   "9Xigls": {
@@ -6798,28 +7170,28 @@
     "message": "updated a checklist item",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 136]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 137]],
     "translation": "actualizó un elemento de la lista de verificación"
   },
   "tGwwnq": {
     "message": "updated the description",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 126]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 127]],
     "translation": "actualizó la descripción"
   },
   "RfgJqw": {
     "message": "updated the due date",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 143]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 144]],
     "translation": "actualizó la fecha de vencimiento"
   },
   "V3MPSQ": {
     "message": "updated the title",
     "placeholders": {},
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 125]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 126]],
     "translation": "actualizó el título"
   },
   "zERArS": {
@@ -6828,7 +7200,7 @@
       "0": ["truncate(toTitle)"]
     },
     "comments": [],
-    "origin": [["src/views/card/components/ActivityList.tsx", 152]],
+    "origin": [["src/views/card/components/ActivityList.tsx", 153]],
     "translation": "actualizó el título a <0>{0}</0>"
   },
   "kwkhPe": {
@@ -7134,7 +7506,7 @@
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 71],
+      ["src/components/SettingsLayout.tsx", 72],
       ["src/views/settings/WebhookSettings.tsx", 28]
     ],
     "translation": "Webhooks"
@@ -7181,12 +7553,29 @@
     "origin": [["src/views/home/components/Faqs.tsx", 22]],
     "translation": "¿Por qué hacer un Trello de código abierto?"
   },
+  "iGFgjw": {
+    "message": "Work type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      ["src/views/card/components/tembol-timer-button.tsx", 227],
+      ["src/views/card/components/TembolTimeEntry.tsx", 198]
+    ],
+    "translation": "Tipo de trabajo"
+  },
+  "ZUVtwp": {
+    "message": "Work types enabled for this project",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 128]],
+    "translation": "Tipos de trabajo habilitados para este proyecto"
+  },
   "pmUArF": {
     "message": "Workspace",
     "placeholders": {},
     "comments": [],
     "origin": [
-      ["src/components/SettingsLayout.tsx", 47],
+      ["src/components/SettingsLayout.tsx", 48],
       ["src/views/board/index.tsx", 543],
       ["src/views/boards/index.tsx", 58],
       ["src/views/members/index.tsx", 279],
@@ -7313,6 +7702,13 @@
     "comments": [],
     "origin": [["src/views/settings/PermissionsSettings.tsx", 53]],
     "translation": "Permisos del espacio de trabajo"
+  },
+  "9J18c1": {
+    "message": "Workspace projects",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/settings/TimeSettings.tsx", 94]],
+    "translation": "Proyectos del espacio de trabajo"
   },
   "MN6YzG": {
     "message": "Workspace slug updated",

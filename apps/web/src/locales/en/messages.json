@@ -60,7 +60,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        321
+        335
       ]
     ],
     "translation": "{0} | {1}"
@@ -297,7 +297,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        41
+        42
       ]
     ],
     "translation": "Account"
@@ -326,6 +326,18 @@
     ],
     "translation": "Account manager"
   },
+  "j94AVw": {
+    "message": "accumulated",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        300
+      ]
+    ],
+    "translation": "accumulated"
+  },
   "7L01XJ": {
     "message": "Actions",
     "placeholders": {},
@@ -349,6 +361,18 @@
       ]
     ],
     "translation": "Activate | kan.bn"
+  },
+  "Vl07Uo": {
+    "message": "Activate identity",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        315
+      ]
+    ],
+    "translation": "Activate identity"
   },
   "mkehy7": {
     "message": "Activate your account",
@@ -389,7 +413,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        476
+        490
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -570,6 +594,18 @@
     ],
     "translation": "Add member"
   },
+  "MdyqML": {
+    "message": "Add time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        329
+      ]
+    ],
+    "translation": "Add time"
+  },
   "pBsoKL": {
     "message": "Add to favorites",
     "placeholders": {},
@@ -608,7 +644,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        102
+        103
       ]
     ],
     "translation": "added {0} labels: <0>{labelList}</0>"
@@ -620,7 +656,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        133
       ]
     ],
     "translation": "added a checklist"
@@ -632,7 +668,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        136
       ]
     ],
     "translation": "added a checklist item"
@@ -644,7 +680,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        129
       ]
     ],
     "translation": "added a label to the card"
@@ -656,7 +692,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        131
       ]
     ],
     "translation": "added a member to the card"
@@ -668,7 +704,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        141
       ]
     ],
     "translation": "added an attachment"
@@ -684,7 +720,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        278
+        279
       ]
     ],
     "translation": "added an attachment <0>{0}</0>"
@@ -700,7 +736,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        208
+        209
       ]
     ],
     "translation": "added checklist <0>{0}</0>"
@@ -716,7 +752,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        232
+        233
       ]
     ],
     "translation": "added checklist item <0>{0}</0>"
@@ -732,7 +768,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        192
+        193
       ]
     ],
     "translation": "added label <0>{0}</0>"
@@ -1020,7 +1056,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        65
+        66
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -1273,6 +1309,18 @@
     ],
     "translation": "Are you sure you want to delete your account?"
   },
+  "aAZXSW": {
+    "message": "Ask an admin to map your time identity before capturing time.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        248
+      ]
+    ],
+    "translation": "Ask an admin to map your time identity before capturing time."
+  },
   "PyYD/v": {
     "message": "assigned <0>{0}</0> to the card",
     "placeholders": {
@@ -1284,7 +1332,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        172
+        173
       ]
     ],
     "translation": "assigned <0>{0}</0> to the card"
@@ -1388,6 +1436,38 @@
       ]
     ],
     "translation": "Basic Roadmap"
+  },
+  "gpCYVr": {
+    "message": "Begin",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        391
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        291
+      ]
+    ],
+    "translation": "Begin"
+  },
+  "MM8+Zl": {
+    "message": "Begin and end",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        346
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        248
+      ]
+    ],
+    "translation": "Begin and end"
   },
   "/XCg57": {
     "message": "Best for growing teams that need collaboration",
@@ -1507,7 +1587,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        58
+        59
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -1555,7 +1635,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        321
+        335
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2297,6 +2377,22 @@
     ],
     "translation": "Cancel"
   },
+  "oxYPYl": {
+    "message": "Capture mode",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        335
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        235
+      ]
+    ],
+    "translation": "Capture mode"
+  },
   "kryGs+": {
     "message": "Card",
     "placeholders": {},
@@ -2304,7 +2400,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        321
+        335
       ]
     ],
     "translation": "Card"
@@ -2356,11 +2452,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        384
+        398
       ],
       [
         "src/views/card/index.tsx",
-        421
+        435
       ]
     ],
     "translation": "Card not found"
@@ -2408,6 +2504,18 @@
       ]
     ],
     "translation": "Card URL copied to clipboard"
+  },
+  "27TtBe": {
+    "message": "Cards can only use active projects authorized for this workspace. Multiple projects may share a board.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        97
+      ]
+    ],
+    "translation": "Cards can only use active projects authorized for this workspace. Multiple projects may share a board."
   },
   "VhMDMg": {
     "message": "Change Password",
@@ -2468,11 +2576,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        303
+        304
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        317
+        318
       ]
     ],
     "translation": "changed the due date to <0>{formattedDate}</0>"
@@ -2648,7 +2756,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        375
+        389
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -2780,7 +2888,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        138
       ]
     ],
     "translation": "completed a checklist item"
@@ -2796,7 +2904,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        249
+        250
       ]
     ],
     "translation": "completed checklist item <0>{0}</0>"
@@ -3159,6 +3267,34 @@
     ],
     "translation": "Core features"
   },
+  "sOEY3D": {
+    "message": "Could not load older time entries.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        546
+      ],
+      [
+        "src/views/card/components/ActivityList.tsx",
+        555
+      ]
+    ],
+    "translation": "Could not load older time entries."
+  },
+  "Tg/MZ2": {
+    "message": "Could not save time settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        55
+      ]
+    ],
+    "translation": "Could not save time settings"
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -3390,7 +3526,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        124
+        125
       ]
     ],
     "translation": "created the card"
@@ -3619,6 +3755,50 @@
     ],
     "translation": "Dark"
   },
+  "Oe4SrY": {
+    "message": "Date (America/Puerto_Rico)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        353
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        255
+      ]
+    ],
+    "translation": "Date (America/Puerto_Rico)"
+  },
+  "+Die/R": {
+    "message": "Date and duration",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        345
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        247
+      ]
+    ],
+    "translation": "Date and duration"
+  },
+  "R2MAIW": {
+    "message": "Deactivate identity",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        314
+      ]
+    ],
+    "translation": "Deactivate identity"
+  },
   "cp1rsD": {
     "message": "Deactivate invite link",
     "placeholders": {},
@@ -3687,6 +3867,10 @@
       [
         "src/views/card/components/DeleteCommentConfirmation.tsx",
         83
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        190
       ],
       [
         "src/views/settings/components/DeleteWebhookConfirmation.tsx",
@@ -3834,7 +4018,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        135
       ]
     ],
     "translation": "deleted a checklist"
@@ -3846,7 +4030,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        140
       ]
     ],
     "translation": "deleted a checklist item"
@@ -3862,7 +4046,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        224
+        225
       ]
     ],
     "translation": "deleted checklist <0>{0}</0>"
@@ -3878,7 +4062,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        267
+        268
       ]
     ],
     "translation": "deleted checklist item <0>{0}</0>"
@@ -4159,7 +4343,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        153
+        167
       ]
     ],
     "translation": "Due date"
@@ -4256,6 +4440,22 @@
     ],
     "translation": "Duplicating…"
   },
+  "mRWiYM": {
+    "message": "Duration (seconds)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        370
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        271
+      ]
+    ],
+    "translation": "Duration (seconds)"
+  },
   "ePK91l": {
     "message": "Edit",
     "placeholders": {},
@@ -4264,6 +4464,10 @@
       [
         "src/components/YouTubeEmbed/YouTubeDropdown.tsx",
         42
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        175
       ],
       [
         "src/views/settings/components/WebhookList.tsx",
@@ -4440,6 +4644,22 @@
     ],
     "translation": "Email visibility"
   },
+  "xDr/ct": {
+    "message": "End",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        408
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        307
+      ]
+    ],
+    "translation": "End"
+  },
   "bFREhu": {
     "message": "End of list",
     "placeholders": {},
@@ -4595,6 +4815,22 @@
       ]
     ],
     "translation": "Enterprise"
+  },
+  "o21Y+P": {
+    "message": "entries",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        609
+      ],
+      [
+        "src/views/card/components/ActivityList.tsx",
+        620
+      ]
+    ],
+    "translation": "entries"
   },
   "SlfejT": {
     "message": "Error",
@@ -5830,6 +6066,30 @@
     ],
     "translation": "Ideas to improve this page..."
   },
+  "pkLwo7": {
+    "message": "Identity active",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        266
+      ]
+    ],
+    "translation": "Identity active"
+  },
+  "EfSm0C": {
+    "message": "Identity mappings were updated.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        49
+      ]
+    ],
+    "translation": "Identity mappings were updated."
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
@@ -6005,7 +6265,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        77
+        78
       ],
       [
         "src/views/home/components/Features.tsx",
@@ -6272,6 +6532,18 @@
     ],
     "translation": "Keyboard Shortcuts"
   },
+  "bVCRTR": {
+    "message": "Kimai identities",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        87
+      ]
+    ],
+    "translation": "Kimai identities"
+  },
   "h8DugX": {
     "message": "Labels",
     "placeholders": {},
@@ -6295,7 +6567,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        133
+        147
       ]
     ],
     "translation": "Labels"
@@ -6521,7 +6793,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        124
+        138
       ]
     ],
     "translation": "List"
@@ -6573,10 +6845,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        579
+        740
       ]
     ],
     "translation": "Load more activities"
+  },
+  "XCrp07": {
+    "message": "Load older",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        729
+      ]
+    ],
+    "translation": "Load older"
   },
   "0qyZ4b": {
     "message": "Loading permissions...",
@@ -6590,6 +6874,18 @@
     ],
     "translation": "Loading permissions..."
   },
+  "ZhttHO": {
+    "message": "Loading timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        174
+      ]
+    ],
+    "translation": "Loading timer"
+  },
   "Z3FXyt": {
     "message": "Loading...",
     "placeholders": {},
@@ -6597,7 +6893,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        579
+        729
+      ],
+      [
+        "src/views/card/components/ActivityList.tsx",
+        740
       ]
     ],
     "translation": "Loading..."
@@ -6702,6 +7002,18 @@
     ],
     "translation": "Manage members"
   },
+  "24afAU": {
+    "message": "Map each workspace member to a non-admin Kimai user and assign a default work type. This never happens automatically.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        90
+      ]
+    ],
+    "translation": "Map each workspace member to a non-admin Kimai user and assign a default work type. This never happens automatically."
+  },
   "IDvohQ": {
     "message": "marked a checklist item as incomplete",
     "placeholders": {},
@@ -6709,7 +7021,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        139
       ]
     ],
     "translation": "marked a checklist item as incomplete"
@@ -6725,7 +7037,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        258
+        259
       ]
     ],
     "translation": "marked checklist item <0>{0}</0> as incomplete"
@@ -6785,11 +7097,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        55
+        56
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        88
+        89
       ],
       [
         "src/views/members/index.tsx",
@@ -6845,7 +7157,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        143
+        157
       ],
       [
         "src/views/members/index.tsx",
@@ -7004,7 +7316,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        160
+        161
       ]
     ],
     "translation": "moved the card from <0>{0}</0> to<1>{1}</1>"
@@ -7016,10 +7328,26 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        128
       ]
     ],
     "translation": "moved the card to another list"
+  },
+  "9frhIK": {
+    "message": "My time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        590
+      ],
+      [
+        "src/views/card/components/ActivityList.tsx",
+        606
+      ]
+    ],
+    "translation": "My time"
   },
   "uEGGDs": {
     "message": "My webhook",
@@ -7365,6 +7693,18 @@
     ],
     "translation": "No dates"
   },
+  "DM7JFa": {
+    "message": "No default work type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        243
+      ]
+    ],
+    "translation": "No default work type"
+  },
   "sY2lzr": {
     "message": "No download URL available for this attachment.",
     "placeholders": {},
@@ -7477,6 +7817,22 @@
     ],
     "translation": "No webhooks configured. Add a webhook to receive notifications."
   },
+  "1DBGsz": {
+    "message": "Notes",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        304
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        220
+      ]
+    ],
+    "translation": "Notes"
+  },
   "9h7RDh": {
     "message": "Offer",
     "placeholders": {},
@@ -7549,6 +7905,18 @@
     ],
     "translation": "Once you delete your workspace, there is no going back. This action cannot be undone."
   },
+  "Pzq+MA": {
+    "message": "Only workspace admins can manage time identities.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        76
+      ]
+    ],
+    "translation": "Only workspace admins can manage time identities."
+  },
   "69b7aE": {
     "message": "Open command menu",
     "placeholders": {},
@@ -7596,6 +7964,18 @@
       ]
     ],
     "translation": "Open Source Friends"
+  },
+  "9cnf+Z": {
+    "message": "Optional notes",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        313
+      ]
+    ],
+    "translation": "Optional notes"
   },
   "BzEFor": {
     "message": "or",
@@ -7781,11 +8161,27 @@
     ],
     "translation": "Passwords do not match"
   },
+  "4oudPb": {
+    "message": "Pause timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        266
+      ]
+    ],
+    "translation": "Pause timer"
+  },
   "URAE3q": {
     "message": "Paused",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        300
+      ],
       [
         "src/views/members/index.tsx",
         230
@@ -7888,7 +8284,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        53
+        54
       ]
     ],
     "translation": "Permissions"
@@ -8212,11 +8608,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        236
+        250
       ],
       [
         "src/views/card/index.tsx",
-        249
+        263
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -8502,6 +8898,18 @@
     ],
     "translation": "Profile picture"
   },
+  "e0NrBM": {
+    "message": "Project",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        188
+      ]
+    ],
+    "translation": "Project"
+  },
   "7d1a0d": {
     "message": "Public",
     "placeholders": {},
@@ -8660,7 +9068,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        116
+        117
       ]
     ],
     "translation": "removed {0} labels: <0>{labelList}</0>"
@@ -8672,7 +9080,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        130
       ]
     ],
     "translation": "removed a label from the card"
@@ -8684,7 +9092,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        132
       ]
     ],
     "translation": "removed a member from the card"
@@ -8696,7 +9104,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        142
       ]
     ],
     "translation": "removed an attachment"
@@ -8712,7 +9120,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        288
+        289
       ]
     ],
     "translation": "removed an attachment <0>{0}</0>"
@@ -8740,7 +9148,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        200
+        201
       ]
     ],
     "translation": "removed label <0>{0}</0>"
@@ -8752,11 +9160,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        145
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        324
+        325
       ]
     ],
     "translation": "removed the due date"
@@ -8768,7 +9176,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        134
       ]
     ],
     "translation": "renamed a checklist"
@@ -8784,7 +9192,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        216
+        217
       ]
     ],
     "translation": "renamed checklist <0>{0}</0>"
@@ -8800,7 +9208,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        240
+        241
       ]
     ],
     "translation": "renamed checklist item to <0>{0}</0>"
@@ -8868,6 +9276,18 @@
       ]
     ],
     "translation": "Resources"
+  },
+  "F6mSJG": {
+    "message": "Resume timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        294
+      ]
+    ],
+    "translation": "Resume timer"
   },
   "5k0NLb": {
     "message": "Review",
@@ -8954,6 +9374,18 @@
     ],
     "translation": "Run on your own infrastructure"
   },
+  "RiQMUh": {
+    "message": "Running",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        272
+      ]
+    ],
+    "translation": "Running"
+  },
   "YEOVrT": {
     "message": "SAML SSO",
     "placeholders": {},
@@ -8992,6 +9424,10 @@
         202
       ],
       [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        354
+      ],
+      [
         "src/views/settings/components/Avatar.tsx",
         290
       ]
@@ -9010,6 +9446,42 @@
     ],
     "translation": "Save changes"
   },
+  "39Jr+q": {
+    "message": "Save mapping",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        288
+      ]
+    ],
+    "translation": "Save mapping"
+  },
+  "HmOe7e": {
+    "message": "Save project availability",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        186
+      ]
+    ],
+    "translation": "Save project availability"
+  },
+  "o0gVhG": {
+    "message": "Save time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        455
+      ]
+    ],
+    "translation": "Save time"
+  },
   "MdwUGG": {
     "message": "Save time with reusable board templates.",
     "placeholders": {},
@@ -9021,6 +9493,18 @@
       ]
     ],
     "translation": "Save time with reusable board templates."
+  },
+  "icPuRc": {
+    "message": "Save work types",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        166
+      ]
+    ],
+    "translation": "Save work types"
   },
   "cOh+MI": {
     "message": "Screening",
@@ -9134,6 +9618,18 @@
     ],
     "translation": "See what our users are saying about Kan"
   },
+  "zWr7J5": {
+    "message": "Select a Kimai user",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        220
+      ]
+    ],
+    "translation": "Select a Kimai user"
+  },
   "zYRVNp": {
     "message": "Select a list",
     "placeholders": {},
@@ -9145,6 +9641,34 @@
       ]
     ],
     "translation": "Select a list"
+  },
+  "A5QX29": {
+    "message": "Select a project",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        212
+      ]
+    ],
+    "translation": "Select a project"
+  },
+  "a0Tfsf": {
+    "message": "Select a work type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        238
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        210
+      ]
+    ],
+    "translation": "Select a work type"
   },
   "NM2hyD": {
     "message": "Select a workspace",
@@ -9229,7 +9753,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        169
+        170
       ]
     ],
     "translation": "self-assigned the card"
@@ -9333,7 +9857,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        143
       ]
     ],
     "translation": "set the due date"
@@ -9357,7 +9881,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        102
+        109
       ],
       [
         "src/components/SideNavigation.tsx",
@@ -9425,6 +9949,22 @@
       ]
     ],
     "translation": "Settings | Permissions"
+  },
+  "TlCOMr": {
+    "message": "Settings | Time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        74
+      ],
+      [
+        "src/views/settings/TimeSettings.tsx",
+        84
+      ]
+    ],
+    "translation": "Settings | Time"
   },
   "+h2faV": {
     "message": "Settings | Webhooks",
@@ -9787,6 +10327,18 @@
     ],
     "translation": "Start free. Upgrade as your team grows. No hidden fees, no contracts."
   },
+  "UBj8RW": {
+    "message": "Start timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        295
+      ]
+    ],
+    "translation": "Start timer"
+  },
   "lUlbS2": {
     "message": "Start your 14-day free trial, cancel anytime.",
     "placeholders": {},
@@ -9916,6 +10468,18 @@
     ],
     "translation": "Support the development of the project"
   },
+  "cytDUN": {
+    "message": "Switch timer to this card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        292
+      ]
+    ],
+    "translation": "Switch timer to this card"
+  },
   "D+NlUC": {
     "message": "System",
     "placeholders": {},
@@ -9933,6 +10497,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        601
+      ],
       [
         "src/views/onboarding/select-plan/index.tsx",
         95
@@ -9959,6 +10527,18 @@
       ]
     ],
     "translation": "Team Plan"
+  },
+  "RElM0Q": {
+    "message": "Team time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        606
+      ]
+    ],
+    "translation": "Team time"
   },
   "CAL6E9": {
     "message": "Teams",
@@ -10451,6 +11031,22 @@
     ],
     "translation": "This member's permissions have been reset to their role defaults."
   },
+  "5v3Faz": {
+    "message": "This overlaps another entry. Submit again to confirm.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        427
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        325
+      ]
+    ],
+    "translation": "This overlaps another entry. Submit again to confirm."
+  },
   "HQVm6e": {
     "message": "This URL has already been taken",
     "placeholders": {},
@@ -10570,6 +11166,34 @@
       ]
     ],
     "translation": "Ticket ID copied to clipboard"
+  },
+  "LhMjLm": {
+    "message": "Time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SettingsLayout.tsx",
+        84
+      ],
+      [
+        "src/views/card/index.tsx",
+        127
+      ]
+    ],
+    "translation": "Time"
+  },
+  "sRmePU": {
+    "message": "Time settings saved",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        48
+      ]
+    ],
+    "translation": "Time settings saved"
   },
   "MHrjPM": {
     "message": "Title",
@@ -10742,7 +11366,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        248
+        262
       ]
     ],
     "translation": "Unable to add label"
@@ -11110,7 +11734,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        235
+        249
       ]
     ],
     "translation": "Unable to update card"
@@ -11266,7 +11890,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        183
+        184
       ]
     ],
     "translation": "unassigned <0>{0}</0> from the card"
@@ -11278,7 +11902,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        180
+        181
       ]
     ],
     "translation": "unassigned themselves from the card"
@@ -11533,7 +12157,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        137
       ]
     ],
     "translation": "updated a checklist item"
@@ -11545,7 +12169,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        127
       ]
     ],
     "translation": "updated the description"
@@ -11557,7 +12181,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        144
       ]
     ],
     "translation": "updated the due date"
@@ -11569,7 +12193,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        126
       ]
     ],
     "translation": "updated the title"
@@ -11585,7 +12209,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        152
+        153
       ]
     ],
     "translation": "updated the title to <0>{0}</0>"
@@ -12088,7 +12712,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        71
+        72
       ],
       [
         "src/views/settings/WebhookSettings.tsx",
@@ -12169,6 +12793,34 @@
     ],
     "translation": "Why make an open source Trello?"
   },
+  "iGFgjw": {
+    "message": "Work type",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        227
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        198
+      ]
+    ],
+    "translation": "Work type"
+  },
+  "ZUVtwp": {
+    "message": "Work types enabled for this project",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        128
+      ]
+    ],
+    "translation": "Work types enabled for this project"
+  },
   "pmUArF": {
     "message": "Workspace",
     "placeholders": {},
@@ -12176,7 +12828,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        47
+        48
       ],
       [
         "src/views/board/index.tsx",
@@ -12385,6 +13037,18 @@
       ]
     ],
     "translation": "Workspace permissions"
+  },
+  "9J18c1": {
+    "message": "Workspace projects",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        94
+      ]
+    ],
+    "translation": "Workspace projects"
   },
   "MN6YzG": {
     "message": "Workspace slug updated",

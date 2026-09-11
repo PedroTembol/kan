@@ -47,6 +47,9 @@
   },
   "globalEnv": [
     "KAN_ADMIN_API_KEY",
+    "TEMBOL_HQ_INTERNAL_URL",
+    "TEMBOL_HQ_KEY_ID",
+    "TEMBOL_HQ_SHARED_SECRET",
     "POSTGRES_URL",
     "TRELLO_APP_API_KEY",
     "TRELLO_APP_SECRET",

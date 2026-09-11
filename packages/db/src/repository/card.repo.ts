@@ -1039,3 +1039,63 @@ export const getWorkspaceAndCardIdByCardPublicId = async (
       }
     : null;
 };
+
+/**
+ * Resolves only regular, active card ancestry for the Tembol timer. Relations
+ * cannot currently apply nested soft-delete predicates reliably, so each
+ * ancestor's state is selected and rejected explicitly.
+ */
+export const getTembolTimerContextByCardPublicId = async (
+  db: dbClient,
+  cardPublicId: string,
+) => {
+  const result = await db.query.cards.findFirst({
+    columns: { id: true, createdBy: true, title: true },
+    where: and(eq(cards.publicId, cardPublicId), isNull(cards.deletedAt)),
+    with: {
+      list: {
+        columns: { publicId: true, name: true, deletedAt: true },
+        with: {
+          board: {
+            columns: {
+              publicId: true,
+              workspaceId: true,
+              visibility: true,
+              name: true,
+              deletedAt: true,
+              isArchived: true,
+              type: true,
+            },
+            with: {
+              workspace: { columns: { publicId: true, deletedAt: true } },
+            },
+          },
+        },
+      },
+    },
+  });
+
+  if (
+    !result ||
+    result.list.deletedAt ||
+    result.list.board.deletedAt ||
+    result.list.board.workspace.deletedAt ||
+    result.list.board.isArchived ||
+    result.list.board.type !== "regular"
+  ) {
+    return null;
+  }
+
+  return {
+    id: result.id,
+    createdBy: result.createdBy,
+    title: result.title,
+    workspaceId: result.list.board.workspaceId,
+    workspacePublicId: result.list.board.workspace.publicId,
+    workspaceVisibility: result.list.board.visibility,
+    listPublicId: result.list.publicId,
+    listName: result.list.name,
+    boardPublicId: result.list.board.publicId,
+    boardName: result.list.board.name,
+  };
+};

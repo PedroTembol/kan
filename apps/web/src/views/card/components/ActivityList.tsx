@@ -28,6 +28,7 @@ import { useLocalisation } from "~/hooks/useLocalisation";
 import { api } from "~/utils/api";
 import { getAvatarUrl } from "~/utils/helpers";
 import Comment from "./Comment";
+import { TembolTimeEntry } from "./TembolTimeEntry";
 
 type ActivityType =
   NonNullable<GetCardByIdOutput>["activities"][number]["type"];
@@ -368,10 +369,12 @@ const getActivityIcon = (
 
 const ACTIVITIES_PAGE_SIZE = 20;
 
+const TIME_PAGE_SIZE = 20;
+
 const ActivityList = ({
   cardPublicId,
   isLoading: cardIsLoading,
-  isAdmin,
+  isAdmin = false,
   isViewOnly,
 }: {
   cardPublicId: string;
@@ -489,9 +492,148 @@ const ActivityList = ({
   const isLoading =
     cardIsLoading || (isFetchingFirst && allActivities.length === 0);
 
+  const [listScope, setListScope] = useState<"own" | "team">(
+    isAdmin ? "team" : "own",
+  );
+  const effectiveScope = isAdmin ? listScope : "own";
+  const timeList = api.tembolTimer.list.useQuery(
+    {
+      cardPublicId,
+      limit: TIME_PAGE_SIZE,
+      listScope: effectiveScope,
+    },
+    { enabled: !!cardPublicId && cardPublicId.length >= 12 },
+  );
+  type TimeEntries = Extract<
+    NonNullable<(typeof timeList)["data"]>,
+    { status: "list" }
+  >["entries"];
+  const [olderEntries, setOlderEntries] = useState<TimeEntries>([]);
+  const [olderCursor, setOlderCursor] = useState<string | null>(null);
+  const [loadingOlder, setLoadingOlder] = useState(false);
+  const [olderError, setOlderError] = useState<string | null>(null);
+  const firstNextCursor =
+    timeList.data?.status === "list" ? timeList.data.nextCursor : null;
+
+  useEffect(() => {
+    setOlderEntries([]);
+    setOlderCursor(firstNextCursor);
+    setOlderError(null);
+  }, [cardPublicId, effectiveScope, timeList.dataUpdatedAt, firstNextCursor]);
+
+  const firstEntries =
+    timeList.data?.status === "list" ? timeList.data.entries : [];
+  const timeEntries = [...firstEntries, ...olderEntries];
+  const timeItems = timeEntries.map((entry) => ({
+    kind: "time" as const,
+    at: Date.parse(entry.beginAt ?? `${entry.userDate}T00:00:00-04:00`),
+    entry,
+  }));
+  const viewerIsAdmin =
+    timeList.data?.status === "list" ? timeList.data.viewerIsAdmin : isAdmin;
+  const handleLoadOlderTime = async () => {
+    if (!olderCursor || loadingOlder) return;
+    setLoadingOlder(true);
+    setOlderError(null);
+    try {
+      const nextPage = await utils.tembolTimer.list.fetch({
+        cardPublicId,
+        limit: TIME_PAGE_SIZE,
+        cursor: olderCursor,
+        listScope: effectiveScope,
+      });
+      if (nextPage.status !== "list") {
+        setOlderError(t`Could not load older time entries.`);
+        return;
+      }
+      setOlderEntries((current) => [...current, ...nextPage.entries]);
+      setOlderCursor(nextPage.nextCursor);
+    } catch (error) {
+      setOlderError(
+        error instanceof Error
+          ? error.message
+          : t`Could not load older time entries.`,
+      );
+    } finally {
+      setLoadingOlder(false);
+    }
+  };
+  const activityItems = allActivities.map((activity) => ({
+    kind: "activity" as const,
+    at: new Date(activity.createdAt).getTime(),
+    activity,
+  }));
+  const merged = [...timeItems, ...activityItems].sort(
+    (left, right) => right.at - left.at,
+  );
+
   return (
     <div className="flex flex-col space-y-4 pt-4">
-      {allActivities.map((activity, index) => {
+      {timeList.error && (
+        <p className="text-xs text-red-700 dark:text-red-400" role="alert">
+          {timeList.error.message}
+        </p>
+      )}
+      {timeList.data?.status === "list" && (
+        <div className="space-y-2">
+          {viewerIsAdmin && (
+            <div className="flex gap-2">
+              <button
+                type="button"
+                className={`text-xs font-medium ${
+                  effectiveScope === "own"
+                    ? "text-light-1000 dark:text-dark-1000"
+                    : "text-light-700 dark:text-dark-700"
+                }`}
+                onClick={() => setListScope("own")}
+              >
+                {t`My time`}
+              </button>
+              <button
+                type="button"
+                className={`text-xs font-medium ${
+                  effectiveScope === "team"
+                    ? "text-light-1000 dark:text-dark-1000"
+                    : "text-light-700 dark:text-dark-700"
+                }`}
+                onClick={() => setListScope("team")}
+              >
+                {t`Team`}
+              </button>
+            </div>
+          )}
+          <p className="text-xs font-medium text-light-800 dark:text-dark-800">
+            {effectiveScope === "team" ? t`Team time` : t`My time`} ·{" "}
+            {Math.floor(timeList.data.totalSeconds / 3600)}h{" "}
+            {Math.floor((timeList.data.totalSeconds % 3600) / 60)}m ·{" "}
+            {timeList.data.visibleCount} {t`entries`}
+          </p>
+          {viewerIsAdmin &&
+            effectiveScope === "team" &&
+            timeList.data.totalsByUser.map((row) => (
+              <p
+                key={row.kanUserPublicId}
+                className="text-xs text-light-700 dark:text-dark-700"
+              >
+                {row.personName} · {Math.floor(row.totalSeconds / 3600)}h{" "}
+                {Math.floor((row.totalSeconds % 3600) / 60)}m · {row.entryCount}{" "}
+                {t`entries`}
+              </p>
+            ))}
+        </div>
+      )}
+      {merged.map((item, index) => {
+        if (item.kind === "time") {
+          return (
+            <TembolTimeEntry
+              key={item.entry.publicId}
+              entry={item.entry}
+              cardPublicId={cardPublicId}
+              canManage={!isViewOnly}
+            />
+          );
+        }
+        const activity = item.activity;
         const activityText = getActivityText({
           type: activity.type,
           toTitle: activity.toTitle,
@@ -507,8 +649,8 @@ const ActivityList = ({
           dateLocale: dateLocale,
           mergedLabels: (activity as ActivityWithMergedLabels).mergedLabels,
           attachmentName:
-            (activity as ActivityWithMergedLabels).attachment?.originalFilename ??
-            null,
+            (activity as ActivityWithMergedLabels).attachment
+              ?.originalFilename ?? null,
         });
 
         if (activity.type === "card.updated.comment.added")
@@ -541,7 +683,9 @@ const ActivityList = ({
                 size="sm"
                 name={activity.user?.name ?? ""}
                 email={activity.user?.email ?? ""}
-                imageUrl={getAvatarUrl(activity.user?.image ?? null) || undefined}
+                imageUrl={
+                  getAvatarUrl(activity.user?.image ?? null) || undefined
+                }
                 icon={getActivityIcon(
                   activity.type,
                   activity.fromList?.index,
@@ -569,6 +713,23 @@ const ActivityList = ({
           </div>
         );
       })}
+      {olderError && (
+        <p className="text-xs text-red-700 dark:text-red-400" role="alert">
+          {olderError}
+        </p>
+      )}
+      {olderCursor && (
+        <div className="flex justify-center pt-2">
+          <button
+            type="button"
+            onClick={() => void handleLoadOlderTime()}
+            disabled={loadingOlder}
+            className="text-sm font-medium text-light-900 hover:text-light-1000 disabled:opacity-50 dark:text-dark-800 dark:hover:text-dark-1000"
+          >
+            {loadingOlder ? t`Loading...` : t`Load older`}
+          </button>
+        </div>
+      )}
       {hasMore && (
         <div className="flex justify-center pt-4">
           <button

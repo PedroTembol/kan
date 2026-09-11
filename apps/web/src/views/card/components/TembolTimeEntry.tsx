@@ -1,0 +1,363 @@
+import { t } from "@lingui/core/macro";
+import { format } from "date-fns";
+import { useEffect, useState } from "react";
+
+import Avatar from "~/components/Avatar";
+import Button from "~/components/Button";
+import { api } from "~/utils/api";
+import {
+  nextIdempotencyKey,
+  offsetDateTime,
+  toDateTimeLocal,
+} from "./card-time-ui";
+
+interface TimeEntry {
+  publicId: string;
+  revision: number;
+  personName: string;
+  captureMode: "timer" | "duration" | "interval";
+  userDate: string;
+  beginAt: string | null;
+  endAt: string | null;
+  durationSeconds: number;
+  notes: string;
+  running: boolean;
+  snapshot: {
+    cardTitle: string;
+    projectPublicId: string;
+    projectName: string;
+    clientName: string;
+    workTypePublicId: string;
+    workTypeName: string;
+  };
+  updatedAt: string;
+}
+
+const formatElapsed = (seconds: number) => {
+  const safe = Math.max(0, Math.floor(seconds));
+  const hours = Math.floor(safe / 3600);
+  const minutes = Math.floor((safe % 3600) / 60);
+  const remainder = safe % 60;
+  return [hours, minutes, remainder]
+    .map((part) => String(part).padStart(2, "0"))
+    .join(":");
+};
+
+export function TembolTimeEntry({
+  entry,
+  cardPublicId,
+  canManage,
+}: {
+  entry: TimeEntry;
+  cardPublicId: string;
+  canManage: boolean;
+}) {
+  const utils = api.useUtils();
+  const [editing, setEditing] = useState(false);
+  const [notes, setNotes] = useState(entry.notes);
+  const [workTypePublicId, setWorkTypePublicId] = useState(
+    entry.snapshot.workTypePublicId,
+  );
+  const [captureMode, setCaptureMode] = useState<"duration" | "interval">(
+    entry.captureMode === "interval" ? "interval" : "duration",
+  );
+  const [userDate, setUserDate] = useState(entry.userDate);
+  const [durationSeconds, setDurationSeconds] = useState(
+    String(entry.durationSeconds),
+  );
+  const [beginAt, setBeginAt] = useState(toDateTimeLocal(entry.beginAt));
+  const [endAt, setEndAt] = useState(toDateTimeLocal(entry.endAt));
+  const [confirmOverlap, setConfirmOverlap] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [updateKey, setUpdateKey] = useState(() => crypto.randomUUID());
+  const [deleteKey, setDeleteKey] = useState(() => crypto.randomUUID());
+
+  useEffect(() => {
+    setNotes(entry.notes);
+    setWorkTypePublicId(entry.snapshot.workTypePublicId);
+    setCaptureMode(entry.captureMode === "interval" ? "interval" : "duration");
+    setUserDate(entry.userDate);
+    setDurationSeconds(String(entry.durationSeconds));
+    setBeginAt(toDateTimeLocal(entry.beginAt));
+    setEndAt(toDateTimeLocal(entry.endAt));
+    setConfirmOverlap(false);
+    setError(null);
+  }, [
+    entry.revision,
+    entry.notes,
+    entry.snapshot.workTypePublicId,
+    entry.captureMode,
+    entry.userDate,
+    entry.durationSeconds,
+    entry.beginAt,
+    entry.endAt,
+  ]);
+
+  const contextQuery = api.tembolTimer.context.useQuery(
+    { cardPublicId },
+    { enabled: editing && cardPublicId.length >= 12 },
+  );
+  const context =
+    contextQuery.data?.status === "context" ? contextQuery.data : null;
+  const historicProject =
+    context?.availableProjects.find(
+      (project) => project.publicId === entry.snapshot.projectPublicId,
+    ) ?? context?.cardProject;
+  const workTypes = historicProject?.workTypes ?? [];
+
+  const updateEntry = api.tembolTimer.update.useMutation({
+    onSuccess: async () => {
+      setEditing(false);
+      setError(null);
+      setConfirmOverlap(false);
+      setUpdateKey((current) =>
+        nextIdempotencyKey(current, { succeeded: true }),
+      );
+      await Promise.all([
+        utils.tembolTimer.list.invalidate(),
+        utils.tembolTimer.context.invalidate({ cardPublicId }),
+      ]);
+    },
+    onError: (err) => {
+      setError(err.message);
+      if (/overlap/i.test(err.message)) setConfirmOverlap(true);
+    },
+  });
+  const deleteEntry = api.tembolTimer.delete.useMutation({
+    onSuccess: async () => {
+      setError(null);
+      setDeleteKey((current) =>
+        nextIdempotencyKey(current, { succeeded: true }),
+      );
+      await utils.tembolTimer.list.invalidate();
+    },
+    onError: (err) => setError(err.message),
+  });
+
+  const when =
+    entry.captureMode === "interval" && entry.beginAt
+      ? format(new Date(entry.beginAt), "d MMM yyyy HH:mm")
+      : entry.userDate;
+
+  return (
+    <div className="relative flex items-start space-x-2">
+      <Avatar size="sm" name={entry.personName} email="" icon={null} />
+      <div className="min-w-0 flex-1 space-y-1">
+        <p className="text-sm text-light-1000 dark:text-dark-1000">
+          <span className="font-medium">{entry.personName}</span>{" "}
+          <span className="text-light-800 dark:text-dark-800">
+            {entry.snapshot.workTypeName} ·{" "}
+            {formatElapsed(entry.durationSeconds)} · {when}
+          </span>
+        </p>
+        <p className="text-xs text-light-700 dark:text-dark-700">
+          {entry.snapshot.projectName} · {entry.snapshot.clientName}
+          {entry.snapshot.cardTitle ? ` · ${entry.snapshot.cardTitle}` : ""}
+          {entry.revision > 1 ? ` · rev. ${entry.revision}` : ""}
+        </p>
+        {entry.notes && (
+          <p className="text-sm text-light-900 dark:text-dark-900">
+            {entry.notes}
+          </p>
+        )}
+        {error && (
+          <p className="text-xs text-red-700 dark:text-red-400" role="alert">
+            {error}
+          </p>
+        )}
+        {canManage && !entry.running && (
+          <div className="flex gap-2">
+            <button
+              type="button"
+              className="text-xs text-light-800 hover:text-light-1000 dark:text-dark-800"
+              onClick={() => setEditing((value) => !value)}
+            >
+              {t`Edit`}
+            </button>
+            <button
+              type="button"
+              className="text-xs text-red-700 dark:text-red-400"
+              disabled={deleteEntry.isPending || updateEntry.isPending}
+              onClick={() =>
+                deleteEntry.mutate({
+                  cardPublicId,
+                  entryPublicId: entry.publicId,
+                  expectedRevision: entry.revision,
+                  idempotencyKey: deleteKey,
+                })
+              }
+            >
+              {t`Delete`}
+            </button>
+          </div>
+        )}
+        {editing && (
+          <div className="space-y-2 rounded-md border border-light-300 p-2 dark:border-dark-400">
+            <label className="block">
+              <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+                {t`Work type`}
+              </span>
+              <select
+                className="w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
+                value={workTypePublicId}
+                onChange={(event) => {
+                  setWorkTypePublicId(event.target.value);
+                  setUpdateKey((current) =>
+                    nextIdempotencyKey(current, { materialChange: true }),
+                  );
+                }}
+              >
+                <option value="">{t`Select a work type`}</option>
+                {workTypes.map((type) => (
+                  <option key={type.publicId} value={type.publicId}>
+                    {type.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+                {t`Notes`}
+              </span>
+              <textarea
+                className="w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
+                value={notes}
+                onChange={(event) => {
+                  setNotes(event.target.value);
+                  setUpdateKey((current) =>
+                    nextIdempotencyKey(current, { materialChange: true }),
+                  );
+                }}
+              />
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+                {t`Capture mode`}
+              </span>
+              <select
+                className="w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
+                value={captureMode}
+                onChange={(event) => {
+                  setCaptureMode(event.target.value as "duration" | "interval");
+                  setUpdateKey((current) =>
+                    nextIdempotencyKey(current, { materialChange: true }),
+                  );
+                }}
+              >
+                <option value="duration">{t`Date and duration`}</option>
+                <option value="interval">{t`Begin and end`}</option>
+              </select>
+            </label>
+            {captureMode === "duration" ? (
+              <>
+                <label className="block">
+                  <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+                    {t`Date (America/Puerto_Rico)`}
+                  </span>
+                  <input
+                    type="date"
+                    className="w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
+                    value={userDate}
+                    onChange={(event) => {
+                      setUserDate(event.target.value);
+                      setUpdateKey((current) =>
+                        nextIdempotencyKey(current, { materialChange: true }),
+                      );
+                    }}
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+                    {t`Duration (seconds)`}
+                  </span>
+                  <input
+                    type="number"
+                    min={1}
+                    className="w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
+                    value={durationSeconds}
+                    onChange={(event) => {
+                      setDurationSeconds(event.target.value);
+                      setUpdateKey((current) =>
+                        nextIdempotencyKey(current, { materialChange: true }),
+                      );
+                    }}
+                  />
+                </label>
+              </>
+            ) : (
+              <>
+                <label className="block">
+                  <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+                    {t`Begin`}
+                  </span>
+                  <input
+                    type="datetime-local"
+                    step={1}
+                    className="w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
+                    value={beginAt}
+                    onChange={(event) => {
+                      setBeginAt(event.target.value);
+                      setUpdateKey((current) =>
+                        nextIdempotencyKey(current, { materialChange: true }),
+                      );
+                    }}
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+                    {t`End`}
+                  </span>
+                  <input
+                    type="datetime-local"
+                    step={1}
+                    className="w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
+                    value={endAt}
+                    onChange={(event) => {
+                      setEndAt(event.target.value);
+                      setUpdateKey((current) =>
+                        nextIdempotencyKey(current, { materialChange: true }),
+                      );
+                    }}
+                  />
+                </label>
+              </>
+            )}
+            {confirmOverlap && (
+              <p className="text-xs text-amber-700 dark:text-amber-400">
+                {t`This overlaps another entry. Submit again to confirm.`}
+              </p>
+            )}
+            <Button
+              size="sm"
+              isLoading={updateEntry.isPending}
+              disabled={updateEntry.isPending || deleteEntry.isPending}
+              onClick={() =>
+                updateEntry.mutate({
+                  cardPublicId,
+                  entryPublicId: entry.publicId,
+                  expectedRevision: entry.revision,
+                  notes,
+                  workTypePublicId: workTypePublicId || undefined,
+                  captureMode,
+                  confirmOverlap: confirmOverlap || undefined,
+                  idempotencyKey: updateKey,
+                  ...(captureMode === "duration"
+                    ? {
+                        userDate,
+                        durationSeconds: Number(durationSeconds),
+                      }
+                    : {
+                        beginAt: offsetDateTime(beginAt),
+                        endAt: offsetDateTime(endAt),
+                      }),
+                })
+              }
+            >
+              {t`Save`}
+            </Button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
