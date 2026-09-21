@@ -13810,5 +13810,33 @@
       ]
     ],
     "translation": "YouTube URL"
+  },
+  "Ccpbzh": {
+    "message": "Cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/Editor.tsx", 279]],
+    "translation": "Cards"
+  },
+  "qhxQ+s": {
+    "message": "Mentioned in",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/MentionedIn.tsx", 18]],
+    "translation": "Mentioned in"
+  },
+  "1wdjme": {
+    "message": "People",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/Editor.tsx", 279]],
+    "translation": "People"
+  },
+  "JTWPCt": {
+    "message": "This board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/Editor.tsx", 309]],
+    "translation": "This board"
   }
 }

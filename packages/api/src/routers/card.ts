@@ -24,11 +24,13 @@ import {
 } from "../schemas";
 import { createTRPCRouter, protectedProcedure, publicProcedure } from "../trpc";
 import { mergeActivities } from "../utils/activities";
+import { assertCardReferencesAreAccessible } from "../utils/card-references";
 import { sendMentionEmails } from "../utils/notifications";
 import {
   assertCanDelete,
   assertCanEdit,
   assertPermission,
+  hasPermission,
 } from "../utils/permissions";
 import {
   createCardWebhookPayload,
@@ -80,6 +82,13 @@ export const cardRouter = createTRPCRouter({
         });
 
       await assertPermission(ctx.db, userId, list.workspaceId, "card:create");
+
+      await assertCardReferencesAreAccessible(
+        ctx.db,
+        userId,
+        list.workspaceId,
+        input.description,
+      );
 
       const members = input.memberPublicIds.length
         ? await workspaceRepo.getAllMembersByPublicIds(
@@ -263,6 +272,13 @@ export const cardRouter = createTRPCRouter({
         "comment:create",
       );
 
+      await assertCardReferencesAreAccessible(
+        ctx.db,
+        userId,
+        card.workspaceId,
+        input.comment,
+      );
+
       const newComment = await cardCommentRepo.create(ctx.db, {
         comment: input.comment,
         createdBy: userId,
@@ -350,6 +366,13 @@ export const cardRouter = createTRPCRouter({
         card.workspaceId,
         "comment:edit",
         existingComment.createdBy,
+      );
+
+      await assertCardReferencesAreAccessible(
+        ctx.db,
+        userId,
+        card.workspaceId,
+        input.comment,
       );
 
       const updatedComment = await cardCommentRepo.update(ctx.db, {
@@ -652,6 +675,137 @@ export const cardRouter = createTRPCRouter({
 
       return { newMember: true };
     }),
+  referenceCandidates: protectedProcedure
+    .meta({
+      openapi: {
+        summary: "Search card reference candidates",
+        method: "GET",
+        path: "/cards/{sourceCardPublicId}/reference-candidates",
+        description:
+          "Searches accessible cards in the source card workspace for rich-text references",
+        tags: ["Cards"],
+        protect: true,
+      },
+    })
+    .input(
+      z.object({
+        sourceCardPublicId: z.string().min(12),
+        query: z.string().max(100),
+        limit: z.number().min(1).max(20).optional().default(10),
+      }),
+    )
+    .output(
+      z.array(
+        z.object({
+          publicId: z.string(),
+          title: z.string(),
+          boardPublicId: z.string(),
+          boardName: z.string(),
+          listName: z.string(),
+          sameBoard: z.boolean(),
+        }),
+      ),
+    )
+    .query(async ({ ctx, input }) => {
+      const userId = ctx.user?.id;
+      if (!userId) {
+        throw new TRPCError({
+          message: "User not authenticated",
+          code: "UNAUTHORIZED",
+        });
+      }
+
+      const sourceCard = await cardRepo.getCardReferenceContextByPublicId(
+        ctx.db,
+        input.sourceCardPublicId,
+      );
+      if (!sourceCard) {
+        throw new TRPCError({
+          message: "Card not found",
+          code: "NOT_FOUND",
+        });
+      }
+
+      await assertPermission(
+        ctx.db,
+        userId,
+        sourceCard.workspaceId,
+        "card:view",
+      );
+
+      return cardRepo.searchReferenceCandidates(ctx.db, {
+        workspaceId: sourceCard.workspaceId,
+        sourceCardId: sourceCard.id,
+        sourceBoardId: sourceCard.boardId,
+        query: input.query,
+        limit: input.limit,
+      });
+    }),
+  mentionedIn: publicProcedure
+    .meta({
+      openapi: {
+        summary: "List cards that reference a card",
+        method: "GET",
+        path: "/cards/{cardPublicId}/mentioned-in",
+        description:
+          "Lists accessible cards whose descriptions or comments reference a card",
+        tags: ["Cards"],
+      },
+    })
+    .input(
+      z.object({
+        cardPublicId: z.string().min(12),
+        limit: z.number().min(1).max(20).optional().default(10),
+      }),
+    )
+    .output(
+      z.array(
+        z.object({
+          publicId: z.string(),
+          title: z.string(),
+          boardPublicId: z.string(),
+          boardName: z.string(),
+          listName: z.string(),
+        }),
+      ),
+    )
+    .query(async ({ ctx, input }) => {
+      const targetCard = await cardRepo.getCardReferenceContextByPublicId(
+        ctx.db,
+        input.cardPublicId,
+      );
+      if (!targetCard) {
+        throw new TRPCError({
+          message: "Card not found",
+          code: "NOT_FOUND",
+        });
+      }
+
+      const userId = ctx.user?.id;
+      const canViewPrivate = userId
+        ? await hasPermission(
+            ctx.db,
+            userId,
+            targetCard.workspaceId,
+            "card:view",
+          )
+        : false;
+
+      if (targetCard.workspaceVisibility === "private" && !canViewPrivate) {
+        throw new TRPCError({
+          message: userId ? "Card not found" : "User not authenticated",
+          code: userId ? "NOT_FOUND" : "UNAUTHORIZED",
+        });
+      }
+
+      return cardRepo.getMentionedInCards(ctx.db, {
+        targetCardPublicId: targetCard.publicId,
+        targetCardId: targetCard.id,
+        workspaceId: targetCard.workspaceId,
+        includePrivate: canViewPrivate,
+        limit: input.limit,
+      });
+    }),
   byId: publicProcedure
     .meta({
       openapi: {
@@ -905,25 +1059,33 @@ export const cardRouter = createTRPCRouter({
 
       let newListId: number | undefined;
       let newList:
-        | {
-            id: number;
-            publicId: string;
-            name: string;
-            boardId: number;
-            index: number;
-          }
+        | Awaited<
+            ReturnType<typeof listRepo.getWorkspaceAndListIdByListPublicId>
+          >
         | undefined;
 
       if (input.listPublicId) {
-        newList = await listRepo.getByPublicId(ctx.db, input.listPublicId);
+        newList = await listRepo.getWorkspaceAndListIdByListPublicId(
+          ctx.db,
+          input.listPublicId,
+        );
 
-        if (!newList)
+        if (!newList || newList.workspaceId !== card.workspaceId)
           throw new TRPCError({
             message: `List with public ID ${input.listPublicId} not found`,
             code: "NOT_FOUND",
           });
 
         newListId = newList.id;
+      }
+
+      if (input.description !== undefined) {
+        await assertCardReferencesAreAccessible(
+          ctx.db,
+          userId,
+          newList?.workspaceId ?? card.workspaceId,
+          input.description,
+        );
       }
 
       if (!existingCard) {

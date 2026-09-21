@@ -78,6 +78,7 @@ const NewCommentForm = ({
     >
       <Editor
         content={watch("comment")}
+        cardPublicId={cardPublicId}
         onChange={(value) => setValue("comment", value)}
         onSubmit={handleSubmit(onSubmit)}
         workspaceMembers={workspaceMembers}

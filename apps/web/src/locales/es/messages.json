@@ -8174,5 +8174,33 @@
     "comments": [],
     "origin": [["src/components/YouTubeEmbed/EditYouTubeModal.tsx", 147]],
     "translation": "URL de YouTube"
+  },
+  "Ccpbzh": {
+    "message": "Cards",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/Editor.tsx", 279]],
+    "translation": "Tarjetas"
+  },
+  "qhxQ+s": {
+    "message": "Mentioned in",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/MentionedIn.tsx", 18]],
+    "translation": "Mencionada en"
+  },
+  "1wdjme": {
+    "message": "People",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/Editor.tsx", 279]],
+    "translation": "Personas"
+  },
+  "JTWPCt": {
+    "message": "This board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/components/Editor.tsx", 309]],
+    "translation": "Este tablero"
   }
 }

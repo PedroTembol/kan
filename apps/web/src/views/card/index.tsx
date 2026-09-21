@@ -37,6 +37,7 @@ import { DueDateSelector } from "./components/DueDateSelector";
 import LabelSelector from "./components/LabelSelector";
 import ListSelector from "./components/ListSelector";
 import MemberSelector from "./components/MemberSelector";
+import { MentionedIn } from "./components/MentionedIn";
 import { NewChecklistForm } from "./components/NewChecklistForm";
 import NewCommentForm from "./components/NewCommentForm";
 import { TembolTimerButton } from "./components/tembol-timer-button";
@@ -446,6 +447,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                       <div className="mt-2">
                         <Editor
                           content={card.description}
+                          cardPublicId={cardId}
                           onChange={
                             canEdit
                               ? (e) => setValue("description", e)
@@ -460,6 +462,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                       </div>
                     </form>
                   </div>
+                  {!isTemplate && <MentionedIn cardPublicId={cardId} />}
                   <Checklists
                     checklists={card.checklists}
                     cardPublicId={cardId}

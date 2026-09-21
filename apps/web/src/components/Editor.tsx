@@ -22,6 +22,7 @@ import StarterKit from "@tiptap/starter-kit";
 import Suggestion from "@tiptap/suggestion";
 import {
   forwardRef,
+  Fragment,
   useEffect,
   useImperativeHandle,
   useRef,
@@ -38,12 +39,16 @@ import {
   HiOutlineItalic,
   HiOutlineListBullet,
   HiOutlineNumberedList,
+  HiOutlineRectangleStack,
   HiOutlineStrikethrough,
 } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 import tippy from "tippy.js";
 import { Markdown } from "tiptap-markdown";
 
+import type { MentionType } from "~/utils/cardMentions";
+import { api } from "~/utils/api";
+import { createMentionRenderSpec } from "~/utils/cardMentions";
 import { getAvatarUrl } from "~/utils/helpers";
 import Avatar from "./Avatar";
 import { YouTubeNode } from "./YouTubeEmbed/YouTubeNode";
@@ -205,11 +210,24 @@ const RenderSuggestions = () => {
   };
 };
 
-interface MentionItem {
+interface PersonMentionItem {
   id: string;
   label: string;
   image: string | null;
+  type: "user";
 }
+
+interface CardMentionItem {
+  id: string;
+  label: string;
+  image: null;
+  type: "card";
+  boardName: string;
+  listName: string;
+  sameBoard: boolean;
+}
+
+type MentionItem = PersonMentionItem | CardMentionItem;
 
 const MentionList = forwardRef<
   { onKeyDown: (props: SuggestionKeyDownProps) => boolean },
@@ -219,6 +237,8 @@ const MentionList = forwardRef<
   }
 >(({ items, command }, ref) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
+
+  useEffect(() => setSelectedIndex(0), [items]);
 
   useImperativeHandle(ref, () => ({
     onKeyDown: ({ event }: SuggestionKeyDownProps) => {
@@ -248,26 +268,53 @@ const MentionList = forwardRef<
     <div className="w-56 rounded-md border-[1px] border-light-200 bg-light-50 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none dark:border-dark-500 dark:bg-dark-200">
       <div className="max-h-[350px] overflow-y-auto p-1 scrollbar-thin scrollbar-thumb-light-200 dark:scrollbar-thumb-dark-300">
         {items.length > 0 ? (
-          items.map((item, index) => (
-            <button
-              key={item.id}
-              onClick={() => command(item)}
-              className={twMerge(
-                "group flex w-full items-center rounded-[5px] p-2 hover:bg-light-200 dark:hover:bg-dark-300",
-                index === selectedIndex && "bg-light-200 dark:bg-dark-300",
-              )}
-            >
-              <Avatar
-                size="xs"
-                name={item.label}
-                imageUrl={item.image ? getAvatarUrl(item.image) : undefined}
-                email={item.label}
-              />
-              <span className="ml-3 text-[12px] font-medium text-dark-900 dark:text-dark-1000">
-                {item.label}
-              </span>
-            </button>
-          ))
+          items.map((item, index) => {
+            const startsSection =
+              index === 0 || items[index - 1]?.type !== item.type;
+
+            return (
+              <Fragment key={`${item.type}-${item.id}`}>
+                {startsSection && (
+                  <div className="px-2 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wide text-light-800 dark:text-dark-800">
+                    {item.type === "card" ? t`Cards` : t`People`}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => command(item)}
+                  className={twMerge(
+                    "group flex w-full items-center rounded-[5px] p-2 text-left hover:bg-light-200 dark:hover:bg-dark-300",
+                    index === selectedIndex && "bg-light-200 dark:bg-dark-300",
+                  )}
+                >
+                  {item.type === "user" ? (
+                    <Avatar
+                      size="xs"
+                      name={item.label}
+                      imageUrl={
+                        item.image ? getAvatarUrl(item.image) : undefined
+                      }
+                      email={item.label}
+                    />
+                  ) : (
+                    <HiOutlineRectangleStack className="h-5 w-5 shrink-0 text-blue-600" />
+                  )}
+                  <span className="ml-3 min-w-0 flex-1">
+                    <span className="block truncate text-[12px] font-medium text-dark-900 dark:text-dark-1000">
+                      {item.label}
+                    </span>
+                    {item.type === "card" && (
+                      <span className="block truncate text-[10px] text-light-800 dark:text-dark-800">
+                        {item.sameBoard
+                          ? `${t`This board`} · ${item.listName}`
+                          : `${item.boardName} · ${item.listName}`}
+                      </span>
+                    )}
+                  </span>
+                </button>
+              </Fragment>
+            );
+          })
         ) : (
           <div className="flex items-center justify-start p-2">
             <span className="text-[12px] text-dark-900 dark:text-dark-1000">
@@ -282,9 +329,31 @@ const MentionList = forwardRef<
 
 MentionList.displayName = "MentionList";
 
+const TypedMention = Mention.extend({
+  priority: 110,
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      mentionType: {
+        default: "user",
+        parseHTML: (element) =>
+          (element.getAttribute("data-mention-type") as MentionType | null) ??
+          "user",
+        renderHTML: () => ({}),
+      },
+    };
+  },
+  parseHTML() {
+    return [
+      { tag: 'span[data-type="mention"]' },
+      { tag: 'a[data-type="mention"]' },
+    ];
+  },
+});
+
 const renderMentionSuggestions = () => {
-  let reactRenderer: ReactRenderer;
-  let popup: TippyInstance[];
+  let reactRenderer: ReactRenderer | null = null;
+  let popup: TippyInstance[] = [];
 
   return {
     onStart: (props: any) => {
@@ -306,6 +375,7 @@ const renderMentionSuggestions = () => {
       });
     },
     onUpdate(props: any) {
+      if (!reactRenderer) return;
       reactRenderer.updateProps(props);
       if (!props.clientRect) return;
       popup?.[0]?.setProps({ getReferenceClientRect: props.clientRect });
@@ -315,6 +385,7 @@ const renderMentionSuggestions = () => {
         popup?.[0]?.hide();
         return true;
       }
+      if (!reactRenderer) return false;
       return (
         (
           reactRenderer.ref as {
@@ -325,7 +396,9 @@ const renderMentionSuggestions = () => {
     },
     onExit() {
       popup?.[0]?.destroy();
-      reactRenderer.destroy();
+      reactRenderer?.destroy();
+      reactRenderer = null;
+      popup = [];
     },
   };
 };
@@ -446,6 +519,7 @@ export default function Editor({
   enableYouTubeEmbed = true,
   placeholder,
   disableHeadings = false,
+  cardPublicId,
 }: {
   content: string | null;
   onChange?: (value: string) => void;
@@ -456,8 +530,18 @@ export default function Editor({
   enableYouTubeEmbed?: boolean;
   placeholder?: string;
   disableHeadings?: boolean;
+  cardPublicId?: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const utils = api.useUtils();
+  const cardPublicIdRef = useRef(cardPublicId);
+  const trpcClientRef = useRef(utils.client);
+  const workspaceMembersRef = useRef(workspaceMembers);
+  const mentionRequestRef = useRef(0);
+  const mentionResultsRef = useRef<MentionItem[]>([]);
+  cardPublicIdRef.current = cardPublicId;
+  trpcClientRef.current = utils.client;
+  workspaceMembersRef.current = workspaceMembers;
 
   // useEditor is created once (empty deps below), so keep the latest callbacks
   // in refs to avoid the editor capturing stale closures on re-render.
@@ -473,6 +557,50 @@ export default function Editor({
   useEffect(() => {
     onSubmitRef.current = onSubmit;
   }, [onSubmit]);
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const getCardReference = (event: Event) =>
+      event
+        .composedPath()
+        .find(
+          (target): target is HTMLElement =>
+            target instanceof HTMLElement &&
+            target.hasAttribute("data-card-reference"),
+        );
+
+    const openCardReference = (event: MouseEvent) => {
+      const publicId = getCardReference(event)?.getAttribute(
+        "data-card-reference",
+      );
+      if (!publicId || !/^[a-z0-9]{12}$/.test(publicId)) return;
+
+      event.preventDefault();
+      window.location.assign(`/cards/${publicId}`);
+    };
+    const openCardReferenceWithKeyboard = (event: KeyboardEvent) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const publicId = getCardReference(event)?.getAttribute(
+        "data-card-reference",
+      );
+      if (!publicId || !/^[a-z0-9]{12}$/.test(publicId)) return;
+
+      event.preventDefault();
+      window.location.assign(`/cards/${publicId}`);
+    };
+
+    container.addEventListener("click", openCardReference, true);
+    container.addEventListener("keydown", openCardReferenceWithKeyboard, true);
+    return () => {
+      container.removeEventListener("click", openCardReference, true);
+      container.removeEventListener(
+        "keydown",
+        openCardReferenceWithKeyboard,
+        true,
+      );
+    };
+  }, []);
 
   const editor = useEditor(
     {
@@ -507,22 +635,27 @@ export default function Editor({
             char: "/",
           },
         }),
-        Mention.configure({
+        TypedMention.configure({
           HTMLAttributes: {
             class: "mention",
           },
           suggestion: {
             char: "@",
-            items: ({ query }: { query: string }) => {
-              const withEmail = workspaceMembers.filter(
+            items: async ({ query }: { query: string }) => {
+              const requestId = ++mentionRequestRef.current;
+              const withEmail = workspaceMembersRef.current.filter(
                 (member) => member.email,
               );
 
-              const mapped = withEmail.map((member: WorkspaceMember) => ({
-                id: member.publicId,
-                label: member?.user?.name?.trim() || member.email || "",
-                image: member?.user?.image ?? null,
-              }));
+              const mapped = withEmail.map((member: WorkspaceMember) => {
+                const name = member.user?.name?.trim();
+                return {
+                  id: member.publicId,
+                  label: name?.length ? name : member.email,
+                  image: member.user?.image ?? null,
+                  type: "user" as const,
+                };
+              });
 
               const all: MentionItem[] = mapped.filter(
                 (item) => item.label && item.label.length > 0,
@@ -530,32 +663,84 @@ export default function Editor({
 
               const q = query.toLowerCase().trim();
 
-              if (q === "") {
-                return all;
-              }
+              const people = q
+                ? all.filter((item) => item.label.toLowerCase().includes(q))
+                : all;
+              mentionResultsRef.current = people;
 
-              const filtered = all.filter((u) =>
-                u.label.toLowerCase().includes(q),
-              );
-              return filtered;
+              const sourceCardPublicId = cardPublicIdRef.current;
+              if (!sourceCardPublicId) return people;
+
+              try {
+                await new Promise((resolve) => window.setTimeout(resolve, 120));
+                if (requestId !== mentionRequestRef.current) {
+                  return mentionResultsRef.current;
+                }
+
+                const cards =
+                  await trpcClientRef.current.card.referenceCandidates.query({
+                    sourceCardPublicId,
+                    query: q,
+                    limit: 10,
+                  });
+
+                if (requestId !== mentionRequestRef.current) {
+                  return mentionResultsRef.current;
+                }
+
+                const results: MentionItem[] = [
+                  ...people,
+                  ...cards.map(
+                    (card): CardMentionItem => ({
+                      id: card.publicId,
+                      label: card.title,
+                      image: null,
+                      type: "card",
+                      boardName: card.boardName,
+                      listName: card.listName,
+                      sameBoard: card.sameBoard,
+                    }),
+                  ),
+                ];
+                mentionResultsRef.current = results;
+                return results;
+              } catch {
+                return people;
+              }
             },
             command: ({ editor, range, props }) => {
-              const id = props.id ?? "";
-              const label = props.label ?? "";
-              const mentionHTML = `<span data-type="mention" data-id="${id}" data-label="${label}">@${label}</span>&nbsp;`;
+              const item = props as MentionItem;
 
               editor
                 .chain()
                 .focus()
                 .deleteRange(range)
-                .insertContent(mentionHTML)
+                .insertContent([
+                  {
+                    type: "mention",
+                    attrs: {
+                      id: item.id,
+                      label: item.label,
+                      mentionType: item.type,
+                    },
+                  },
+                  { type: "text", text: " " },
+                ])
                 .focus()
                 .run();
             },
             render: renderMentionSuggestions,
           },
-          renderText({ options, node }) {
-            return `${options.suggestion.char}${node.attrs.label ?? node.attrs.id}`;
+          renderText({ node }) {
+            return `@${node.attrs.label ?? node.attrs.id}`;
+          },
+          renderHTML({ node }) {
+            return createMentionRenderSpec({
+              id: typeof node.attrs.id === "string" ? node.attrs.id : null,
+              label:
+                typeof node.attrs.label === "string" ? node.attrs.label : null,
+              mentionType: node.attrs.mentionType === "card" ? "card" : "user",
+            });
           },
         }),
         Typography.configure({
@@ -642,6 +827,10 @@ export default function Editor({
           color: rgb(59, 130, 246);
           text-decoration: none;
           font-weight: 500;
+        }
+        .tiptap .mention-card {
+          background-color: rgba(99, 102, 241, 0.1);
+          color: rgb(79, 70, 229);
         }
         .tiptap [data-youtube] {
           margin: 1rem 0;

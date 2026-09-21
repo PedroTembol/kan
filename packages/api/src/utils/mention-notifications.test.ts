@@ -4,6 +4,8 @@ import { getNewMentionPublicIds } from "./mention-notifications";
 
 const mention = (publicId: string) =>
   `<span data-type="mention" data-id="${publicId}" data-label="Member">@Member</span>`;
+const cardReference = (publicId: string) =>
+  `<a data-type="mention" data-mention-type="card" data-id="${publicId}" data-card-reference="${publicId}">@Card</a>`;
 
 describe("getNewMentionPublicIds", () => {
   const firstMemberPublicId = "memberPublic1";
@@ -43,5 +45,11 @@ describe("getNewMentionPublicIds", () => {
     expect(getNewMentionPublicIds("", mention(firstMemberPublicId))).toEqual([
       firstMemberPublicId,
     ]);
+  });
+
+  it("never treats a card reference as a personal mention", () => {
+    expect(getNewMentionPublicIds(null, cardReference("card12345678"))).toEqual(
+      [],
+    );
   });
 });

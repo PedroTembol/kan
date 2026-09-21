@@ -168,6 +168,7 @@ const Comment = ({
         <div className="mt-2">
           <Editor
             content={comment ?? null}
+            cardPublicId={cardPublicId}
             readOnly={true}
             workspaceMembers={workspaceMembers}
             enableYouTubeEmbed={false}
@@ -179,6 +180,7 @@ const Comment = ({
           <div className="mt-2">
             <Editor
               content={watch("comment")}
+              cardPublicId={cardPublicId}
               onChange={(value) => setValue("comment", value)}
               workspaceMembers={workspaceMembers}
               enableYouTubeEmbed={false}

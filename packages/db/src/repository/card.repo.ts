@@ -5,13 +5,17 @@ import {
   desc,
   eq,
   gt,
+  ilike,
   inArray,
   isNull,
+  like,
+  ne,
   sql,
 } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
 import {
+  boards,
   cardActivities,
   cardAttachments,
   cards,
@@ -19,6 +23,7 @@ import {
   cardToWorkspaceMembers,
   checklistItems,
   checklists,
+  comments,
   labels,
   lists,
   workspaceMembers,
@@ -1038,6 +1043,207 @@ export const getWorkspaceAndCardIdByCardPublicId = async (
         boardName: result.list.board.name,
       }
     : null;
+};
+
+export const getCardReferenceContextByPublicId = async (
+  db: dbClient,
+  cardPublicId: string,
+) => {
+  const [result] = await db
+    .select({
+      id: cards.id,
+      publicId: cards.publicId,
+      boardId: boards.id,
+      boardPublicId: boards.publicId,
+      workspaceId: workspaces.id,
+      workspaceVisibility: boards.visibility,
+    })
+    .from(cards)
+    .innerJoin(lists, eq(cards.listId, lists.id))
+    .innerJoin(boards, eq(lists.boardId, boards.id))
+    .innerJoin(workspaces, eq(boards.workspaceId, workspaces.id))
+    .where(
+      and(
+        eq(cards.publicId, cardPublicId),
+        isNull(cards.deletedAt),
+        isNull(lists.deletedAt),
+        isNull(boards.deletedAt),
+        isNull(workspaces.deletedAt),
+        eq(boards.isArchived, false),
+        eq(boards.type, "regular"),
+      ),
+    )
+    .limit(1);
+
+  return result ?? null;
+};
+
+export const getReferenceableCardsByPublicIds = async (
+  db: dbClient,
+  workspaceId: number,
+  publicIds: string[],
+) => {
+  if (publicIds.length === 0) return [];
+
+  return db
+    .select({ publicId: cards.publicId })
+    .from(cards)
+    .innerJoin(lists, eq(cards.listId, lists.id))
+    .innerJoin(boards, eq(lists.boardId, boards.id))
+    .innerJoin(workspaces, eq(boards.workspaceId, workspaces.id))
+    .where(
+      and(
+        inArray(cards.publicId, publicIds),
+        eq(boards.workspaceId, workspaceId),
+        isNull(cards.deletedAt),
+        isNull(lists.deletedAt),
+        isNull(boards.deletedAt),
+        isNull(workspaces.deletedAt),
+        eq(boards.isArchived, false),
+        eq(boards.type, "regular"),
+      ),
+    );
+};
+
+export const searchReferenceCandidates = async (
+  db: dbClient,
+  args: {
+    workspaceId: number;
+    sourceCardId: number;
+    sourceBoardId: number;
+    query: string;
+    limit: number;
+  },
+) => {
+  const query = args.query.trim();
+  const titleCondition = query ? ilike(cards.title, `%${query}%`) : undefined;
+
+  return db
+    .select({
+      publicId: cards.publicId,
+      title: cards.title,
+      boardPublicId: boards.publicId,
+      boardName: boards.name,
+      listName: lists.name,
+      sameBoard: sql<boolean>`${boards.id} = ${args.sourceBoardId}`,
+    })
+    .from(cards)
+    .innerJoin(lists, eq(cards.listId, lists.id))
+    .innerJoin(boards, eq(lists.boardId, boards.id))
+    .innerJoin(workspaces, eq(boards.workspaceId, workspaces.id))
+    .where(
+      and(
+        eq(boards.workspaceId, args.workspaceId),
+        ne(cards.id, args.sourceCardId),
+        titleCondition,
+        isNull(cards.deletedAt),
+        isNull(lists.deletedAt),
+        isNull(boards.deletedAt),
+        isNull(workspaces.deletedAt),
+        eq(boards.isArchived, false),
+        eq(boards.type, "regular"),
+      ),
+    )
+    .orderBy(
+      sql`CASE WHEN ${boards.id} = ${args.sourceBoardId} THEN 0 ELSE 1 END`,
+      desc(cards.updatedAt),
+      desc(cards.createdAt),
+    )
+    .limit(args.limit);
+};
+
+export const getMentionedInCards = async (
+  db: dbClient,
+  args: {
+    targetCardPublicId: string;
+    targetCardId: number;
+    workspaceId: number;
+    includePrivate: boolean;
+    limit: number;
+  },
+) => {
+  const marker = `%data-card-reference="${args.targetCardPublicId}"%`;
+  const baseConditions = [
+    eq(boards.workspaceId, args.workspaceId),
+    ne(cards.id, args.targetCardId),
+    isNull(cards.deletedAt),
+    isNull(lists.deletedAt),
+    isNull(boards.deletedAt),
+    isNull(workspaces.deletedAt),
+    eq(boards.isArchived, false),
+    eq(boards.type, "regular"),
+    args.includePrivate ? undefined : eq(boards.visibility, "public"),
+  ] as const;
+
+  const descriptions = await db
+    .select({
+      publicId: cards.publicId,
+      title: cards.title,
+      boardPublicId: boards.publicId,
+      boardName: boards.name,
+      listName: lists.name,
+      referenceUpdatedAt: sql<Date>`coalesce(${cards.updatedAt}, ${cards.createdAt})`,
+    })
+    .from(cards)
+    .innerJoin(lists, eq(cards.listId, lists.id))
+    .innerJoin(boards, eq(lists.boardId, boards.id))
+    .innerJoin(workspaces, eq(boards.workspaceId, workspaces.id))
+    .where(and(...baseConditions, like(cards.description, marker)))
+    .orderBy(desc(sql`coalesce(${cards.updatedAt}, ${cards.createdAt})`))
+    .limit(args.limit);
+
+  const commentReferenceUpdatedAt = sql<Date>`max(coalesce(${comments.updatedAt}, ${comments.createdAt}))`;
+  const commentReferences = await db
+    .select({
+      publicId: cards.publicId,
+      title: cards.title,
+      boardPublicId: boards.publicId,
+      boardName: boards.name,
+      listName: lists.name,
+      referenceUpdatedAt: commentReferenceUpdatedAt,
+    })
+    .from(comments)
+    .innerJoin(cards, eq(comments.cardId, cards.id))
+    .innerJoin(lists, eq(cards.listId, lists.id))
+    .innerJoin(boards, eq(lists.boardId, boards.id))
+    .innerJoin(workspaces, eq(boards.workspaceId, workspaces.id))
+    .where(
+      and(
+        ...baseConditions,
+        isNull(comments.deletedAt),
+        like(comments.comment, marker),
+      ),
+    )
+    .groupBy(
+      cards.id,
+      cards.publicId,
+      cards.title,
+      boards.publicId,
+      boards.name,
+      lists.name,
+    )
+    .orderBy(desc(commentReferenceUpdatedAt))
+    .limit(args.limit);
+
+  const referencedCards = [...descriptions, ...commentReferences].sort(
+    (a, b) => {
+      return b.referenceUpdatedAt.getTime() - a.referenceUpdatedAt.getTime();
+    },
+  );
+
+  const uniqueCards = new Map<
+    string,
+    Omit<(typeof referencedCards)[number], "referenceUpdatedAt">
+  >();
+
+  for (const {
+    referenceUpdatedAt: _referenceUpdatedAt,
+    ...card
+  } of referencedCards) {
+    if (!uniqueCards.has(card.publicId)) uniqueCards.set(card.publicId, card);
+  }
+
+  return Array.from(uniqueCards.values()).slice(0, args.limit);
 };
 
 /**
