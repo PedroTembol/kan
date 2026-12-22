@@ -3,7 +3,6 @@ import { t } from "@lingui/core/macro";
 import { HiOutlineRectangleStack, HiOutlineStar, HiStar } from "react-icons/hi2";
 import { motion } from "framer-motion";
 import Button from "~/components/Button";
-import PatternedBackground from "~/components/PatternedBackground";
 import { Tooltip } from "~/components/Tooltip";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
@@ -108,11 +107,11 @@ export function BoardsList({ isTemplate, archived = false }: { isTemplate?: bool
           <Link
             href={`${isTemplate ? "templates" : "boards"}/${board.publicId}`}
           >
-            <div className="group relative mr-5 flex h-[150px] w-full items-center justify-center rounded-md border border-dashed border-light-400 bg-light-50 shadow-sm hover:bg-light-200 dark:border-dark-600 dark:bg-dark-50 dark:hover:bg-dark-100">
-              <PatternedBackground />
+            <div className="group relative flex min-h-[150px] w-full flex-col items-start justify-between gap-4 rounded-xl border border-light-500 bg-light-100 p-5 transition-colors hover:border-black dark:border-dark-500 dark:bg-dark-100 dark:hover:border-white">
+              <HiOutlineRectangleStack aria-hidden="true" className="h-6 w-6 text-black dark:text-white" />
               <button
                 onClick={(e) => handleToggleFavorite(e, board.publicId, board.favorite)}
-                className={`absolute right-3 top-3 z-10 rounded p-1 transition-all hover:bg-light-300 dark:hover:bg-dark-200 ${board.favorite ? "" : "md:opacity-0 md:group-hover:opacity-100"
+                className={`absolute right-3 top-3 z-10 rounded p-1 transition-all hover:bg-light-300 dark:hover:bg-dark-200 ${board.favorite ? "" : "md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100"
                   }`}
                 aria-label={board.favorite ? "Remove from favorites" : "Add to favorites"}
               >
@@ -122,7 +121,7 @@ export function BoardsList({ isTemplate, archived = false }: { isTemplate?: bool
                   <HiOutlineStar className="h-5 w-5 text-neutral-700 dark:text-dark-800" />
                 )}
               </button>
-              <p className="px-4 text-[14px] font-bold text-neutral-700 dark:text-dark-1000">
+              <p className="w-full break-words text-xl font-bold leading-tight tracking-[-0.035em] text-black dark:text-white">
                 {board.name}
               </p>
             </div>

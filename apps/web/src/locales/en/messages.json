@@ -1,4 +1,11 @@
 {
+  "tembol.timer": {
+    "message": "Timer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [["src/views/card/components/tembol-timer-button.tsx", 281]],
+    "translation": "Timer"
+  },
   "X0N0PA": {
     "message": " (edited)",
     "placeholders": {},

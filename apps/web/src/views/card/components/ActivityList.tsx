@@ -27,6 +27,7 @@ import Avatar from "~/components/Avatar";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { api } from "~/utils/api";
 import { getAvatarUrl } from "~/utils/helpers";
+import { formatElapsed } from "./card-time-ui";
 import Comment from "./Comment";
 import { TembolTimeEntry } from "./TembolTimeEntry";
 
@@ -577,35 +578,36 @@ const ActivityList = ({
       {timeList.data?.status === "list" && (
         <div className="space-y-2">
           {viewerIsAdmin && (
-            <div className="flex gap-2">
+            <div className="inline-flex gap-1 rounded-lg bg-light-100 p-1 dark:bg-dark-300">
               <button
                 type="button"
-                className={`text-xs font-medium ${
+                className={`rounded-md px-3 py-1.5 text-sm font-medium ${
                   effectiveScope === "own"
-                    ? "text-light-1000 dark:text-dark-1000"
-                    : "text-light-700 dark:text-dark-700"
+                    ? "bg-white text-black shadow-sm dark:bg-dark-600 dark:text-white"
+                    : "text-neutral-600 dark:text-dark-900"
                 }`}
+                aria-pressed={effectiveScope === "own"}
                 onClick={() => setListScope("own")}
               >
                 {t`My time`}
               </button>
               <button
                 type="button"
-                className={`text-xs font-medium ${
+                className={`rounded-md px-3 py-1.5 text-sm font-medium ${
                   effectiveScope === "team"
-                    ? "text-light-1000 dark:text-dark-1000"
-                    : "text-light-700 dark:text-dark-700"
+                    ? "bg-white text-black shadow-sm dark:bg-dark-600 dark:text-white"
+                    : "text-neutral-600 dark:text-dark-900"
                 }`}
+                aria-pressed={effectiveScope === "team"}
                 onClick={() => setListScope("team")}
               >
                 {t`Team`}
               </button>
             </div>
           )}
-          <p className="text-xs font-medium text-light-800 dark:text-dark-800">
+          <p className="text-sm font-semibold tabular-nums text-black dark:text-white">
             {effectiveScope === "team" ? t`Team time` : t`My time`} ·{" "}
-            {Math.floor(timeList.data.totalSeconds / 3600)}h{" "}
-            {Math.floor((timeList.data.totalSeconds % 3600) / 60)}m ·{" "}
+            {formatElapsed(timeList.data.totalSeconds)} ·{" "}
             {timeList.data.visibleCount} {t`entries`}
           </p>
           {viewerIsAdmin &&
@@ -613,10 +615,9 @@ const ActivityList = ({
             timeList.data.totalsByUser.map((row) => (
               <p
                 key={row.kanUserPublicId}
-                className="text-xs text-light-700 dark:text-dark-700"
+                className="text-sm tabular-nums text-neutral-600 dark:text-dark-900"
               >
-                {row.personName} · {Math.floor(row.totalSeconds / 3600)}h{" "}
-                {Math.floor((row.totalSeconds % 3600) / 60)}m · {row.entryCount}{" "}
+                {row.personName} · {formatElapsed(row.totalSeconds)} · {row.entryCount}{" "}
                 {t`entries`}
               </p>
             ))}

@@ -4,14 +4,29 @@ import {
   defaultManualForm,
   elapsedSecondsForOpenCard,
   formatDurationInput,
+  formatElapsed,
   nextIdempotencyKey,
   offsetDateTime,
   parseDurationInput,
   resolveWorkTypeSelection,
   toDateTimeLocal,
+  validInterval,
 } from "./card-time-ui";
 
 describe("card time UI helpers", () => {
+  it("keeps seconds in individual and team totals", () => {
+    expect(formatElapsed(181)).toBe("00:03:01");
+    expect(formatElapsed(360061)).toBe("100:01:01");
+  });
+
+  it("requires both endpoints and a positive Puerto Rico interval", () => {
+    const begin = "2026-09-10T23:59:59";
+    expect(validInterval(begin, "")).toBe(false);
+    expect(validInterval(begin, begin)).toBe(false);
+    expect(validInterval(begin, "2026-09-10T23:59")).toBe(false);
+    expect(validInterval(begin, "2026-09-11T00:00")).toBe(true);
+  });
+
   it("adds the live segment only when the timer runs on the open card", () => {
     const startedAt = "2026-09-10T14:00:00.000-04:00";
     const nowMs = Date.parse("2026-09-10T14:00:10.000-04:00");

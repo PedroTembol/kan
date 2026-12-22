@@ -58,8 +58,8 @@ export default function BoardsPage({ isTemplate }: { isTemplate?: boolean }) {
         title={t`${isTemplate ? t`Templates` : t`Boards`} | ${workspace.name ?? t`Workspace`}`}
       />
       <div className="m-auto h-full max-w-[1100px] p-8 px-5 md:px-28 md:py-12">
-        <div className="relative z-10 mb-8 flex w-full items-center justify-between">
-          <h1 className="font-bold tracking-tight text-neutral-900 dark:text-dark-1000 sm:text-[1.2rem]">
+        <div className="relative z-10 mb-8 flex w-full flex-wrap items-center justify-between gap-4 border-b border-light-500 pb-5 dark:border-dark-500">
+          <h1 className="text-2xl font-bold tracking-[-0.045em] text-black dark:text-white sm:text-4xl">
             {isTemplate ? t`Templates` : t`Boards`}
           </h1>
           <div className="flex gap-2">

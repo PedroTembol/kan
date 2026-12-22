@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { useEffect, useState } from "react";
+import { HiOutlineClock, HiPause, HiPlay, HiPlus } from "react-icons/hi2";
 
 import type { DurationInputError } from "./card-time-ui";
 import Button from "~/components/Button";
@@ -7,10 +8,12 @@ import { api } from "~/utils/api";
 import {
   defaultManualForm,
   elapsedSecondsForOpenCard,
+  formatElapsed,
   nextIdempotencyKey,
   offsetDateTime,
   parseDurationInput,
   resolveWorkTypeSelection,
+  validInterval,
 } from "./card-time-ui";
 
 function durationInputMessage(error: DurationInputError) {
@@ -24,16 +27,6 @@ interface TembolTimerButtonProps {
   cardPublicId: string;
   canEditProject: boolean;
 }
-
-const formatElapsed = (seconds: number) => {
-  const safeSeconds = Math.max(0, Math.floor(seconds));
-  const hours = Math.floor(safeSeconds / 3600);
-  const minutes = Math.floor((safeSeconds % 3600) / 60);
-  const remainder = safeSeconds % 60;
-  return [hours, minutes, remainder]
-    .map((part) => String(part).padStart(2, "0"))
-    .join(":");
-};
 
 type MutationName = "start" | "stop" | "assign" | "create";
 
@@ -52,6 +45,7 @@ export function TembolTimerButton({
   const [workTypePublicId, setWorkTypePublicId] = useState("");
   const [projectPublicId, setProjectPublicId] = useState("");
   const [notes, setNotes] = useState("");
+  const [manualNotes, setManualNotes] = useState("");
   const [mutationError, setMutationError] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [adding, setAdding] = useState(false);
@@ -66,6 +60,10 @@ export function TembolTimerButton({
     name: MutationName,
     reason: { succeeded?: boolean; materialChange?: boolean },
   ) => {
+    if (reason.materialChange) {
+      setMutationError(null);
+      if (name === "create") setConfirmOverlap(false);
+    }
     setKeys((current) => ({
       ...current,
       [name]: nextIdempotencyKey(current[name], reason),
@@ -108,14 +106,17 @@ export function TembolTimerButton({
       rotateKey("assign", { succeeded: true });
       await invalidate();
     },
-    onError: (error) => setMutationError(error.message),
+    onError: (error) => {
+      setProjectPublicId(cardProjectId);
+      setMutationError(error.message);
+    },
   });
   const createEntry = api.tembolTimer.create.useMutation({
     onSuccess: async () => {
       setMutationError(null);
       setAdding(false);
       setConfirmOverlap(false);
-      setNotes("");
+      setManualNotes("");
       setManual(defaultManualForm());
       rotateKey("create", { succeeded: true });
       await invalidate();
@@ -137,7 +138,7 @@ export function TembolTimerButton({
       (project) => project.publicId === projectPublicId,
     ) ?? context?.cardProject;
   const workTypes = selectedProject?.workTypes ?? [];
-  const requiresWorkType = !context?.defaultWorkTypeValid;
+
   const cardProjectId = context?.cardProject?.publicId ?? "";
   const resolvedDefault = resolveWorkTypeSelection({
     defaultWorkTypePublicId: context?.defaultWorkTypePublicId ?? null,
@@ -175,7 +176,8 @@ export function TembolTimerButton({
     Boolean(context?.mapped) &&
     Boolean(context?.cardProject) &&
     !assignProject.isPending &&
-    !(requiresWorkType && !workTypePublicId);
+    projectPublicId === cardProjectId &&
+    workTypes.some((type) => type.publicId === workTypePublicId);
 
   if (contextQuery.isLoading && !context) {
     return (
@@ -185,301 +187,376 @@ export function TembolTimerButton({
     );
   }
 
-  return (
-    <div className="w-full space-y-2">
-      {errorMessage && (
-        <p className="text-xs text-red-700 dark:text-red-400" role="alert">
-          {errorMessage}
-        </p>
-      )}
-      <label className="block">
-        <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
-          {t`Project`}
-        </span>
-        <select
-          className="block w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm text-light-1000 dark:border-dark-400 dark:bg-dark-200 dark:text-dark-1000"
-          value={projectPublicId}
-          disabled={!canEditProject || assignProject.isPending}
-          onChange={(event) => {
-            const next = event.target.value;
-            setProjectPublicId(next);
-            rotateKey("start", { materialChange: true });
-            rotateKey("create", { materialChange: true });
-            const assignKey = nextIdempotencyKey(keys.assign, {
-              materialChange: true,
-            });
-            setKeys((current) => ({ ...current, assign: assignKey }));
-            if (canEditProject && next) {
-              assignProject.mutate({
-                cardPublicId,
-                projectPublicId: next,
-                idempotencyKey: assignKey,
-              });
-            }
-          }}
-        >
-          <option value="">{t`Select a project`}</option>
-          {(context?.availableProjects ?? []).map((project) => (
-            <option key={project.publicId} value={project.publicId}>
-              {project.name} · {project.clientName}
-            </option>
-          ))}
-        </select>
-      </label>
-      {selectedProject && (
-        <p className="text-xs text-light-700 dark:text-dark-700">
-          {selectedProject.clientName}
-        </p>
-      )}
-      <label className="block">
-        <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
-          {t`Work type`}
-        </span>
-        <select
-          className="block w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm text-light-1000 dark:border-dark-400 dark:bg-dark-200 dark:text-dark-1000"
-          value={workTypePublicId}
-          onChange={(event) => {
-            setWorkTypePublicId(event.target.value);
-            rotateKey("start", { materialChange: true });
-            rotateKey("create", { materialChange: true });
-          }}
-        >
-          <option value="">{t`Select a work type`}</option>
-          {workTypes.map((type) => (
-            <option key={type.publicId} value={type.publicId}>
-              {type.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      {!context?.mapped && (
-        <p className="text-xs text-red-700 dark:text-red-400" role="alert">
-          {t`Ask an admin to map your time identity before capturing time.`}
-        </p>
-      )}
-      {timer && isRunningOnThisCard ? (
-        <>
-          <Button
-            size="sm"
-            variant="danger"
-            fullWidth
-            isLoading={stopTimer.isPending}
-            disabled={isMutating}
-            onClick={() =>
-              stopTimer.mutate({
-                cardPublicId,
-                idempotencyKey: keys.stop,
-              })
-            }
-          >
-            {t`Pause timer`}
-          </Button>
-          <p className="font-mono text-lg font-semibold tabular-nums text-light-1000 dark:text-dark-1000">
-            {formatElapsed(elapsedSeconds)}
-          </p>
-          <p className="text-xs text-light-700 dark:text-dark-700">
-            {t`Running`}
-            {timer.workTypeName ? ` · ${timer.workTypeName}` : ""}
-          </p>
-        </>
-      ) : (
-        <Button
-          size="sm"
-          fullWidth
-          isLoading={startTimer.isPending}
-          disabled={!canStart || isMutating}
-          onClick={() =>
-            startTimer.mutate({
-              cardPublicId,
-              idempotencyKey: keys.start,
-              ...(workTypePublicId && { workTypePublicId }),
-              ...(notes.trim() && { notes: notes.trim() }),
-            })
-          }
-        >
-          {timer
-            ? t`Switch timer to this card`
-            : elapsedSeconds > 0
-              ? t`Resume timer`
-              : t`Start timer`}
-        </Button>
-      )}
-      {elapsedSeconds > 0 && !isRunningOnThisCard && (
-        <p className="text-xs font-medium text-light-900 dark:text-dark-900">
-          {t`Paused`} · {formatElapsed(elapsedSeconds)} {t`accumulated`}
-        </p>
-      )}
-      <label className="block">
-        <span className="sr-only">{t`Notes`}</span>
-        <input
-          className="block w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
-          value={notes}
-          onChange={(event) => {
-            setNotes(event.target.value);
-            rotateKey("start", { materialChange: true });
-            rotateKey("create", { materialChange: true });
-          }}
-          placeholder={t`Optional notes`}
-        />
-      </label>
-      <Button
-        size="sm"
-        variant="secondary"
-        fullWidth
-        disabled={!context?.mapped || !context.cardProject}
-        onClick={() => {
-          setAdding((value) => {
-            const next = !value;
-            if (next) setManual(defaultManualForm());
-            return next;
-          });
+  const notesField = (
+    <label className="block">
+      <span className="mb-1.5 block text-sm font-semibold">{t`Notes`}</span>
+      <textarea
+        className="block w-full resize-y rounded-lg border-neutral-300 bg-white px-3 py-2 text-[16px] placeholder:text-neutral-500 dark:border-dark-500 dark:bg-dark-200 dark:placeholder:text-dark-900"
+        rows={2}
+        value={adding ? manualNotes : notes}
+        onChange={(event) => {
+          if (adding) setManualNotes(event.target.value);
+          else setNotes(event.target.value);
+          rotateKey(adding ? "create" : "start", { materialChange: true });
         }}
-      >
-        {t`Add time`}
-      </Button>
-      {adding && (
-        <div className="space-y-2 rounded-md border border-light-300 p-2 dark:border-dark-400">
-          <label className="block">
-            <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
-              {t`Capture mode`}
+        placeholder={t`Optional notes`}
+      />
+    </label>
+  );
+  const feedback = errorMessage && (!adding || !confirmOverlap) && (
+    <p
+      className="break-words text-sm text-red-700 dark:text-red-400"
+      role="alert"
+    >
+      {errorMessage}
+    </p>
+  );
+
+  return (
+    <section
+      className="space-y-5 border-b border-light-500 pb-6 text-black dark:border-dark-500 dark:text-white"
+      aria-label={t`My time`}
+    >
+      <div className="space-y-3 rounded-xl bg-neutral-950 p-5 text-white dark:bg-dark-200">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-bold tracking-tight">{t`My time`}</h2>
+          {isRunningOnThisCard ? (
+            <span className="flex items-center gap-2 text-sm font-medium">
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              {t`Running`}
             </span>
-            <select
-              className="block w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
-              value={captureMode}
-              onChange={(event) => {
-                setCaptureMode(event.target.value as "duration" | "interval");
-                rotateKey("create", { materialChange: true });
-              }}
-            >
-              <option value="duration">{t`Date and duration`}</option>
-              <option value="interval">{t`Begin and end`}</option>
-            </select>
-          </label>
-          {captureMode === "duration" ? (
-            <>
-              <label className="block">
-                <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
-                  {t`Date (America/Puerto_Rico)`}
-                </span>
-                <input
-                  type="date"
-                  className="block w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
-                  value={manual.userDate}
-                  onChange={(event) => {
-                    setManual((current) => ({
-                      ...current,
-                      userDate: event.target.value,
-                    }));
-                    rotateKey("create", { materialChange: true });
-                  }}
-                />
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
-                  {t`Duration`}
-                </span>
-                <input
-                  type="text"
-                  inputMode="text"
-                  placeholder={t`1:20`}
-                  autoComplete="off"
-                  className="block w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
-                  value={manual.duration}
-                  onChange={(event) => {
-                    setManual((current) => ({
-                      ...current,
-                      duration: event.target.value,
-                    }));
-                    rotateKey("create", { materialChange: true });
-                  }}
-                />
-                <span className="mt-1 block text-xs text-light-700 dark:text-dark-700">
-                  {t`1:20 = 1 h 20 min. Optional seconds: 0:03:01.`}
-                </span>
-              </label>
-            </>
           ) : (
-            <>
-              <label className="block">
-                <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
-                  {t`Begin`}
-                </span>
-                <input
-                  type="datetime-local"
-                  step={1}
-                  className="block w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
-                  value={manual.beginAt}
-                  onChange={(event) => {
-                    setManual((current) => ({
-                      ...current,
-                      beginAt: event.target.value,
-                    }));
-                    rotateKey("create", { materialChange: true });
-                  }}
-                />
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
-                  {t`End`}
-                </span>
-                <input
-                  type="datetime-local"
-                  step={1}
-                  className="block w-full rounded-md border-light-400 bg-light-50 px-2 py-1.5 text-sm dark:border-dark-400 dark:bg-dark-200"
-                  value={manual.endAt}
-                  onChange={(event) => {
-                    setManual((current) => ({
-                      ...current,
-                      endAt: event.target.value,
-                    }));
-                    rotateKey("create", { materialChange: true });
-                  }}
-                />
-              </label>
-            </>
+            elapsedSeconds > 0 && (
+              <span className="text-sm text-neutral-300">{t`Paused`}</span>
+            )
           )}
-          {confirmOverlap && (
-            <p className="text-xs text-amber-700 dark:text-amber-400">
-              {t`This overlaps another entry. Submit again to confirm.`}
-            </p>
-          )}
-          <Button
-            size="sm"
-            fullWidth
-            isLoading={createEntry.isPending}
-            disabled={isMutating || !canStart}
-            onClick={() => {
-              const parsed =
-                captureMode === "duration"
-                  ? parseDurationInput(manual.duration)
-                  : null;
-              if (parsed && !parsed.ok) {
-                setMutationError(durationInputMessage(parsed.error));
-                return;
+        </div>
+        <p
+          role="timer"
+          className="text-[clamp(36px,3.4vw,48px)] font-bold tabular-nums leading-none tracking-normal"
+        >
+          {context?.mapped ? formatElapsed(elapsedSeconds) : "—"}
+        </p>
+        {isRunningOnThisCard && (
+          <>
+            {timer.workTypeName && (
+              <p className="text-sm text-neutral-300">{timer.workTypeName}</p>
+            )}
+            <button
+              type="button"
+              disabled={isMutating}
+              onClick={() =>
+                stopTimer.mutate({ cardPublicId, idempotencyKey: keys.stop })
               }
-              createEntry.mutate({
-                cardPublicId,
-                idempotencyKey: keys.create,
-                captureMode,
-                ...(workTypePublicId && { workTypePublicId }),
-                ...(notes.trim() && { notes: notes.trim() }),
-                ...(confirmOverlap && { confirmOverlap: true }),
-                ...(captureMode === "duration" && parsed?.ok
-                  ? {
-                      userDate: manual.userDate,
-                      durationSeconds: parsed.seconds,
-                    }
-                  : {
-                      beginAt: offsetDateTime(manual.beginAt),
-                      endAt: offsetDateTime(manual.endAt),
-                    }),
-              });
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-[15px] font-semibold text-black hover:bg-neutral-200 disabled:opacity-60"
+            >
+              <HiPause size={18} aria-hidden="true" /> {t`Pause timer`}
+            </button>
+          </>
+        )}
+      </div>
+      <div
+        className="grid grid-cols-2 gap-1 rounded-xl bg-light-100 p-1 dark:bg-dark-300"
+        role="group"
+        aria-label={t`Capture mode`}
+      >
+        {[false, true].map((manualMode) => (
+          <button
+            type="button"
+            key={String(manualMode)}
+            aria-pressed={manualMode === adding}
+            disabled={isMutating}
+            className={`flex min-h-[42px] items-center justify-center gap-1 rounded-lg px-1 text-sm font-semibold ${manualMode === adding ? "bg-white shadow-sm dark:bg-dark-600" : "text-neutral-600 hover:text-black dark:text-dark-900 dark:hover:text-white"}`}
+            onClick={() => {
+              setAdding(manualMode);
+              setMutationError(null);
             }}
           >
-            {t`Save time`}
-          </Button>
-        </div>
-      )}
-    </div>
+            {manualMode ? (
+              <HiPlus size={16} aria-hidden="true" />
+            ) : (
+              <HiOutlineClock size={17} aria-hidden="true" />
+            )}
+            {manualMode
+              ? t`Add time`
+              : t({ id: "tembol.timer", message: "Timer" })}
+          </button>
+        ))}
+      </div>
+      <fieldset
+        disabled={isMutating}
+        className="min-w-0 space-y-4 [&_button]:min-h-[44px] [&_button]:whitespace-normal [&_button]:text-[15px]"
+      >
+        <label className="block">
+          <span className="mb-1.5 block text-[14px] font-semibold text-neutral-700 dark:text-dark-950">
+            {t`Project`}
+          </span>
+          <select
+            className="block min-h-[44px] w-full min-w-0 rounded-lg border-neutral-300 bg-white px-3 py-2 text-[16px] text-light-1000 dark:border-dark-400 dark:bg-dark-200 dark:text-dark-1000 dark:[color-scheme:dark]"
+            value={projectPublicId}
+            disabled={!canEditProject || isMutating}
+            onChange={(event) => {
+              const next = event.target.value;
+              setProjectPublicId(next);
+              rotateKey("start", { materialChange: true });
+              rotateKey("create", { materialChange: true });
+              const assignKey = nextIdempotencyKey(keys.assign, {
+                materialChange: true,
+              });
+              setKeys((current) => ({ ...current, assign: assignKey }));
+              if (canEditProject && next) {
+                assignProject.mutate({
+                  cardPublicId,
+                  projectPublicId: next,
+                  idempotencyKey: assignKey,
+                });
+              }
+            }}
+          >
+            <option value="" disabled>{t`Select a project`}</option>
+            {(context?.availableProjects ?? []).map((project) => (
+              <option key={project.publicId} value={project.publicId}>
+                {project.name}
+                {project.publicId !== projectPublicId &&
+                  ` · ${project.clientName}`}
+              </option>
+            ))}
+          </select>
+          {selectedProject && (
+            <span className="mt-1.5 block break-words text-sm text-neutral-600 dark:text-dark-900">
+              {selectedProject.clientName}
+            </span>
+          )}
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-[14px] font-semibold text-neutral-700 dark:text-dark-950">
+            {t`Work type`}
+          </span>
+          <select
+            className="block min-h-[44px] w-full min-w-0 rounded-lg border-neutral-300 bg-white px-3 py-2 text-[16px] text-light-1000 dark:border-dark-400 dark:bg-dark-200 dark:text-dark-1000 dark:[color-scheme:dark]"
+            disabled={!selectedProject || isMutating}
+            value={workTypePublicId}
+            onChange={(event) => {
+              setWorkTypePublicId(event.target.value);
+              rotateKey("start", { materialChange: true });
+              rotateKey("create", { materialChange: true });
+            }}
+          >
+            <option value="">{t`Select a work type`}</option>
+            {workTypes.map((type) => (
+              <option key={type.publicId} value={type.publicId}>
+                {type.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        {context && !context.mapped && (
+          <p className="text-xs text-red-700 dark:text-red-400" role="alert">
+            {t`Ask an admin to map your time identity before capturing time.`}
+          </p>
+        )}
+
+        {!adding && (
+          <>
+            {!isRunningOnThisCard && notesField}
+            {feedback}
+            {!isRunningOnThisCard && (
+              <Button
+                size="lg"
+                iconLeft={<HiPlay size={18} aria-hidden="true" />}
+                fullWidth
+                isLoading={startTimer.isPending}
+                disabled={!canStart || isMutating}
+                onClick={() =>
+                  startTimer.mutate({
+                    cardPublicId,
+                    idempotencyKey: keys.start,
+                    ...(workTypePublicId && { workTypePublicId }),
+                    ...(notes.trim() && { notes: notes.trim() }),
+                  })
+                }
+              >
+                {timer
+                  ? t`Switch timer to this card`
+                  : elapsedSeconds > 0
+                    ? t`Resume timer`
+                    : t`Start timer`}
+              </Button>
+            )}
+          </>
+        )}
+        {adding && (
+          <div className="space-y-4">
+            <div
+              className="flex flex-wrap gap-4"
+              role="group"
+              aria-label={t`Capture mode`}
+            >
+              {(["duration", "interval"] as const).map((mode) => (
+                <label
+                  key={mode}
+                  className="flex cursor-pointer items-center gap-2 py-1 text-[14px] font-medium"
+                >
+                  <input
+                    type="radio"
+                    name="time-mode"
+                    className="h-4 w-4 text-black focus:ring-neutral-500"
+                    checked={captureMode === mode}
+                    onChange={() => {
+                      setCaptureMode(mode);
+                      rotateKey("create", { materialChange: true });
+                    }}
+                  />
+                  {mode === "duration"
+                    ? t`Date and duration`
+                    : t`Begin and end`}
+                </label>
+              ))}
+            </div>
+            {captureMode === "interval" && (
+              <p className="text-sm text-neutral-600 dark:text-dark-900">
+                America/Puerto_Rico
+              </p>
+            )}
+            {captureMode === "duration" ? (
+              <div className="space-y-4">
+                <label className="block">
+                  <span className="mb-1.5 block text-[14px] font-semibold text-neutral-700 dark:text-dark-950">
+                    {t`Date (America/Puerto_Rico)`}
+                  </span>
+                  <input
+                    type="date"
+                    className="block min-h-[44px] w-full min-w-0 rounded-lg border-neutral-300 bg-white px-3 py-2 text-[16px] dark:border-dark-400 dark:bg-dark-200 dark:[color-scheme:dark]"
+                    value={manual.userDate}
+                    onChange={(event) => {
+                      setManual((current) => ({
+                        ...current,
+                        userDate: event.target.value,
+                      }));
+                      rotateKey("create", { materialChange: true });
+                    }}
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-[14px] font-semibold text-neutral-700 dark:text-dark-950">
+                    {t`Duration`}
+                  </span>
+                  <input
+                    type="text"
+                    inputMode="text"
+                    placeholder={t`1:20`}
+                    autoComplete="off"
+                    className="block min-h-[44px] w-full min-w-0 rounded-lg border-neutral-300 bg-white px-3 py-2 text-[16px] dark:border-dark-400 dark:bg-dark-200 dark:[color-scheme:dark]"
+                    value={manual.duration}
+                    onChange={(event) => {
+                      setManual((current) => ({
+                        ...current,
+                        duration: event.target.value,
+                      }));
+                      rotateKey("create", { materialChange: true });
+                    }}
+                  />
+                  <span className="mt-1 block text-sm text-neutral-600 dark:text-dark-900">
+                    {t`1:20 = 1 h 20 min. Optional seconds: 0:03:01.`}
+                  </span>
+                </label>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <label className="block">
+                  <span className="mb-1.5 block text-[14px] font-semibold text-neutral-700 dark:text-dark-950">
+                    {t`Begin`}
+                  </span>
+                  <input
+                    type="datetime-local"
+                    step={1}
+                    className="block min-h-[44px] w-full min-w-0 rounded-lg border-neutral-300 bg-white px-3 py-2 text-[16px] dark:border-dark-400 dark:bg-dark-200 dark:[color-scheme:dark]"
+                    value={manual.beginAt}
+                    onChange={(event) => {
+                      setManual((current) => ({
+                        ...current,
+                        beginAt: event.target.value,
+                      }));
+                      rotateKey("create", { materialChange: true });
+                    }}
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-[14px] font-semibold text-neutral-700 dark:text-dark-950">
+                    {t`End`}
+                  </span>
+                  <input
+                    type="datetime-local"
+                    step={1}
+                    className="block min-h-[44px] w-full min-w-0 rounded-lg border-neutral-300 bg-white px-3 py-2 text-[16px] dark:border-dark-400 dark:bg-dark-200 dark:[color-scheme:dark]"
+                    value={manual.endAt}
+                    onChange={(event) => {
+                      setManual((current) => ({
+                        ...current,
+                        endAt: event.target.value,
+                      }));
+                      rotateKey("create", { materialChange: true });
+                    }}
+                  />
+                </label>
+              </div>
+            )}
+            {notesField}
+            {feedback}
+            {confirmOverlap && (
+              <p className="text-xs text-amber-700 dark:text-amber-400">
+                {t`This overlaps another entry. Submit again to confirm.`}
+              </p>
+            )}
+            <Button
+              size="lg"
+              fullWidth
+              isLoading={createEntry.isPending}
+              disabled={
+                isMutating ||
+                !canStart ||
+                (captureMode === "duration" && !manual.userDate)
+              }
+              onClick={() => {
+                const parsed =
+                  captureMode === "duration"
+                    ? parseDurationInput(manual.duration)
+                    : null;
+                if (parsed && !parsed.ok) {
+                  setMutationError(durationInputMessage(parsed.error));
+                  return;
+                }
+                if (
+                  captureMode === "interval" &&
+                  !validInterval(manual.beginAt, manual.endAt)
+                ) {
+                  setMutationError(t`Duration must be greater than zero.`);
+                  return;
+                }
+                createEntry.mutate({
+                  cardPublicId,
+                  idempotencyKey: keys.create,
+                  captureMode,
+                  ...(workTypePublicId && { workTypePublicId }),
+                  ...(manualNotes.trim() && { notes: manualNotes.trim() }),
+                  ...(confirmOverlap && { confirmOverlap: true }),
+                  ...(captureMode === "duration" && parsed?.ok
+                    ? {
+                        userDate: manual.userDate,
+                        durationSeconds: parsed.seconds,
+                      }
+                    : {
+                        beginAt: offsetDateTime(manual.beginAt),
+                        endAt: offsetDateTime(manual.endAt),
+                      }),
+                });
+              }}
+            >
+              {t`Save time`}
+            </Button>
+          </div>
+        )}
+      </fieldset>
+    </section>
   );
 }

@@ -68,13 +68,13 @@ const Card = ({
   const hasDueDate = !!dueDate;
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-md border border-light-200 bg-light-50 px-3 py-2 text-sm text-neutral-900 dark:border-dark-200 dark:bg-dark-200 dark:text-dark-1000 dark:hover:bg-dark-300">
+    <div className="flex flex-col overflow-hidden rounded-lg border border-light-500 bg-white p-3 text-sm text-black shadow-sm transition-colors hover:border-black dark:border-dark-500 dark:bg-dark-200 dark:text-white dark:hover:border-white">
       {ticketNumber && (
-        <span className="mb-1 text-xs text-light-700 dark:text-dark-800">
+        <span className="mb-2 font-mono text-xs tracking-wide text-neutral-600 dark:text-dark-950">
           {ticketNumber}
         </span>
       )}
-      <span className="break-words">{title}</span>
+      <span className="break-words text-[0.95rem] font-semibold leading-snug tracking-[-0.015em]">{title}</span>
       {labels.length ||
       members.length ||
       checklists.length > 0 ||
@@ -94,7 +94,7 @@ const Card = ({
           <div className="mt-2 flex items-center justify-between gap-1">
             <div className="flex items-center gap-2">
               {hasDescription && (
-                <div className="flex items-center gap-1 text-light-700 dark:text-dark-800">
+                <div className="flex items-center gap-1 text-neutral-600 dark:text-dark-900">
                   <HiBars3BottomLeft className="h-4 w-4" />
                 </div>
               )}
@@ -116,12 +116,12 @@ const Card = ({
                 </div>
               )}
               {comments.length > 0 && (
-                <div className="flex items-center gap-1 text-light-700 dark:text-dark-800">
+                <div className="flex items-center gap-1 text-neutral-600 dark:text-dark-900">
                   <HiChatBubbleLeft className="h-4 w-4" />
                 </div>
               )}
               {hasAttachments && (
-                <div className="flex items-center gap-1 text-light-700 dark:text-dark-800">
+                <div className="flex items-center gap-1 text-neutral-600 dark:text-dark-900">
                   <HiOutlinePaperClip className="h-4 w-4" />
                 </div>
               )}

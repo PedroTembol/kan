@@ -121,13 +121,11 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
     }) ?? [];
 
   return (
-    <div className="h-full w-[360px] border-l-[1px] border-light-300 bg-light-50 p-8 text-light-900 dark:border-dark-300 dark:bg-dark-50 dark:text-dark-900">
+    <div className="h-full w-full overflow-y-auto overscroll-contain border-l border-light-300 bg-light-50 p-5 md:w-[clamp(310px,32vw,390px)] lg:p-6 text-light-900 dark:border-dark-300 dark:bg-dark-50 dark:text-dark-900">
       {!isTemplate && (
-        <div className="mb-4 flex w-full flex-row pt-[18px]">
-          <p className="my-2 mb-2 w-[100px] shrink-0 text-sm font-medium">
-            {t`Time`}
-          </p>
+        <div className="mb-6">
           <TembolTimerButton
+            key={cardId}
             cardPublicId={cardId ?? ""}
             canEditProject={Boolean(canEditCard)}
           />
@@ -421,7 +419,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                         onBlur={canEdit ? handleSubmit(onSubmit) : undefined}
                         rows={1}
                         disabled={!canEdit}
-                        className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 py-0 font-bold leading-relaxed text-neutral-900 focus:ring-0 dark:text-dark-1000 sm:text-[1.2rem] ${!canEdit ? "cursor-default" : ""}`}
+                        className={`block w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-xl font-bold leading-tight tracking-[-0.04em] text-black focus:ring-0 dark:text-white sm:text-2xl lg:text-3xl ${!canEdit ? "cursor-default" : ""}`}
                         onInput={(e) => {
                           const target = e.target as HTMLTextAreaElement;
                           target.style.height = "auto";

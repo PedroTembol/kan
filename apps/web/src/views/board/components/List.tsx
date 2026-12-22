@@ -21,6 +21,7 @@ interface ListProps {
   children: ReactNode;
   index: number;
   list: List;
+  cardCount: number;
   setSelectedPublicListId: (publicListId: PublicListId) => void;
 }
 
@@ -40,6 +41,7 @@ type PublicListId = string;
 export default function List({
   children,
   index,
+  cardCount,
   list,
   setSelectedPublicListId,
 }: ListProps) {
@@ -95,12 +97,12 @@ export default function List({
           ref={provided.innerRef}
           {...provided.draggableProps}
           {...provided.dragHandleProps}
-          className="dark-text-dark-1000 mr-5 h-fit min-w-[18rem] max-w-[18rem] snap-start rounded-md border border-light-400 bg-light-300 py-2 pl-2 pr-1 text-neutral-900 dark:border-dark-300 dark:bg-dark-100 md:snap-align-none"
+          className="mr-5 h-fit w-[18rem] shrink-0 md:w-[clamp(15rem,calc(25vw-7rem),18rem)] snap-start rounded-xl border border-light-500 bg-light-100 py-2 pl-2 pr-1 text-black dark:border-dark-400 dark:bg-dark-100 dark:text-white md:snap-align-none"
         >
-          <div className="mb-2 flex justify-between">
+          <div className="mb-2 mr-1 flex items-center justify-between gap-1 border-b border-light-600 pb-2 dark:border-dark-600">
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="w-full focus-visible:outline-none"
+              className="min-w-0 flex-1"
             >
               <input
                 id="name"
@@ -109,9 +111,12 @@ export default function List({
                 {...register("name")}
                 onBlur={handleSubmit(onSubmit)}
                 readOnly={!canEdit}
-                className="w-full border-0 bg-transparent px-4 pt-1 text-sm font-medium text-neutral-900 focus:ring-0 focus-visible:outline-none dark:text-dark-1000"
+                className="w-full truncate border-0 bg-transparent px-1 py-1 text-base font-bold tracking-tight text-black focus:ring-0 dark:text-white"
               />
             </form>
+            <span className="rounded-full bg-light-200 px-2 py-0.5 text-xs font-semibold tabular-nums text-neutral-700 dark:bg-dark-500 dark:text-white">
+              {cardCount}
+            </span>
             <div className="flex items-center">
               <Tooltip
                 content={
@@ -125,7 +130,7 @@ export default function List({
                   aria-label={t`Add card`}
                 >
                   <HiOutlinePlusSmall
-                    className="h-5 w-5 text-dark-900"
+                    className="h-5 w-5 text-neutral-600 dark:text-dark-900"
                     aria-hidden="true"
                   />
                 </button>
@@ -138,7 +143,7 @@ export default function List({
                           label: t`Add a card`,
                           action: () => openNewCardForm(list.publicId),
                           icon: (
-                            <HiOutlineSquaresPlus className="h-[18px] w-[18px] text-dark-900" />
+                            <HiOutlineSquaresPlus className="h-[18px] w-[18px] text-neutral-600 dark:text-dark-900" />
                           ),
                         },
                       ]
@@ -149,7 +154,7 @@ export default function List({
                           label: t`Delete list`,
                           action: handleOpenDeleteListConfirmation,
                           icon: (
-                            <HiOutlineTrash className="h-[18px] w-[18px] text-dark-900" />
+                            <HiOutlineTrash className="h-[18px] w-[18px] text-neutral-600 dark:text-dark-900" />
                           ),
                         },
                       ]
@@ -163,7 +168,7 @@ export default function List({
                 return (
                   <div className="relative mr-1 inline-block">
                     <Dropdown items={dropdownItems} ariaLabel={t`List options`}>
-                      <HiEllipsisHorizontal className="h-5 w-5 text-dark-900" />
+                      <HiEllipsisHorizontal className="h-5 w-5 text-neutral-600 dark:text-dark-900" />
                     </Dropdown>
                   </div>
                 );

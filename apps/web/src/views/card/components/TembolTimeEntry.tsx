@@ -8,10 +8,12 @@ import Button from "~/components/Button";
 import { api } from "~/utils/api";
 import {
   formatDurationInput,
+  formatElapsed,
   nextIdempotencyKey,
   offsetDateTime,
   parseDurationInput,
   toDateTimeLocal,
+  validInterval,
 } from "./card-time-ui";
 
 function durationInputMessage(error: DurationInputError) {
@@ -42,16 +44,6 @@ interface TimeEntry {
   };
   updatedAt: string;
 }
-
-const formatElapsed = (seconds: number) => {
-  const safe = Math.max(0, Math.floor(seconds));
-  const hours = Math.floor(safe / 3600);
-  const minutes = Math.floor((safe % 3600) / 60);
-  const remainder = safe % 60;
-  return [hours, minutes, remainder]
-    .map((part) => String(part).padStart(2, "0"))
-    .join(":");
-};
 
 export function TembolTimeEntry({
   entry,
@@ -150,17 +142,20 @@ export function TembolTimeEntry({
       : entry.userDate;
 
   return (
-    <div className="relative flex items-start space-x-2">
+    <div className="relative flex items-start gap-3 rounded-xl border border-light-500 p-4 dark:border-dark-400">
       <Avatar size="sm" name={entry.personName} email="" icon={null} />
-      <div className="min-w-0 flex-1 space-y-1">
+      <div className="min-w-0 flex-1 space-y-2 break-words">
         <p className="text-sm text-light-1000 dark:text-dark-1000">
-          <span className="font-medium">{entry.personName}</span>{" "}
-          <span className="text-light-800 dark:text-dark-800">
+          <span className="font-bold">{entry.personName}</span>{" "}
+          <span className="text-neutral-600 dark:text-dark-900">
             {entry.snapshot.workTypeName} ·{" "}
-            {formatElapsed(entry.durationSeconds)} · {when}
+            <strong className="tabular-nums text-black dark:text-white">
+              {formatElapsed(entry.durationSeconds)}
+            </strong>{" "}
+            · {when}
           </span>
         </p>
-        <p className="text-xs text-light-700 dark:text-dark-700">
+        <p className="text-sm text-neutral-600 dark:text-dark-900">
           {entry.snapshot.projectName} · {entry.snapshot.clientName}
           {entry.snapshot.cardTitle ? ` · ${entry.snapshot.cardTitle}` : ""}
           {entry.revision > 1 ? ` · rev. ${entry.revision}` : ""}
@@ -171,22 +166,22 @@ export function TembolTimeEntry({
           </p>
         )}
         {error && (
-          <p className="text-xs text-red-700 dark:text-red-400" role="alert">
+          <p className="text-sm text-red-700 dark:text-red-400" role="alert">
             {error}
           </p>
         )}
         {canManage && !entry.running && (
-          <div className="flex gap-2">
+          <div className="flex gap-4 font-medium">
             <button
               type="button"
-              className="text-xs text-light-800 hover:text-light-1000 dark:text-dark-800"
+              className="text-sm text-neutral-600 hover:text-light-1000 dark:text-dark-900"
               onClick={() => setEditing((value) => !value)}
             >
               {t`Edit`}
             </button>
             <button
               type="button"
-              className="text-xs text-red-700 dark:text-red-400"
+              className="text-sm text-red-700 dark:text-red-400"
               disabled={deleteEntry.isPending || updateEntry.isPending}
               onClick={() =>
                 deleteEntry.mutate({
@@ -204,7 +199,7 @@ export function TembolTimeEntry({
         {editing && (
           <div className="space-y-2 rounded-md border border-light-300 p-2 dark:border-dark-400">
             <label className="block">
-              <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+              <span className="mb-1 block text-sm text-neutral-600 dark:text-dark-900">
                 {t`Work type`}
               </span>
               <select
@@ -226,7 +221,7 @@ export function TembolTimeEntry({
               </select>
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+              <span className="mb-1 block text-sm text-neutral-600 dark:text-dark-900">
                 {t`Notes`}
               </span>
               <textarea
@@ -241,7 +236,7 @@ export function TembolTimeEntry({
               />
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+              <span className="mb-1 block text-sm text-neutral-600 dark:text-dark-900">
                 {t`Capture mode`}
               </span>
               <select
@@ -261,7 +256,7 @@ export function TembolTimeEntry({
             {captureMode === "duration" ? (
               <>
                 <label className="block">
-                  <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+                  <span className="mb-1 block text-sm text-neutral-600 dark:text-dark-900">
                     {t`Date (America/Puerto_Rico)`}
                   </span>
                   <input
@@ -277,7 +272,7 @@ export function TembolTimeEntry({
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+                  <span className="mb-1 block text-sm text-neutral-600 dark:text-dark-900">
                     {t`Duration`}
                   </span>
                   <input
@@ -294,7 +289,7 @@ export function TembolTimeEntry({
                       );
                     }}
                   />
-                  <span className="mt-1 block text-xs text-light-700 dark:text-dark-700">
+                  <span className="mt-1 block text-sm text-neutral-600 dark:text-dark-900">
                     {t`1:20 = 1 h 20 min. Optional seconds: 0:03:01.`}
                   </span>
                 </label>
@@ -302,7 +297,7 @@ export function TembolTimeEntry({
             ) : (
               <>
                 <label className="block">
-                  <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+                  <span className="mb-1 block text-sm text-neutral-600 dark:text-dark-900">
                     {t`Begin`}
                   </span>
                   <input
@@ -319,7 +314,7 @@ export function TembolTimeEntry({
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs text-light-800 dark:text-dark-800">
+                  <span className="mb-1 block text-sm text-neutral-600 dark:text-dark-900">
                     {t`End`}
                   </span>
                   <input
@@ -338,7 +333,7 @@ export function TembolTimeEntry({
               </>
             )}
             {confirmOverlap && (
-              <p className="text-xs text-amber-700 dark:text-amber-400">
+              <p className="text-sm text-amber-700 dark:text-amber-400">
                 {t`This overlaps another entry. Submit again to confirm.`}
               </p>
             )}
@@ -353,6 +348,13 @@ export function TembolTimeEntry({
                     : null;
                 if (parsed && !parsed.ok) {
                   setError(durationInputMessage(parsed.error));
+                  return;
+                }
+                if (
+                  captureMode === "interval" &&
+                  !validInterval(beginAt, endAt)
+                ) {
+                  setError(t`Duration must be greater than zero.`);
                   return;
                 }
                 updateEntry.mutate({

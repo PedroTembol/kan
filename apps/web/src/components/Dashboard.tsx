@@ -7,7 +7,7 @@ import {
   TbLayoutSidebarLeftCollapse,
   TbLayoutSidebarLeftExpand,
   TbLayoutSidebarRightCollapse,
-  TbLayoutSidebarRightExpand,
+  TbClock,
 } from "react-icons/tb";
 
 import { authClient } from "@kan/auth/client";
@@ -21,6 +21,7 @@ import { ChangePasswordFormConfirmation } from "~/views/settings/components/Chan
 import Button from "./Button";
 import Modal from "./modal";
 import SideNavigation from "./SideNavigation";
+import TembolWordmark from "./TembolWordmark";
 
 interface DashboardProps {
   children: React.ReactNode;
@@ -200,11 +201,14 @@ export default function Dashboard({
             )}
           </button>
 
+          <TembolWordmark />
           {hasRightPanel && (
             <button
               ref={rightPanelButtonRef}
               onClick={toggleRightPanel}
-              className="rounded p-1.5 transition-all hover:bg-light-200 dark:hover:bg-dark-100"
+              aria-expanded={isRightPanelOpen}
+              aria-controls="card-details"
+              className="flex min-h-10 items-center gap-1 rounded-md px-2 font-semibold text-black hover:bg-light-200 dark:text-white dark:hover:bg-dark-100"
             >
               {isRightPanelOpen ? (
                 <TbLayoutSidebarRightCollapse
@@ -212,11 +216,12 @@ export default function Dashboard({
                   className="text-light-900 dark:text-dark-900"
                 />
               ) : (
-                <TbLayoutSidebarRightExpand
+                <TbClock
                   size={20}
                   className="text-light-900 dark:text-dark-900"
                 />
               )}
+              {t`Time`}
             </button>
           )}
         </div>
@@ -237,25 +242,24 @@ export default function Dashboard({
             />
           </div>
 
-          <div className="relative h-full min-h-0 w-full overflow-hidden md:rounded-lg md:border md:border-light-300 md:bg-light-50 md:dark:border-dark-300 md:dark:bg-dark-50">
+          <div className="relative h-full min-h-0 w-full overflow-hidden md:rounded-xl md:border md:border-light-300 md:bg-light-50 md:dark:border-dark-300 md:dark:bg-dark-50">
             <div className="relative flex h-full min-h-0 w-full overflow-hidden">
               <div className="h-full w-full overflow-y-auto">{children}</div>
 
-              {/* Mobile Right Panel */}
               {hasRightPanel && rightPanel && (
                 <div
+                  id="card-details"
                   ref={rightPanelRef}
-                  className={`fixed right-0 top-12 z-40 h-[calc(100dvh-3rem)] w-80 transform border-l border-light-300 bg-light-200 transition-transform duration-300 ease-in-out dark:border-dark-300 dark:bg-dark-100 md:hidden ${
-                    isRightPanelOpen ? "translate-x-0" : "translate-x-full"
-                  }`}
+                  className={`fixed inset-x-0 top-12 z-40 h-[calc(100dvh-3rem)] bg-white dark:bg-dark-50 md:static md:z-auto md:block md:h-full md:shrink-0 ${isRightPanelOpen ? "block" : "hidden"}`}
+                  onKeyDown={(event) => {
+                    if (isRightPanelOpen && event.key === "Escape") {
+                      setIsRightPanelOpen(false);
+                      rightPanelButtonRef.current?.focus();
+                    }
+                  }}
                 >
-                  <div className="h-full">{rightPanel}</div>
+                  {rightPanel}
                 </div>
-              )}
-
-              {/* Desktop Right Panel */}
-              {hasRightPanel && rightPanel && (
-                <div className="hidden md:block">{rightPanel}</div>
               )}
             </div>
           </div>

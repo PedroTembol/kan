@@ -553,7 +553,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
           {boardData && (
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="order-2 focus-visible:outline-none md:order-1"
+              className="order-2 min-w-0 flex-1 focus-visible:outline-none md:order-1 md:mr-6"
             >
               <input
                 id="name"
@@ -562,7 +562,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                 {...register("name")}
                 onBlur={canEditBoard ? handleSubmit(onSubmit) : undefined}
                 readOnly={!canEditBoard}
-                className="block border-0 bg-transparent p-0 py-0 font-bold leading-[2.3rem] tracking-tight text-neutral-900 focus:ring-0 focus-visible:outline-none disabled:cursor-not-allowed dark:text-dark-1000 sm:text-[1.2rem]"
+                className="block w-full truncate border-0 bg-transparent p-0 text-xl font-bold leading-[2.6rem] tracking-[-0.045em] text-black focus:ring-0 disabled:cursor-not-allowed dark:text-white sm:text-2xl lg:text-3xl"
               />
             </form>
           )}
@@ -705,6 +705,7 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
                             index={index}
                             key={`list.${list.publicId}`}
                             list={list}
+                            cardCount={list.cards.length}
                             setSelectedPublicListId={(publicListId) =>
                               setSelectedPublicListId(publicListId)
                             }

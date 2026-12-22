@@ -9,7 +9,7 @@ import { authClient } from "@kan/auth/client";
 
 import { Auth } from "~/components/AuthForm";
 import { PageHead } from "~/components/PageHead";
-import PatternedBackground from "~/components/PatternedBackground";
+import TembolWordmark from "~/components/TembolWordmark";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -31,17 +31,15 @@ export default function LoginPage() {
   return (
     <>
       <PageHead title={t`Login | kan.bn`} />
-      <main className="h-screen bg-light-100 pt-20 dark:bg-dark-50 sm:pt-0">
-        <div className="justify-top flex h-full flex-col items-center px-4 sm:justify-center">
+      <main className="flex min-h-dvh items-center bg-light-100 py-12 dark:bg-dark-50">
+        <div className="w-full px-5">
           <div className="z-10 flex w-full flex-col items-center">
-            <Link href="/">
-              <h1 className="mb-6 text-lg font-bold tracking-tight text-light-1000 dark:text-dark-1000">
-                kan.bn
-              </h1>
-            </Link>
-            <p className="mb-10 text-3xl font-bold tracking-tight text-light-1000 dark:text-dark-1000">
+            <div className="mb-10">
+              <TembolWordmark large />
+            </div>
+            <h1 className="mb-6 text-center text-3xl font-bold tracking-[-0.045em] text-light-1000 dark:text-dark-1000">
               {isMagicLinkSent ? t`Check your inbox` : t`Welcome back`}
-            </p>
+            </h1>
             {isMagicLinkSent ? (
               <div className="sm:mx-auto sm:w-full sm:max-w-sm">
                 <p className="text-md mt-2 text-center text-light-1000 dark:text-dark-1000">
@@ -52,7 +50,7 @@ export default function LoginPage() {
                 </p>
               </div>
             ) : (
-              <div className="w-full rounded-lg border border-light-500 bg-light-300 px-4 py-10 dark:border-dark-400 dark:bg-dark-200 sm:max-w-md lg:px-10">
+              <div className="w-full max-w-md rounded-xl border border-light-600 bg-white px-6 py-8 dark:border-dark-500 dark:bg-dark-100 sm:px-10">
                 <div className="sm:mx-auto sm:w-full sm:max-w-sm">
                   <Auth setIsMagicLinkSent={handleMagicLinkSent} />
                 </div>
@@ -73,7 +71,6 @@ export default function LoginPage() {
               </p>
             )}
           </div>
-          <PatternedBackground />
         </div>
       </main>
     </>

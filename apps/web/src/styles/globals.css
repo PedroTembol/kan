@@ -57,3 +57,31 @@ html {
   > .tippy-arrow::before {
   @apply border-b-light-600 dark:border-b-dark-600;
 }
+
+/* Keep focus visible even on Kan's borderless inline editors. */
+html
+  :is(
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    [contenteditable="true"]
+  ):focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+
+html.dark
+  :is(
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    [contenteditable="true"]
+  ):focus-visible {
+  outline-color: #fafafa;
+  box-shadow: 0 0 0 2px #171717;
+}
