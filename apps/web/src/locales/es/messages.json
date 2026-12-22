@@ -8569,5 +8569,17 @@
         193
       ]
     ]
+  },
+  "xyjUMh": {
+    "translation": "Administra la configuración de tiempo en Tembol HQ.",
+    "message": "Manage time settings in Tembol HQ.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/TimeSettings.tsx",
+        73
+      ]
+    ]
   }
 }

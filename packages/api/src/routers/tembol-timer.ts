@@ -92,6 +92,11 @@ const getWorkspaceAdminContext = async (args: {
   userId: string;
   workspacePublicId: string;
 }) => {
+  if (env("TEMBOL_PROVISION_SECRET"))
+    throw new TRPCError({
+      code: "FORBIDDEN",
+      message: "Manage time identities in Tembol HQ.",
+    });
   const workspace = await workspaceRepo.getByPublicId(
     args.db,
     args.workspacePublicId,
@@ -454,7 +459,7 @@ export const tembolTimerRouter = createTRPCRouter({
         cardPublicId: input.cardPublicId,
         permission: "card:edit",
       });
-      return callHq(
+      const result = await callHq(
         "configure",
         {
           ...timerContext,
@@ -466,6 +471,17 @@ export const tembolTimerRouter = createTRPCRouter({
         },
         input.idempotencyKey,
       );
+      // Never send the global Kimai identity or project catalog to a card editor.
+      if (result.status === "configured")
+        return {
+          status: "configured" as const,
+          identities: [],
+          projects: [],
+          workTypes: [],
+          kimaiUsers: [],
+          authorizedProjectPublicIds: [],
+        };
+      return result;
     }),
   create: protectedProcedure
     .meta({

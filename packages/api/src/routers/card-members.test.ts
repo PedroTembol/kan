@@ -41,7 +41,8 @@ vi.mock("@kan/db/client", () => ({
 vi.mock("@kan/auth/server", () => ({
   initAuth: vi.fn(() => ({ api: {} })),
 }));
-vi.mock("@kan/shared/utils", () => ({
+vi.mock("@kan/shared/utils", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@kan/shared/utils")>()),
   generateAttachmentUrl: vi.fn(),
   generateAvatarUrl: vi.fn(),
 }));

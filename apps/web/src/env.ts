@@ -15,6 +15,7 @@ export const env = createEnv({
    */
   server: {
     KAN_ADMIN_API_KEY: z.string().optional(),
+    TEMBOL_PROVISION_SECRET: z.string().min(32).optional().or(z.literal("")),
     TEMBOL_HQ_INTERNAL_URL: z.string().url().optional(),
     TEMBOL_HQ_KEY_ID: z.string().min(1).optional(),
     TEMBOL_HQ_SHARED_SECRET: z.string().min(32).optional(),

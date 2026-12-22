@@ -216,6 +216,9 @@ pnpm dev
 | `TEMBOL_HQ_INTERNAL_URL`                  | Internal URL used by the native Tembol timer              | For the Tembol HQ integration               | `http://hq:3000`                                            |
 | `TEMBOL_HQ_KEY_ID`                        | Public identifier for the Kan signing key                 | For the Tembol HQ integration               | `kan`                                                       |
 | `TEMBOL_HQ_SHARED_SECRET`                 | Server-only HMAC secret (at least 32 characters)          | For the Tembol HQ integration               | `use-a-random-secret-of-at-least-32-characters`             |
+| `TEMBOL_PROVISION_SECRET` | Dedicated secret for the internal HQ endpoint (32+ characters). Block external access to /api/tembol/provision. | Optional | Server only |
+| `HQ_KAN_WORKSPACE_ID` | Legacy pilot workspace allowed for read-only HQ access. | Optional | Server only |
+| `HQ_KAN_BOARD_ID` | Legacy pilot board allowed for read-only HQ access. | Optional | Server only |
 | `LOG_LEVEL`                               | Log verbosity level (debug, info, warn, error)            | No (defaults to debug in dev, info in prod) | `info`                                                      |
 
 See `.env.example` for a complete list of supported environment variables.

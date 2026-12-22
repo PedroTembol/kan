@@ -68,6 +68,10 @@ export default function TimeSettings() {
     ]),
   );
 
+  if (configuration.error?.data?.code === "FORBIDDEN")
+    return (
+      <p className="mt-8 text-sm text-neutral-600 dark:text-dark-900">{t`Manage time settings in Tembol HQ.`}</p>
+    );
   if (!isAdmin) {
     return (
       <>

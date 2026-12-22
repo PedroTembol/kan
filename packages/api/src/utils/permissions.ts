@@ -253,7 +253,11 @@ export async function assertCanDelete(
   }
 
   // If user doesn't have permission, check if they are the creator
-  if (createdBy && createdBy === userId) {
+  if (
+    createdBy &&
+    createdBy === userId &&
+    (await permissionRepo.getMemberWithRole(db, userId, workspaceId))
+  ) {
     return;
   }
 
@@ -283,7 +287,11 @@ export async function assertCanEdit(
   }
 
   // If user doesn't have permission, check if they are the creator
-  if (createdBy && createdBy === userId) {
+  if (
+    createdBy &&
+    createdBy === userId &&
+    (await permissionRepo.getMemberWithRole(db, userId, workspaceId))
+  ) {
     return;
   }
 

@@ -134,13 +134,11 @@ describe("Tembol native timer router", () => {
       entries: [entry],
       nextCursor: "entry",
     };
-    mocks.requestTembolTimer
-      .mockResolvedValueOnce(page)
-      .mockResolvedValueOnce({
-        ...page,
-        nextCursor: null,
-        entries: [{ ...entry, userDate: "2026-12-28", publicId: "older" }],
-      });
+    mocks.requestTembolTimer.mockResolvedValueOnce(page).mockResolvedValueOnce({
+      ...page,
+      nextCursor: null,
+      entries: [{ ...entry, userDate: "2026-12-28", publicId: "older" }],
+    });
     const result = await caller.myTime({ date: "2026-12-21" });
     expect(mocks.requestTembolTimer.mock.calls[1]?.[0]).toMatchObject({
       payload: {
@@ -246,6 +244,31 @@ describe("Tembol native timer router", () => {
     );
   });
 
+  it("keeps global identity management in HQ when provisioning is active", async () => {
+    mocks.env.mockReturnValueOnce("configured");
+    await expect(
+      tembolTimerRouter
+        .createCaller(ctx)
+        .configuration({ workspacePublicId: "workspace001" }),
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(mocks.requestTembolTimer).not.toHaveBeenCalled();
+  });
+  it("does not expose the HQ catalog on project assignment", async () => {
+    mocks.requestTembolTimer.mockResolvedValueOnce({
+      status: "configured",
+      identities: [{ displayName: "Sensitive" }],
+      kimaiUsers: [{ username: "Hidden" }],
+    });
+    const result = await tembolTimerRouter
+      .createCaller(ctx)
+      .assignProject({ cardPublicId, projectPublicId: "project-pilot01" });
+    expect(result).toMatchObject({
+      status: "configured",
+      identities: [],
+      kimaiUsers: [],
+      projects: [],
+    });
+  });
   it("denies configuration to non-admins", async () => {
     mockAssertUserInWorkspace.mockRejectedValueOnce(
       new TRPCError({
