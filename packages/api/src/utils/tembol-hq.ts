@@ -28,6 +28,7 @@ export const tembolProjectSchema = z.object({
   publicId: z.string(),
   name: z.string(),
   clientName: z.string(),
+  billable: z.boolean().optional(),
   workTypes: z.array(tembolWorkTypeSchema),
 });
 
@@ -43,6 +44,7 @@ export const tembolTimeEntrySchema = z.object({
   endAt: z.string().datetime({ offset: true }).nullable(),
   durationSeconds: z.number().int().nonnegative(),
   notes: z.string(),
+  billable: z.boolean().optional(),
   running: z.boolean(),
   snapshot: z.object({
     cardTitle: z.string(),
@@ -164,6 +166,7 @@ export interface TembolTimerPayload {
   projectPublicId?: string;
   workTypePublicId?: string;
   notes?: string;
+  billable?: boolean;
   captureMode?: "duration" | "interval";
   userDate?: string;
   beginAt?: string;
@@ -216,6 +219,7 @@ export const serializeTembolTimerPayload = (
     ...(payload.workTypePublicId !== undefined && {
       workTypePublicId: payload.workTypePublicId,
     }),
+    ...(payload.billable !== undefined && { billable: payload.billable }),
     ...(payload.notes !== undefined && { notes: payload.notes }),
     ...(payload.captureMode !== undefined && {
       captureMode: payload.captureMode,

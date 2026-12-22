@@ -7,7 +7,11 @@ import * as cardRepo from "@kan/db/repository/card.repo";
 import * as permissionRepo from "@kan/db/repository/permission.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 
-import type { TembolTimerAction, TembolTimerPayload } from "../utils/tembol-hq";
+import type {
+  tembolTimeEntrySchema,
+  TembolTimerAction,
+  TembolTimerPayload,
+} from "../utils/tembol-hq";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { assertUserInWorkspace } from "../utils/auth";
 import { assertPermission } from "../utils/permissions";
@@ -146,7 +150,176 @@ const callHq = async (
     payload: { action, ...payload },
   });
 
+const personalScope = z.object({
+  workspacePublicId: z.string().length(12).optional(),
+});
+
+const personalWorkspaces = async (
+  db: Parameters<typeof workspaceRepo.getAllByUserId>[0],
+  userId: string,
+  selected?: string,
+) => {
+  const memberships = await workspaceRepo.getAllByUserId(db, userId);
+  const accessible = await Promise.all(
+    memberships
+      .filter(({ workspace }) => !selected || workspace.publicId === selected)
+      .map(async ({ workspace }) => {
+        const scope = await workspaceRepo.getByPublicId(db, workspace.publicId);
+        if (!scope || scope.deletedAt) return [];
+        try {
+          await assertUserInWorkspace(db, userId, scope.id);
+          await assertPermission(db, userId, scope.id, "board:view");
+          await assertPermission(db, userId, scope.id, "card:view");
+        } catch (error) {
+          if (error instanceof TRPCError && error.code === "FORBIDDEN")
+            return [];
+          throw error;
+        }
+        const member = await permissionRepo.getMemberWithRole(
+          db,
+          userId,
+          scope.id,
+        );
+        return member
+          ? [
+              {
+                workspaceId: scope.id,
+                workspacePublicId: scope.publicId,
+                name: workspace.name,
+                memberId: member.id,
+                kanUserPublicId: member.publicId,
+              },
+            ]
+          : [];
+      }),
+  );
+  const scopes = accessible.flat();
+  if (selected && !scopes.length) throw new TRPCError({ code: "FORBIDDEN" });
+  return scopes;
+};
+
 export const tembolTimerRouter = createTRPCRouter({
+  myTasks: protectedProcedure
+    .meta({
+      enabled: false,
+      openapi: { enabled: false, method: "GET", path: "/tembol/my-tasks" },
+    })
+    .input(personalScope)
+    .query(async ({ ctx, input }) => {
+      if (!ctx.user) throw new TRPCError({ code: "UNAUTHORIZED" });
+      const workspaces = await personalWorkspaces(
+        ctx.db,
+        ctx.user.id,
+        input.workspacePublicId,
+      );
+      const groups = await Promise.all(
+        workspaces.map(async (scope) => {
+          const cards = await cardRepo.getPersonalCards(
+            ctx.db,
+            scope.workspaceId,
+            scope.memberId,
+          );
+          return cards.map((card) => ({
+            ...card,
+            workspace: scope.name,
+            workspacePublicId: scope.workspacePublicId,
+          }));
+        }),
+      );
+      return groups
+        .flat()
+        .sort(
+          (a, b) =>
+            (a.dueDate?.getTime() ?? Infinity) -
+              (b.dueDate?.getTime() ?? Infinity) ||
+            a.title.localeCompare(b.title),
+        );
+    }),
+  myTime: protectedProcedure
+    .meta({
+      enabled: false,
+      openapi: { enabled: false, method: "GET", path: "/tembol/my-time" },
+    })
+    .input(personalScope.extend({ date: z.string().date() }))
+    .query(async ({ ctx, input }) => {
+      if (!ctx.user) throw new TRPCError({ code: "UNAUTHORIZED" });
+      const workspaces = await personalWorkspaces(
+        ctx.db,
+        ctx.user.id,
+        input.workspacePublicId,
+      );
+      const end = new Date(input.date + "T00:00:00Z");
+      end.setUTCDate(end.getUTCDate() + 7);
+      const until = end.toISOString().slice(0, 10);
+      return Promise.all(
+        workspaces.map(async (scope) => {
+          const summary = {
+            workspacePublicId: scope.workspacePublicId,
+            workspace: scope.name,
+          };
+          const entries = new Map<
+            string,
+            z.infer<typeof tembolTimeEntrySchema>
+          >();
+          const cursors = new Set<string>();
+          let cursor: string | undefined;
+          do {
+            const result = await callHq("list", {
+              workspacePublicId: scope.workspacePublicId,
+              kanUserPublicId: scope.kanUserPublicId,
+              actorWorkspaceRole: "member",
+              listScope: "own",
+              limit: 100,
+              userDate: input.date,
+              cursor,
+            }).catch((err: unknown) => {
+              if (err instanceof TRPCError && err.code === "FORBIDDEN")
+                return null;
+              throw err;
+            });
+            if (!result) return { ...summary, unavailable: true, entries: [] };
+            if (result.status !== "list" || result.listScope !== "own")
+              throw new TRPCError({ code: "BAD_GATEWAY" });
+            for (const entry of result.entries) {
+              if (entry.kanUserPublicId !== scope.kanUserPublicId)
+                throw new TRPCError({ code: "BAD_GATEWAY" });
+              if (entry.userDate >= input.date && entry.userDate < until)
+                entries.set(entry.publicId, entry);
+            }
+            cursor = result.nextCursor ?? undefined;
+            if (cursor && cursors.has(cursor))
+              throw new TRPCError({ code: "BAD_GATEWAY" });
+            if (cursor) cursors.add(cursor);
+          } while (cursor);
+          const cards = entries.size
+            ? await cardRepo.getPersonalCards(
+                ctx.db,
+                scope.workspaceId,
+                scope.memberId,
+                [...new Set([...entries.values()].map((e) => e.cardPublicId))],
+              )
+            : [];
+          const visible = new Set(cards.map((c) => c.publicId));
+          return {
+            ...summary,
+            unavailable: false,
+            entries: [...entries.values()].map((e) => ({
+              cardPublicId: visible.has(e.cardPublicId) ? e.cardPublicId : null,
+              title: visible.has(e.cardPublicId) ? e.snapshot.cardTitle : null,
+              project: e.snapshot.projectName,
+              projectPublicId: e.snapshot.projectPublicId,
+              client: e.snapshot.clientName,
+              date: e.userDate,
+              seconds: e.durationSeconds,
+              running: e.running,
+              beginAt: e.beginAt,
+              billable: e.billable,
+            })),
+          };
+        }),
+      );
+    }),
+
   current: protectedProcedure
     .meta({
       enabled: false,
@@ -218,6 +391,7 @@ export const tembolTimerRouter = createTRPCRouter({
       cardInput.merge(mutationKey).extend({
         workTypePublicId: z.string().min(12).optional(),
         notes: z.string().max(2000).optional(),
+        billable: z.boolean().optional(),
       }),
     )
     .output(tembolTimerResponseSchema)
@@ -235,6 +409,7 @@ export const tembolTimerRouter = createTRPCRouter({
           ...timerContext,
           workTypePublicId: input.workTypePublicId,
           notes: input.notes,
+          billable: input.billable,
         },
         input.idempotencyKey,
       );
@@ -301,6 +476,7 @@ export const tembolTimerRouter = createTRPCRouter({
       cardInput.merge(mutationKey).extend({
         workTypePublicId: z.string().min(12).optional(),
         notes: z.string().max(2000).optional(),
+        billable: z.boolean().optional(),
         captureMode: z.enum(["duration", "interval"]),
         userDate: z
           .string()
@@ -327,6 +503,7 @@ export const tembolTimerRouter = createTRPCRouter({
           ...timerContext,
           workTypePublicId: input.workTypePublicId,
           notes: input.notes,
+          billable: input.billable,
           captureMode: input.captureMode,
           userDate: input.userDate,
           beginAt: input.beginAt,
@@ -348,6 +525,7 @@ export const tembolTimerRouter = createTRPCRouter({
         expectedRevision: z.number().int().positive(),
         workTypePublicId: z.string().min(12).optional(),
         notes: z.string().max(2000).optional(),
+        billable: z.boolean().optional(),
         captureMode: z.enum(["duration", "interval"]).optional(),
         userDate: z
           .string()
@@ -376,6 +554,7 @@ export const tembolTimerRouter = createTRPCRouter({
           expectedRevision: input.expectedRevision,
           workTypePublicId: input.workTypePublicId,
           notes: input.notes,
+          billable: input.billable,
           captureMode: input.captureMode,
           userDate: input.userDate,
           beginAt: input.beginAt,

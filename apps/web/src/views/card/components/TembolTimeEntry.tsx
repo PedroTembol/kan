@@ -33,6 +33,7 @@ interface TimeEntry {
   endAt: string | null;
   durationSeconds: number;
   notes: string;
+  billable?: boolean;
   running: boolean;
   snapshot: {
     cardTitle: string;
@@ -56,6 +57,7 @@ export function TembolTimeEntry({
 }) {
   const utils = api.useUtils();
   const [editing, setEditing] = useState(false);
+  const [billable, setBillable] = useState(entry.billable);
   const [notes, setNotes] = useState(entry.notes);
   const [workTypePublicId, setWorkTypePublicId] = useState(
     entry.snapshot.workTypePublicId,
@@ -76,6 +78,7 @@ export function TembolTimeEntry({
 
   useEffect(() => {
     setNotes(entry.notes);
+    setBillable(entry.billable);
     setWorkTypePublicId(entry.snapshot.workTypePublicId);
     setCaptureMode(entry.captureMode === "interval" ? "interval" : "duration");
     setUserDate(entry.userDate);
@@ -87,6 +90,7 @@ export function TembolTimeEntry({
   }, [
     entry.revision,
     entry.notes,
+    entry.billable,
     entry.snapshot.workTypePublicId,
     entry.captureMode,
     entry.userDate,
@@ -117,6 +121,7 @@ export function TembolTimeEntry({
       );
       await Promise.all([
         utils.tembolTimer.list.invalidate(),
+        utils.tembolTimer.myTime.invalidate(),
         utils.tembolTimer.context.invalidate({ cardPublicId }),
       ]);
     },
@@ -152,7 +157,10 @@ export function TembolTimeEntry({
             <strong className="tabular-nums text-black dark:text-white">
               {formatElapsed(entry.durationSeconds)}
             </strong>{" "}
-            · {when}
+            · {when}{" "}
+            {entry.billable !== undefined && (
+              <> · {entry.billable ? t`Billable` : t`Non-billable`}</>
+            )}
           </span>
         </p>
         <p className="text-sm text-neutral-600 dark:text-dark-900">
@@ -198,6 +206,21 @@ export function TembolTimeEntry({
         )}
         {editing && (
           <div className="space-y-2 rounded-md border border-light-300 p-2 dark:border-dark-400">
+            <label className="flex items-center gap-2 py-1 text-sm font-semibold">
+              <input
+                type="checkbox"
+                checked={billable ?? historicProject?.billable ?? true}
+                className="h-5 w-5 rounded accent-black"
+                onChange={(event) => {
+                  setBillable(event.target.checked);
+                  setConfirmOverlap(false);
+                  setUpdateKey((current) =>
+                    nextIdempotencyKey(current, { materialChange: true }),
+                  );
+                }}
+              />
+              {t`Billable`}
+            </label>
             <label className="block">
               <span className="mb-1 block text-sm text-neutral-600 dark:text-dark-900">
                 {t`Work type`}
@@ -362,6 +385,7 @@ export function TembolTimeEntry({
                   entryPublicId: entry.publicId,
                   expectedRevision: entry.revision,
                   notes,
+                  billable,
                   workTypePublicId: workTypePublicId || undefined,
                   captureMode,
                   confirmOverlap: confirmOverlap || undefined,

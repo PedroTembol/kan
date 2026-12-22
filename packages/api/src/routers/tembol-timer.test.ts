@@ -19,12 +19,14 @@ vi.mock("next-runtime-env", () => ({ env: mocks.env }));
 vi.mock("@kan/db/client", () => ({ createDrizzleClient: vi.fn(() => ({})) }));
 vi.mock("@kan/auth/server", () => ({ initAuth: vi.fn(() => ({ api: {} })) }));
 vi.mock("@kan/db/repository/card.repo", () => ({
+  getPersonalCards: vi.fn(),
   getTembolTimerContextByCardPublicId: vi.fn(),
 }));
 vi.mock("@kan/db/repository/permission.repo", () => ({
   getMemberWithRole: vi.fn(),
 }));
 vi.mock("@kan/db/repository/workspace.repo", () => ({
+  getAllByUserId: vi.fn(),
   getByPublicId: vi.fn(),
 }));
 vi.mock("../utils/auth", () => ({ assertUserInWorkspace: vi.fn() }));
@@ -93,6 +95,90 @@ describe("Tembol native timer router", () => {
       status: "idle",
       elapsedSeconds: 0,
     });
+  });
+
+  it("limits task and time queries to authenticated and permitted memberships", async () => {
+    const caller = tembolTimerRouter.createCaller(ctx);
+    vi.mocked(workspaceRepo.getAllByUserId).mockResolvedValue([
+      { workspace: { publicId: "workspace001", name: "Studio" } },
+    ] as never);
+    await expect(
+      caller.myTasks({ workspacePublicId: "workspace002" }),
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
+    mockAssertPermission.mockRejectedValueOnce(
+      new TRPCError({ code: "FORBIDDEN" }),
+    );
+    await expect(caller.myTime({ date: "2026-12-21" })).resolves.toEqual([]);
+    expect(mocks.requestTembolTimer).not.toHaveBeenCalled();
+    vi.mocked(cardRepo.getPersonalCards).mockResolvedValue([]);
+    await caller.myTasks({});
+    expect(cardRepo.getPersonalCards).toHaveBeenCalledWith(mockDb, 2, 3);
+  });
+  it("pages only the caller's weekly entries and redacts removed cards", async () => {
+    const caller = tembolTimerRouter.createCaller(ctx);
+    vi.mocked(workspaceRepo.getAllByUserId).mockResolvedValue([
+      { workspace: { publicId: "workspace001", name: "Studio" } },
+    ] as never);
+    vi.mocked(cardRepo.getPersonalCards).mockResolvedValue([]);
+    const entry = {
+      kanUserPublicId: "member123456",
+      userDate: "2026-12-22",
+      cardPublicId,
+      publicId: "entry",
+      snapshot: { cardTitle: "secret" },
+      durationSeconds: 181,
+    };
+    const page = {
+      status: "list",
+      listScope: "own",
+      entries: [entry],
+      nextCursor: "entry",
+    };
+    mocks.requestTembolTimer
+      .mockResolvedValueOnce(page)
+      .mockResolvedValueOnce({
+        ...page,
+        nextCursor: null,
+        entries: [{ ...entry, userDate: "2026-12-28", publicId: "older" }],
+      });
+    const result = await caller.myTime({ date: "2026-12-21" });
+    expect(mocks.requestTembolTimer.mock.calls[1]?.[0]).toMatchObject({
+      payload: {
+        listScope: "own",
+        kanUserPublicId: "member123456",
+        cursor: "entry",
+        userDate: "2026-12-21",
+      },
+    });
+    expect(result[0]?.entries).toMatchObject([
+      { cardPublicId: null, title: null, seconds: 181 },
+    ]);
+    mocks.requestTembolTimer.mockResolvedValueOnce({
+      ...page,
+      entries: [{ ...entry, kanUserPublicId: "other" }],
+    });
+    await expect(caller.myTime({ date: "2026-12-21" })).rejects.toMatchObject({
+      code: "BAD_GATEWAY",
+    });
+  });
+  it("forwards non-billable time on each mutation", async () => {
+    const caller = tembolTimerRouter.createCaller(ctx);
+    await caller.start({ cardPublicId, billable: false });
+    await caller.create({
+      cardPublicId,
+      billable: false,
+      captureMode: "duration",
+      durationSeconds: 181,
+      userDate: "2026-12-22",
+    });
+    await caller.update({
+      cardPublicId,
+      billable: false,
+      entryPublicId: "entry",
+      expectedRevision: 2,
+    });
+    for (const [options] of mocks.requestTembolTimer.mock.calls)
+      expect(options).toMatchObject({ payload: { billable: false } });
   });
 
   it("requires an authenticated Kan session", async () => {

@@ -8174,5 +8174,365 @@
     "comments": [],
     "origin": [["src/components/YouTubeEmbed/EditYouTubeModal.tsx", 147]],
     "translation": "URL YouTube"
+  },
+  "AWdiC+": {
+    "translation": "All workspaces",
+    "message": "All workspaces",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        349
+      ]
+    ]
+  },
+  "iU3XRS": {
+    "translation": "Assigned to me",
+    "message": "Assigned to me",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        72
+      ]
+    ]
+  },
+  "Q2i4bf": {
+    "translation": "Billable",
+    "message": "Billable",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/tembol-timer-button.tsx",
+        215
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        162
+      ],
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        222
+      ],
+      [
+        "src/views/personal/index.tsx",
+        223
+      ]
+    ]
+  },
+  "mYGY3B": {
+    "translation": "Date",
+    "message": "Date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        159
+      ]
+    ]
+  },
+  "H7OUPr": {
+    "translation": "Day",
+    "message": "Day",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        193
+      ]
+    ]
+  },
+  "B4G+6e": {
+    "translation": "Find a task or board",
+    "message": "Find a task or board",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        76
+      ],
+      [
+        "src/views/personal/index.tsx",
+        77
+      ]
+    ]
+  },
+  "Pwqkdw": {
+    "translation": "Loading…",
+    "message": "Loading…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        61
+      ],
+      [
+        "src/views/personal/index.tsx",
+        201
+      ]
+    ]
+  },
+  "R/v9tv": {
+    "translation": "My tasks",
+    "message": "My tasks",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        103
+      ],
+      [
+        "src/components/SideNavigation.tsx",
+        114
+      ],
+      [
+        "src/views/personal/index.tsx",
+        335
+      ]
+    ]
+  },
+  "8+lM81": {
+    "translation": "Next period",
+    "message": "Next period",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        172
+      ]
+    ]
+  },
+  "Ux5dLL": {
+    "translation": "No completed entries for this period.",
+    "message": "No completed entries for this period.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        250
+      ]
+    ]
+  },
+  "VXh9CK": {
+    "translation": "No due date",
+    "message": "No due date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        113
+      ]
+    ]
+  },
+  "boVVH8": {
+    "translation": "No matching tasks.",
+    "message": "No matching tasks.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        84
+      ]
+    ]
+  },
+  "1bO/0v": {
+    "translation": "Non-billable",
+    "message": "Non-billable",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/TembolTimeEntry.tsx",
+        162
+      ],
+      [
+        "src/views/personal/index.tsx",
+        224
+      ]
+    ]
+  },
+  "aHfkvq": {
+    "translation": "Partial total",
+    "message": "Partial total",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        215
+      ]
+    ]
+  },
+  "KaMwgJ": {
+    "translation": "Previous period",
+    "message": "Previous period",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        153
+      ]
+    ]
+  },
+  "rSY96z": {
+    "translation": "Project / card",
+    "message": "Project / card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        259
+      ]
+    ]
+  },
+  "RQGq04": {
+    "translation": "Puerto Rico time. Open a card to add or edit time.",
+    "message": "Puerto Rico time. Open a card to add or edit time.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        324
+      ]
+    ]
+  },
+  "SVCift": {
+    "translation": "Recorded time",
+    "message": "Recorded time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        215
+      ]
+    ]
+  },
+  "6gRgw8": {
+    "translation": "Retry",
+    "message": "Retry",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        48
+      ]
+    ]
+  },
+  "jvU6ZK": {
+    "translation": "Running · excluded from totals",
+    "message": "Running · excluded from totals",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        241
+      ]
+    ]
+  },
+  "3F8K3e": {
+    "translation": "Time unavailable for",
+    "message": "Time unavailable for",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        209
+      ]
+    ]
+  },
+  "ecUA8p": {
+    "translation": "Today",
+    "message": "Today",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        180
+      ]
+    ]
+  },
+  "72c5Qo": {
+    "translation": "Total",
+    "message": "Total",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        274
+      ],
+      [
+        "src/views/personal/index.tsx",
+        309
+      ]
+    ]
+  },
+  "bMmwib": {
+    "translation": "Unable to load your data.",
+    "message": "Unable to load your data.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        47
+      ]
+    ]
+  },
+  "SBMyw7": {
+    "translation": "Unavailable card",
+    "message": "Unavailable card",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        41
+      ]
+    ]
+  },
+  "szEUmb": {
+    "translation": "Unclassified",
+    "message": "Unclassified",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        226
+      ]
+    ]
+  },
+  "zx4BuL": {
+    "translation": "Week",
+    "message": "Week",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/personal/index.tsx",
+        193
+      ]
+    ]
   }
 }

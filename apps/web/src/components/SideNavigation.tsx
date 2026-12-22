@@ -4,7 +4,11 @@ import { t } from "@lingui/core/macro";
 import { env } from "next-runtime-env";
 import { useTheme } from "next-themes";
 import { useEffect, useMemo, useState } from "react";
-import { HiBolt } from "react-icons/hi2";
+import {
+  HiBolt,
+  HiOutlineClipboardDocumentCheck,
+  HiOutlineClock,
+} from "react-icons/hi2";
 import {
   TbLayoutSidebarLeftCollapse,
   TbLayoutSidebarLeftExpand,
@@ -91,9 +95,38 @@ export default function SideNavigation({
     name: string;
     href: string;
     icon: object;
+    glyph?: React.ReactNode;
     keyboardShortcut: KeyboardShortcut;
   }[] = useMemo(
     () => [
+      {
+        name: t`My tasks`,
+        href: "/my-tasks",
+        icon: {},
+        glyph: (
+          <HiOutlineClipboardDocumentCheck className="h-5 w-5" aria-hidden />
+        ),
+        keyboardShortcut: {
+          type: "SEQUENCE",
+          strokes: [{ key: "G" }, { key: "A" }],
+          action: () => router.push("/my-tasks"),
+          group: "NAVIGATION",
+          description: t`My tasks`,
+        },
+      },
+      {
+        name: t`My time`,
+        href: "/my-time",
+        icon: {},
+        glyph: <HiOutlineClock className="h-5 w-5" aria-hidden />,
+        keyboardShortcut: {
+          type: "SEQUENCE",
+          strokes: [{ key: "G" }, { key: "H" }],
+          action: () => router.push("/my-time"),
+          group: "NAVIGATION",
+          description: t`My time`,
+        },
+      },
       {
         name: t`Boards`,
         href: "/boards",
@@ -143,7 +176,7 @@ export default function SideNavigation({
         },
       },
     ],
-    [isDarkMode],
+    [isDarkMode, router],
   );
 
   const toggleCollapse = () => {
@@ -196,6 +229,7 @@ export default function SideNavigation({
                   current={pathname.includes(item.href)}
                   name={item.name}
                   json={item.icon}
+                  glyph={item.glyph}
                   isCollapsed={isCollapsed}
                   onCloseSideNav={onCloseSideNav}
                   keyboardShortcut={item.keyboardShortcut}

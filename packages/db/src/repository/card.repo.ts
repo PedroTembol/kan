@@ -1305,3 +1305,40 @@ export const getTembolTimerContextByCardPublicId = async (
     boardName: result.list.board.name,
   };
 };
+
+// Membership is the authorization boundary. Only return active cards in the
+// current membership's workspace, even if an old assignment survived a move.
+export const getPersonalCards = (
+  db: dbClient,
+  workspaceId: number,
+  memberId: number,
+  cardIds?: string[],
+) => {
+  const base = db
+    .select({
+      publicId: cards.publicId,
+      title: cards.title,
+      dueDate: cards.dueDate,
+      board: boards.name,
+      list: lists.name,
+    })
+    .from(cards)
+    .innerJoin(lists, eq(lists.id, cards.listId))
+    .innerJoin(boards, eq(boards.id, lists.boardId));
+  const scope = and(
+    eq(boards.workspaceId, workspaceId),
+    eq(boards.type, "regular"),
+    eq(boards.isArchived, false),
+    isNull(cards.deletedAt),
+    isNull(lists.deletedAt),
+    isNull(boards.deletedAt),
+  );
+  if (cardIds) return base.where(and(scope, inArray(cards.publicId, cardIds)));
+  return base
+    .innerJoin(
+      cardToWorkspaceMembers,
+      eq(cardToWorkspaceMembers.cardId, cards.id),
+    )
+    .where(and(scope, eq(cardToWorkspaceMembers.workspaceMemberId, memberId)))
+    .orderBy(asc(cards.dueDate), asc(cards.title));
+};

@@ -45,6 +45,8 @@ export function TembolTimerButton({
   const [workTypePublicId, setWorkTypePublicId] = useState("");
   const [projectPublicId, setProjectPublicId] = useState("");
   const [notes, setNotes] = useState("");
+  const [timerBillable, setTimerBillable] = useState<boolean>();
+  const [manualBillable, setManualBillable] = useState<boolean>();
   const [manualNotes, setManualNotes] = useState("");
   const [mutationError, setMutationError] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -80,6 +82,7 @@ export function TembolTimerButton({
       utils.tembolTimer.context.invalidate({ cardPublicId }),
       utils.tembolTimer.current.invalidate({ cardPublicId }),
       utils.tembolTimer.list.invalidate(),
+      utils.tembolTimer.myTime.invalidate(),
     ]);
   };
 
@@ -87,6 +90,7 @@ export function TembolTimerButton({
     onSuccess: async () => {
       setMutationError(null);
       setNotes("");
+      setTimerBillable(undefined);
       rotateKey("start", { succeeded: true });
       await invalidate();
     },
@@ -117,6 +121,7 @@ export function TembolTimerButton({
       setAdding(false);
       setConfirmOverlap(false);
       setManualNotes("");
+      setManualBillable(undefined);
       setManual(defaultManualForm());
       rotateKey("create", { succeeded: true });
       await invalidate();
@@ -147,6 +152,8 @@ export function TembolTimerButton({
 
   useEffect(() => {
     setProjectPublicId(cardProjectId);
+    setManualBillable(undefined);
+    setTimerBillable(undefined);
     setWorkTypePublicId(resolvedDefault);
   }, [cardPublicId, cardProjectId, resolvedDefault]);
 
@@ -187,21 +194,41 @@ export function TembolTimerButton({
     );
   }
 
+  const billable =
+    (adding ? manualBillable : timerBillable) ??
+    selectedProject?.billable ??
+    true;
   const notesField = (
-    <label className="block">
-      <span className="mb-1.5 block text-sm font-semibold">{t`Notes`}</span>
-      <textarea
-        className="block w-full resize-y rounded-lg border-neutral-300 bg-white px-3 py-2 text-[16px] placeholder:text-neutral-500 dark:border-dark-500 dark:bg-dark-200 dark:placeholder:text-dark-900"
-        rows={2}
-        value={adding ? manualNotes : notes}
-        onChange={(event) => {
-          if (adding) setManualNotes(event.target.value);
-          else setNotes(event.target.value);
-          rotateKey(adding ? "create" : "start", { materialChange: true });
-        }}
-        placeholder={t`Optional notes`}
-      />
-    </label>
+    <>
+      <label className="flex items-center gap-2 py-1 text-sm font-semibold">
+        <input
+          type="checkbox"
+          checked={billable}
+          className="h-5 w-5 rounded accent-black"
+          disabled={!selectedProject || isMutating}
+          onChange={(event) => {
+            if (adding) setManualBillable(event.target.checked);
+            else setTimerBillable(event.target.checked);
+            rotateKey(adding ? "create" : "start", { materialChange: true });
+          }}
+        />
+        {t`Billable`}
+      </label>
+      <label className="block">
+        <span className="mb-1.5 block text-sm font-semibold">{t`Notes`}</span>
+        <textarea
+          className="block w-full resize-y rounded-lg border-neutral-300 bg-white px-3 py-2 text-[16px] placeholder:text-neutral-500 dark:border-dark-500 dark:bg-dark-200 dark:placeholder:text-dark-900"
+          rows={2}
+          value={adding ? manualNotes : notes}
+          onChange={(event) => {
+            if (adding) setManualNotes(event.target.value);
+            else setNotes(event.target.value);
+            rotateKey(adding ? "create" : "start", { materialChange: true });
+          }}
+          placeholder={t`Optional notes`}
+        />
+      </label>
+    </>
   );
   const feedback = errorMessage && (!adding || !confirmOverlap) && (
     <p
@@ -371,6 +398,7 @@ export function TembolTimerButton({
                   startTimer.mutate({
                     cardPublicId,
                     idempotencyKey: keys.start,
+                    billable,
                     ...(workTypePublicId && { workTypePublicId }),
                     ...(notes.trim() && { notes: notes.trim() }),
                   })
@@ -536,6 +564,7 @@ export function TembolTimerButton({
                 createEntry.mutate({
                   cardPublicId,
                   idempotencyKey: keys.create,
+                  billable,
                   captureMode,
                   ...(workTypePublicId && { workTypePublicId }),
                   ...(manualNotes.trim() && { notes: manualNotes.trim() }),

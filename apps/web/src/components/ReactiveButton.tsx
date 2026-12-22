@@ -12,6 +12,7 @@ const Button: React.FC<{
   current: boolean;
   name: string;
   json: object;
+  glyph?: React.ReactNode;
   isCollapsed?: boolean;
   onCloseSideNav?: () => void;
   keyboardShortcut: KeyboardShortcut;
@@ -20,6 +21,7 @@ const Button: React.FC<{
   current,
   name,
   json,
+  glyph,
   isCollapsed = false,
   keyboardShortcut,
   onCloseSideNav,
@@ -63,7 +65,9 @@ const Button: React.FC<{
             : "gap-x-3",
         )}
       >
-        <LottieIcon index={index} json={json} isPlaying={isHovered} />
+        {glyph ?? (
+          <LottieIcon index={index} json={json} isPlaying={isHovered} />
+        )}
         <span className={twMerge(isCollapsed && "md:hidden")}>{name}</span>
       </div>
       {!isCollapsed && (

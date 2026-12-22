@@ -50,7 +50,9 @@ export const WorkspaceProvider: React.FC<{ children: ReactNode }> = ({
   );
   const [hasLoaded, setHasLoaded] = useState(false);
 
-  const workspacePublicId = useSearchParams().get("workspacePublicId");
+  const params = useSearchParams();
+  const inviteWorkspaceId = params.get("workspacePublicId");
+  const workspacePublicId = inviteWorkspaceId ?? params.get("cardWorkspaceId");
 
   const [pendingWorkspaceId, setPendingWorkspaceId] = useState<string | null>(
     workspacePublicId,
@@ -136,7 +138,7 @@ export const WorkspaceProvider: React.FC<{ children: ReactNode }> = ({
         });
 
         if (workspacePublicId) {
-          router.push(`/boards`);
+          if (inviteWorkspaceId) router.push(`/boards`);
           localStorage.setItem("workspacePublicId", workspacePublicId);
         }
 
@@ -166,6 +168,7 @@ export const WorkspaceProvider: React.FC<{ children: ReactNode }> = ({
     isLoading,
     isFetching,
     workspacePublicId,
+    inviteWorkspaceId,
     pendingWorkspaceId,
     router,
   ]);
