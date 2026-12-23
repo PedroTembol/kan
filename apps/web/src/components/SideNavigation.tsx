@@ -240,6 +240,16 @@ export default function SideNavigation({
         </div>
 
         <div className="space-y-2">
+          {env("NEXT_PUBLIC_TEMBOL_HQ_URL") && (
+            <a
+              className="flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-semibold text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"
+              href={env("NEXT_PUBLIC_TEMBOL_HQ_URL")}
+              aria-label="Tembol HQ"
+            >
+              <span className={isCollapsed ? "md:hidden" : ""}>Tembol</span> HQ
+              ↗
+            </a>
+          )}
           <UserMenu
             displayName={user.displayName ?? undefined}
             email={user.email ?? "Email not provided?"}

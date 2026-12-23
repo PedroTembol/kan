@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { hashPassword } from "better-auth/crypto";
+import { z } from "zod";
 
 import { createDrizzleClient } from "@kan/db/client";
 import {
@@ -31,6 +32,29 @@ export default async function handler(
     !timingSafeEqual(actual, expected)
   )
     return res.status(403).end();
+  const check = z
+    .object({
+      op: z.enum(["checkLogin", "endLogin"]),
+      user: z.string().uuid(),
+      sid: z.string().regex(/^[1-9][0-9]{0,17}$/),
+    })
+    .strict()
+    .safeParse(req.body);
+  if (check.success) {
+    try {
+      db ??= createDrizzleClient();
+      const { op, user, sid } = check.data;
+      const result = await db.$client.query(
+        op === "checkLogin"
+          ? 'select 1 from "session" where id=$1 and "userId"=$2 and "expiresAt">now()'
+          : 'delete from "session" where id=$1 and "userId"=$2 returning 1',
+        [sid, user],
+      );
+      return res.status(200).json({ active: result.rowCount === 1 });
+    } catch {
+      return res.status(503).end();
+    }
+  }
   const input = provisionSchema.safeParse(req.body);
   if (!input.success)
     return res.status(400).json({ error: "Invalid provision request" });
